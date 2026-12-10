@@ -1,1 +1,16 @@
-{}
+{
+  "nav": {
+    "acceder": "Acceder",
+    "caracteristicas": "Características",
+    "comoFunciona": "Cómo funciona",
+    "ranking": "Ranking",
+    "ciudades": "Ciudades",
+    "marcas": "Marcas",
+    "descargar": "Descargar"
+  },
+  "idioma": {
+    "etiqueta": "Idioma",
+    "es": "Español",
+    "en": "English"
+  }
+}
