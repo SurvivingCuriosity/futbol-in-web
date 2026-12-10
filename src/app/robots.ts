@@ -9,7 +9,7 @@ export default function robots(): MetadataRoute.Robots {
         userAgent: "*",
         allow: "/",
         // /app es la aplicación (requiere sesión): sin valor para buscadores
-        disallow: ["/api/", "/app/"],
+        disallow: ["/api/", "/app/", "/en/app/"],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

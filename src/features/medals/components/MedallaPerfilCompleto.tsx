@@ -1,4 +1,5 @@
 import { Tooltip } from "@/src/shared/components/Tooltip";
+import { useTranslations } from "next-intl";
 import { UserDTO } from "futbol-in-core/types";
 import { UserCheck } from "lucide-react";
 import { Medal } from "../Medal";
@@ -18,6 +19,7 @@ export const MedallaPerfilCompleto = ({
   showTooltip = true,
   showLabel = true,
 }: MedallaPerfilCompletoProps) => {
+  const t = useTranslations("user.medallas");
   const isComplete =
     precomputed !== undefined
       ? precomputed
@@ -30,7 +32,7 @@ export const MedallaPerfilCompleto = ({
       icon={UserCheck}
       tier="neutral"
       shape="rosette"
-      label={showLabel ? "Perfil 100%" : ""}
+      label={showLabel ? t("perfilCompleto") : ""}
       size={size}
     />
   );
@@ -38,7 +40,7 @@ export const MedallaPerfilCompleto = ({
   if (!showTooltip) return medal;
 
   return (
-    <Tooltip content="Perfil completado al 100%" placement="bottom">
+    <Tooltip content={t("perfilCompletoTooltip")} placement="bottom">
       {medal}
     </Tooltip>
   );

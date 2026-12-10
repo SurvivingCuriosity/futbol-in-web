@@ -15,6 +15,7 @@ import { IMapItem } from "futbol-in-core/types";
 import { Button } from "futbol-in-ui";
 import dynamic from "next/dynamic";
 import { useRouter } from "@/src/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import Confetti from "react-confetti";
 import { Controller, useForm } from "react-hook-form";
@@ -58,6 +59,8 @@ const SelectorDireccion = dynamic(
 
 export const AgregarPage = () => {
   const router = useRouter();
+  const t = useTranslations("futbolines.agregar");
+  const tComun = useTranslations("futbolines.comun");
   const {
     handleSubmit,
     control,
@@ -107,11 +110,11 @@ export const AgregarPage = () => {
         openModal(
           <div className="text-center py-4">
             <p className="text-neutral-300 text-sm">
-              Gracias por contribuir a la comunidad de Futbol-In.
+              {t("gracias")}
             </p>
             <div className="flex items-center gap-2 mt-4">
               <Button
-                label="Ir al mapa"
+                label={t("irAlMapa")}
                 size="sm"
                 icon={faMap}
                 variant="outline"
@@ -122,7 +125,7 @@ export const AgregarPage = () => {
                 }}
               />
               <Button
-                label="Agregar otro"
+                label={t("agregarOtro")}
                 size="sm"
                 icon={faPlus}
                 onClick={() => {
@@ -135,7 +138,7 @@ export const AgregarPage = () => {
             </div>
           </div>,
           {
-            title: "¡Futbolín agregado! 🎉",
+            title: t("modalTitulo"),
             closeOnEsc: true,
             closeOnOverlay: true,
             showCloseButton: true,
@@ -156,12 +159,12 @@ export const AgregarPage = () => {
       )}
       <div className="overflow-y-auto p-3 flex flex-col h-full gap-2 max-w-2xl mx-auto bg-neutral-950/50 backdrop-blur-xs rounded-xl md:mt-12 md:border border-neutral-600 md:p-8">
         <h1 className="font-bold text-2xl text-primary mb-3">
-          Agregar nuevo futbolín
+          {t("titulo")}
         </h1>
 
         {/* CIUDAD */}
         <FormField>
-          <FormLabel>Ciudad*</FormLabel>
+          <FormLabel>{tComun("ciudad")}</FormLabel>
           <Controller
             control={control}
             name="ciudad"
@@ -180,7 +183,7 @@ export const AgregarPage = () => {
         <div className="mb-2">
           {noEncuentraElBar ? (
             <FormField>
-              <FormLabel>Dirección (incluye número)*</FormLabel>
+              <FormLabel>{t("direccion")}</FormLabel>
               <Controller
                 control={control}
                 name="direccion"
@@ -204,7 +207,7 @@ export const AgregarPage = () => {
             </FormField>
           ) : (
             <FormField>
-              <FormLabel>Nombre del bar/sala de juegos etc.*</FormLabel>
+              <FormLabel>{t("nombreBar")}</FormLabel>
               <Controller
                 control={control}
                 name="nombre"
@@ -235,14 +238,14 @@ export const AgregarPage = () => {
               checked={noEncuentraElBar}
               onChange={(e) => setNoEncuentraElBar(e.target.checked)}
             />
-            No aparece el bar que busco
+            {t("noApareceBar")}
           </label>
         </div>
 
         {/* SELECTORES DE TIPO Y DISTRIBUCIÓN */}
         <div className="flex items-center gap-2">
           <FormField>
-            <FormLabel>Tipo futbolín</FormLabel>
+            <FormLabel>{tComun("tipoFutbolin")}</FormLabel>
             <SelectorTipoFutbolin
               value={tipoFutbolin}
               onSelect={(t) => {
@@ -253,7 +256,7 @@ export const AgregarPage = () => {
           </FormField>
 
           <FormField>
-            <FormLabel>Distribución</FormLabel>
+            <FormLabel>{tComun("distribucion")}</FormLabel>
             <SelectorDistribucion
               value={distribucion}
               onSelect={(d) => {
@@ -266,7 +269,7 @@ export const AgregarPage = () => {
 
         {/* COMENTARIOS */}
         <FormField>
-          <FormLabel>Comentarios</FormLabel>
+          <FormLabel>{tComun("comentarios")}</FormLabel>
           <textarea
             value={comentarios}
             onChange={(e) => {
@@ -274,12 +277,12 @@ export const AgregarPage = () => {
               setValue("comentarios", e.target.value);
             }}
             className="border border-neutral-500 rounded-xl min-h-20 max-h-40 p-2 text-sm"
-            placeholder="Escribe aquí detalles útiles para el resto de usuarios"
+            placeholder={tComun("comentariosPlaceholder")}
           />
         </FormField>
 
         <Button
-          label="Agregar"
+          label={t("agregar")}
           onClick={handleSubmit(onSubmit)}
           icon={faPlus}
           loading={isSubmitting}

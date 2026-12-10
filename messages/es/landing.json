@@ -1,1 +1,103 @@
-{}
+{
+  "meta": {
+    "defaultDescription": "Descubre y agrega futbolines de tu ciudad, crea y participa en torneos y ligas!",
+    "title": "Futbolin.app: mapa de futbolines y bares con futbolín",
+    "description": "El mapa de futbolines de España: encuentra bares con futbolín en tu ciudad, mira la marca de cada mesa, añade los que falten y compite en el ranking de jugadores.",
+    "twitterDescription": "Descubre los mejores futbolines en tu ciudad, añade nuevos y compite en el ranking con el resto de jugadores.",
+    "keywords": "futbolín, futbolines, mapa de futbolines, ranking futbolín, jugadores de futbolín, bares con futbolín",
+    "imageAlt": "Mapa de futbolines y ranking de jugadores",
+    "ogLocale": "es_ES",
+    "inLanguage": "es-ES"
+  },
+  "nav": {
+    "logoAlt": "Logo de Futbol-In",
+    "menu": "Menu"
+  },
+  "hero": {
+    "imageAlt": "Futbolín vista desde el fondo",
+    "titleTop": "Futbolines",
+    "titleBottom": "cerca de ti",
+    "subtitle": "Descubre futbolines cerca de ti. Añade tus favoritos al mapa y compite en el ranking con la comunidad de jugadores.",
+    "fullMap": "Mapa completo",
+    "viewMap": "Ver mapa",
+    "addTable": "Añadir futbolín",
+    "viewFullMap": "Ver mapa completo",
+    "statTables": "Futbolines",
+    "statUsers": "Usuarios",
+    "scrollTop": "Volver arriba"
+  },
+  "map": {
+    "alt": "Mapa de futbolines",
+    "altCity": "Mapa de futbolines en {city}",
+    "viewInteractive": "Ver mapa interactivo",
+    "yourLocation": "Tu ubicación"
+  },
+  "features": {
+    "title": "Todo lo que necesitas para encontrar tu <accent>futbolín favorito</accent>",
+    "subtitle": "Una plataforma completa diseñada por y para amantes del futbolín",
+    "mapTitle": "Mapa Interactivo",
+    "mapDescription": "Encuentra futbolines cerca de ti con nuestro mapa en tiempo real. Filtra por tipo de futbolín y distancia.",
+    "communityTitle": "Comunidad Activa",
+    "communityDescription": "Únete al resto de jugadores. Comparte ubicaciones, valora bares y conecta con otros aficionados.",
+    "rankingTitle": "Ranking Global",
+    "rankingDescription": "Compite por ser el usuario que más futbolines ha añadido. Gana insignias y reconocimiento."
+  },
+  "howItWorks": {
+    "title": "Cómo funciona <accent>Futbol-in</accent>",
+    "subtitle": "Cuatro pasos simples para empezar a disfrutar",
+    "accountTitle": "Crea tu cuenta",
+    "accountDescription": "Regístrate gratis en segundos y únete a la comunidad de jugadores de futbolín.",
+    "addTitle": "Añade futbolines",
+    "addDescription": "Encuentra un futbolín en un bar y añádelo al mapa. Indica el tipo de futbolín y agrega comentarios.",
+    "rankTitle": "Sube en el ranking",
+    "rankDescription": "Cada futbolín que añadas suma puntos. Compite por ser el número uno de tu ciudad.",
+    "shareTitle": "Comparte y juega",
+    "shareDescription": "Invita a tus amigos, descubre nuevos lugares y disfruta del mejor futbolín."
+  },
+  "ranking": {
+    "badge": "Ranking en Vivo",
+    "title": "Top Contribuidores",
+    "subtitle": "Los usuarios que más futbolines han añadido a la comunidad",
+    "avatarAlt": "Imagen de perfil de {user}",
+    "tables": "futbolines",
+    "viewFull": "Ver Ranking Completo"
+  },
+  "cities": {
+    "title": "Encuentra futbolines en tu ciudad",
+    "subtitle": "Futbolines en las principales ciudades",
+    "imageAlt": "Imagen de {city}",
+    "tablesIn": "Futbolines en"
+  },
+  "brands": {
+    "title": "¿Tienes tus preferencias? Encuentra tu <accent>marca favorita</accent>"
+  },
+  "cta": {
+    "title": "Empieza a descubrir futbolines hoy",
+    "titleCity": "Empieza a descubrir futbolines en <accent>{city}</accent> hoy",
+    "subtitle": "Únete a la comunidad más grande de jugadores de futbolín. Descarga la app gratis y encuentra tu próxima partida.",
+    "download": "Descargar App",
+    "demo": "Ver Demo",
+    "platforms": "Disponible en iOS y Android"
+  },
+  "footer": {
+    "logoAlt": "Logo Futbol-in",
+    "tagline": "La plataforma definitiva para encontrar y compartir futbolines en tu ciudad.",
+    "product": "Producto",
+    "features": "Características",
+    "howItWorks": "Cómo funciona",
+    "ranking": "Ranking",
+    "download": "Descargar App",
+    "tables": "Futbolines",
+    "tablesIn": "Futbolines en {city}",
+    "allProvinces": "Todas las provincias",
+    "company": "Empresa",
+    "about": "Nosotros",
+    "contact": "Contacto",
+    "legal": "Legal",
+    "privacy": "Privacidad y cookies",
+    "terms": "Términos y legal",
+    "copyright": "© 2025 Futbol-in. Todos los derechos reservados.",
+    "instagram": "Instagram de Futbolin-app",
+    "linkedin": "Linkedin de Futbolin-app"
+  }
+}

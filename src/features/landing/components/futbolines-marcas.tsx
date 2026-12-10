@@ -1,16 +1,17 @@
 
 import { marcas } from "@/src/shared/db/marcas";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { Link } from "@/src/i18n/navigation";
 
 export const FutbolinesMarcas = () => {
+  const t = useTranslations("landing.brands");
   return (
     <section id="marcas" className="py-24 relative">
       <div className="container mx-auto px-4">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-balance">
-            ¿Tienes tus preferencias? Encuentra tu{" "}
-            <span className="text-primary">marca favorita</span>
+            {t.rich("title", { accent: (c) => <span className="text-primary">{c}</span> })}
           </h2>
         </div>
 

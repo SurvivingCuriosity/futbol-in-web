@@ -1,5 +1,6 @@
 import { ciudades } from "@/src/shared/assets/ciudades/ciudades";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { Link } from "@/src/i18n/navigation";
 import { slugify } from "../../ciudades/localidades";
 
@@ -20,15 +21,16 @@ const BENTO = [
 ];
 
 export const FutbolinesCities = () => {
+  const t = useTranslations("landing.cities");
   return (
     <section id="cities" className="py-24 relative">
       <div className="container mx-auto px-4">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-balance">
-            Encuentra futbolines en tu ciudad
+            {t("title")}
           </h2>
           <p className="text-xl text-muted-foreground text-pretty">
-            Futbolines en las principales ciudades
+            {t("subtitle")}
           </p>
         </div>
 
@@ -44,14 +46,14 @@ export const FutbolinesCities = () => {
               >
                 <Image
                   src={city.image}
-                  alt={`Imagen de ${city.name}`}
+                  alt={t("imageAlt", { city: city.name })}
                   fill
                   sizes={grande ? "(min-width: 768px) 50vw, 100vw" : "(min-width: 768px) 25vw, 50vw"}
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-neutral-950 via-neutral-950/30 to-transparent" />
                 <p className="relative z-10 p-4 md:p-5 leading-tight">
-                  <span className="block text-xs md:text-sm text-neutral-300">Futbolines en</span>
+                  <span className="block text-xs md:text-sm text-neutral-300">{t("tablesIn")}</span>
                   <span className={`block font-bold text-white group-hover:text-primary transition-colors ${grande ? "text-2xl md:text-4xl" : "text-xl md:text-2xl"}`}>
                     {city.name}
                   </span>

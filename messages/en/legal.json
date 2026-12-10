@@ -1,1 +1,179 @@
-{}
+{
+  "shared": {
+    "courtesyNotice": "This English version is a courtesy translation. In case of any discrepancy, the <link>Spanish version</link> prevails.",
+    "updated": "Last updated: {date}",
+    "tocLabel": "Table of contents",
+    "tocTitle": "Contents",
+    "backToTop": "Back to top ↑"
+  },
+  "terminos": {
+    "metaTitle": "Terms of Use and Legal Notice",
+    "title": "Terms of Use and Legal Notice",
+    "descripcion": {
+      "title": "1. Description of the service",
+      "p1": "<strong>Futbolin.app</strong> is a free platform for discovering foosball tables, adding locations and taking part in a public player ranking. We do not currently display advertising. Additional features may be added in the future, which will be communicated and updated in the relevant policies."
+    },
+    "cuenta": {
+      "title": "2. Account and authentication",
+      "li1": "Direct registration (email/password) and sign-in with Google.",
+      "li2": "You must keep your credentials confidential.",
+      "li3": "We may request email verification to activate the account.",
+      "li4": "You may delete your account from the app whenever you wish (this deletes your personal data; see the details in Privacy)."
+    },
+    "usoAceptable": {
+      "title": "3. Acceptable use",
+      "li1": "Do not post erroneous or deliberately false information.",
+      "li2": "Do not upload content that is illegal, offensive or that infringes third-party rights.",
+      "li3": "Do not attempt to harm the platform (spam, abusive scraping, attacks, reverse engineering).",
+      "li4": "Respect the community and the owners of the venues."
+    },
+    "contenido": {
+      "tocTitle": "4. Contributed content",
+      "title": "4. User-contributed content",
+      "p1": "Users may contribute functional information (bar, city, type of foosball table) and text comments when creating a spot. By submitting it, you confirm that it is truthful and does not infringe any rights.",
+      "p2": "We may moderate or remove content that breaches these terms or the law."
+    },
+    "ranking": {
+      "title": "5. Ranking and profiles",
+      "p1": "The ranking is public and shows your <strong>nickname</strong> and game metrics. Your <strong>email is never public</strong>. Additional visibility settings may be added in the future."
+    },
+    "propiedad": {
+      "title": "6. Intellectual property",
+      "p1": "The software, design and brand of Futbolin.app belong to their owners. The brands of tables/companies shown belong to their respective owners. Their use on Futbolin.app is purely for identification purposes.",
+      "p2": "<strong>Foosball table database.</strong> The set of locations, venues, brands and other map data is a database created, verified and maintained by Futbolin.app and its community, protected by the <em>sui generis</em> right of the maker of a database (arts. 133 et seq. of Real Decreto Legislativo 1/1996, Ley de Propiedad Intelectual (Spanish Intellectual Property Act), and Directive 96/9/EC).",
+      "li1": "You may consult it freely for personal use through the website and the app.",
+      "li2": "Without prior written authorization, the extraction or re-utilization of all or a substantial part of the database is prohibited, as is the repeated extraction of insubstantial parts, by any means (scraping, use of the API outside the official applications, manual copying, etc.), and in particular its incorporation into other maps, directories, applications or services.",
+      "li3": "The Futbolin.app API is for the exclusive use of the official applications. The fact that it is technically accessible does not grant any license over the data.",
+      "li4": "Would you like to use the data or collaborate? Write to us (see Contact): we are open to agreements with attribution."
+    },
+    "serviciosTerceros": {
+      "title": "7. Third-party services",
+      "p1": "We use providers for infrastructure and analytics (e.g., MongoDB Atlas on AWS, Google Cloud Storage, Umami). Their use is governed by their own terms; we select them for their reliability and compliance."
+    },
+    "disponibilidad": {
+      "title": "8. Availability and changes",
+      "p1": "The service is provided “as is”. We may modify, suspend or discontinue features without prior notice in order to maintain or improve the platform."
+    },
+    "responsabilidad": {
+      "title": "9. Limitation of liability",
+      "p1": "To the extent permitted by law, we are not liable for indirect damages, loss of data or loss of profits arising from the use of the service. We will make reasonable efforts regarding security and continuity."
+    },
+    "terminacion": {
+      "title": "10. Termination",
+      "p1": "You may close your account whenever you wish. We may suspend or cancel accounts that breach these terms or the law."
+    },
+    "jurisdiccion": {
+      "title": "11. Governing law and jurisdiction",
+      "p1": "These terms are governed by Spanish law. Any dispute shall be submitted to the competent courts of Salamanca (Spain), unless consumer protection regulations provide otherwise."
+    },
+    "contacto": {
+      "title": "12. Contact",
+      "p1": "Legal inquiries: <mail>contacto@futbolin.app</mail>"
+    }
+  },
+  "privacidad": {
+    "metaTitle": "Privacy and Cookies",
+    "title": "Privacy and Cookie Policy",
+    "responsable": {
+      "title": "1. Data controller",
+      "p1": "<strong>Futbolin.app</strong> is managed by <strong>Fernando Rodríguez (Salamanca, Spain)</strong> as the controller of the processing of personal data.",
+      "p2": "Contact email for privacy matters: <mail>contacto@futbolin.app</mail>"
+    },
+    "datos": {
+      "title": "2. Data we process",
+      "li1": "<strong>Account</strong>: email, name and nickname.",
+      "li2": "<strong>Profile photo</strong> (if you upload one).",
+      "li3": "<strong>Location</strong>: we may access your location to show nearby foosball tables, but <strong>it is not stored</strong>.",
+      "li4": "<strong>Functional content</strong>: city, bar and type of foosball table when creating a spot, and associated comments.",
+      "li5": "<strong>Analytics</strong>: aggregated statistics with Umami (without cookies or personal identification)."
+    },
+    "fines": {
+      "title": "3. Purposes and legal basis",
+      "li1": "<strong>Managing your account</strong> and enabling the use of the service (legal basis: performance of a contract).",
+      "li2": "<strong>Verifying your email</strong> (emails are sent for verification only) (basis: legitimate interest / performance of a contract).",
+      "li3": "<strong>Displaying public profile and ranking</strong> (nickname and game data only, never your email) (basis: performance of a contract / legitimate interest of the community).",
+      "li4": "<strong>Improving the service</strong> with aggregated metrics (basis: legitimate interest).",
+      "p1": "We do not disclose data to third parties for commercial purposes."
+    },
+    "donde": {
+      "title": "4. Where data is stored",
+      "li1": "<strong>Users</strong>: MongoDB Atlas (AWS infrastructure).",
+      "li2": "<strong>Images</strong>: Google Cloud Storage."
+    },
+    "transferencias": {
+      "title": "5. International transfers",
+      "p1": "Data may be hosted outside the EEA (due to the AWS/GCP infrastructure). We work with providers that apply contractual (standard clauses) and security measures equivalent to the RGPD (GDPR)."
+    },
+    "plazos": {
+      "title": "6. Retention periods",
+      "li1": "Account and profile: for as long as you keep your account active.",
+      "li2": "Profile photo: it is deleted when you change it or delete the account.",
+      "li3": "Aggregated logs/analytics: without personal identification."
+    },
+    "derechos": {
+      "title": "7. Your rights",
+      "p1": "You may exercise access, rectification, erasure, objection, restriction and portability:",
+      "li1": "<strong>Deleting your account and data</strong> directly from the app (preferred).",
+      "li2": "Or by writing to <mail>contacto@futbolin.app</mail>.",
+      "p2": "If you need to, you may also lodge a complaint with the AEPD (Spanish Data Protection Agency, Spain)."
+    },
+    "menores": {
+      "title": "8. Minors",
+      "p1": "The service may be used by minors <strong>with the consent</strong> of their parents or guardians. We do not process data for commercial or profiling purposes."
+    },
+    "seguridad": {
+      "title": "9. Security",
+      "p1": "We apply appropriate technical and organizational measures (encryption in transit, access controls and deletion at the user's request). Even so, no system is 100% immune."
+    },
+    "cookies": {
+      "title": "10. Cookies and local storage",
+      "p1": "We do not use tracking cookies. We use <strong>local storage (localStorage)</strong> to keep you signed in; it is strictly necessary for the operation of the service."
+    },
+    "analitica": {
+      "title": "11. Analytics (Umami)",
+      "p1": "We use <strong>Umami Cloud</strong> with a cookie-free script (cookieless mode). We collect aggregated metrics (page views, traffic source) without identifying you or tracking you across sites."
+    },
+    "cambios": {
+      "title": "12. Changes to this policy",
+      "p1": "If in the future we add advertising or other features that involve new cookies or processing, we will update this policy and, where applicable, ask for your consent."
+    },
+    "contacto": {
+      "title": "13. Contact",
+      "p1": "For questions or to exercise your rights: <mail>contacto@futbolin.app</mail>"
+    }
+  },
+  "nosotros": {
+    "metaTitle": "About us",
+    "metaDescription": "Who is behind Futbolin.app, the collaborative map of foosball tables in Spain, and why we do it.",
+    "title": "About Futbolin.app",
+    "subtitle": "A simple idea born among friends, turned into a living map of foosball in Spain.",
+    "p1": "It all started one afternoon, over a beer on a terrace. I was telling a friend how frustrating it was not knowing where to find foosball tables when I travelled, and that conversation gave me the push to create <strong>Futbolin.app</strong>: an app to discover, add and share the foosball tables in every city.",
+    "p2": "What began as a practical idea became a personal project that combines two passions: technology and foosball. In just three months I built a first working version, although the project keeps growing and evolving. Today, after more than a year of development, it keeps getting better thanks to the community that uses it and contributes every day.",
+    "p3": "<strong>The goal</strong> has always been clear: to solve a real problem and, at the same time, connect people. Futbolin.app doesn't just show you where to play, it's also the perfect excuse to travel, meet new people and discover bars and venues with the best foosball atmosphere.",
+    "p4": "In the medium term, the aim is simple: <strong>to fill the map with foosball tables from all over Spain.</strong> In the long term, the dream is even bigger: to create a decentralized system of <strong>leagues and tournaments</strong>, where any person or bar can organize matches and the community takes part directly from the app.",
+    "p5": "<strong>Technology:</strong> Futbolin.app is built with React, Next.js and React Native. The backend runs on Express, MongoDB and Mongoose, validated with Zod. Data is stored in <em>MongoDB Atlas</em>, images in <em>Google Cloud Storage</em> and emails are sent through <em>Amazon SES</em>. All developed by a single person: <strong>Fernando Rodríguez Esteban</strong>, with occasional help from friends in marketing and communications.",
+    "p6": "Futbolin.app is <strong>free and ad-free</strong>. In the future, some form of monetization may be added, but the spirit of the project will stay the same: enjoying foosball, plain and simple.",
+    "cierre": "Futbolin.app is community, curiosity and play. If you like foosball, this map is yours too."
+  },
+  "contacto": {
+    "metaTitle": "Contact",
+    "metaDescription": "Write to us: questions, collaborations, bars that want to be listed or anything else about Futbolin.app.",
+    "title": "Get in touch",
+    "intro": "If you have questions, suggestions or just want to say hi, you can write to me directly. Every idea to improve Futbolin.app is welcome!",
+    "emailTitle": "Email",
+    "emailText": "You can write to me at any time:",
+    "instagramText": "Follow us for news and foosball tournaments:",
+    "cierre": "I'll be happy to read your messages and ideas"
+  },
+  "descargar": {
+    "metaTitle": "Download the foosball app for iOS and Android",
+    "metaDescription": "Download Futbolin.app: the map of foosball tables in Spain on your phone. Find bars with foosball, add tables and challenge other players.",
+    "title": "Mobile version",
+    "intro": "We are working on the native version of Futbolin.app for the <store>App Store</store> and <store>Google Play</store>. Very soon you'll be able to enjoy a smooth, optimized experience made for your phone.",
+    "googlePlay": "Coming soon to Google Play",
+    "appStore": "Coming soon to the App Store",
+    "pronto": "We're putting the finishing touches on it... almost there!",
+    "imageAlt": "Futbolin.app mobile preview",
+    "volver": "← Back to the home page"
+  }
+}

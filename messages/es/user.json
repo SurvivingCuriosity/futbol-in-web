@@ -1,1 +1,89 @@
-{}
+{
+  "errores": {
+    "cargarTuPerfil": "No hemos podido cargar tu perfil.",
+    "cargarEstePerfil": "No hemos podido cargar este perfil.",
+    "jugadorNoExiste": "Este jugador no existe.",
+    "sinPerfil": "Ups... Parece que no tienes perfil"
+  },
+  "verificarEmail": {
+    "aviso": "Debes verificar tu correo electrónico",
+    "enlace": "Verificar correo"
+  },
+  "perfil": {
+    "editarPerfil": "Editar perfil",
+    "salir": "Salir",
+    "misFutbolines": "Mis futbolines",
+    "sinFutbolines": "Aún no has agregado ningún futbolín",
+    "imagenAlt": "Imagen de usuario"
+  },
+  "editar": {
+    "miPerfil": "Mi perfil",
+    "titulo": "Editar perfil",
+    "guardar": "Guardar",
+    "nombreUsuario": "Nombre de usuario",
+    "nombre": "Nombre",
+    "ciudad": "Ciudad",
+    "posicion": "Posición favorita",
+    "cambiarEmail": "Cambiar email",
+    "cambiarContrasena": "Cambiar contraseña",
+    "eliminarCuenta": "Eliminar mi cuenta",
+    "actualizado": "Perfil actualizado correctamente",
+    "errorActualizar": "Error al actualizar usuario",
+    "errorDesconocido": "Error desconocido al actualizar"
+  },
+  "imagen": {
+    "alt": "Imagen de usuario",
+    "avatarAlt": "Avatar",
+    "cambiar": "Cambiar imagen",
+    "recortarAlt": "Recortar",
+    "cancelar": "Cancelar",
+    "confirmarRecorte": "Confirmar recorte",
+    "actualizada": "Imagen actualizada correctamente",
+    "eliminada": "Imagen eliminada",
+    "error": "Error al actualizar la imagen ({status})"
+  },
+  "email": {
+    "titulo": "Cambiar email",
+    "aviso": "Deberás volver a confirmar el nuevo email a través de un código enviado a tu nuevo email.",
+    "actual": "Email actual",
+    "nuevo": "Nuevo email",
+    "confirmar": "Confirmar nuevo email",
+    "contrasena": "Contraseña",
+    "cancelar": "Cancelar",
+    "enviar": "Cambiar email",
+    "actualizado": "Email actualizado. Revisa tu bandeja para confirmar el cambio.",
+    "error": "Error al cambiar el email"
+  },
+  "pass": {
+    "titulo": "Cambiar contraseña",
+    "actual": "Contraseña actual",
+    "nueva": "Nueva contraseña",
+    "confirmar": "Confirmar nueva contraseña",
+    "cancelar": "Cancelar",
+    "enviar": "Cambiar contraseña",
+    "cambiada": "Contraseña cambiada correctamente",
+    "error": "Error al cambiar contraseña",
+    "errorInesperado": "Error inesperado"
+  },
+  "eliminar": {
+    "titulo": "Vaya...",
+    "aviso": "Estás a punto de eliminar tu cuenta. Se eliminarán todos tus datos personales, los futbolines que hayas agregado permanecerán en la aplicación.",
+    "instruccion": "Escribe \"{frase}\" para continuar.",
+    "frase": "Quiero eliminar mi cuenta",
+    "cancelar": "Cancelar",
+    "confirmar": "Eliminar cuenta",
+    "eliminada": "Se han eliminado tus datos.",
+    "error": "Error al eliminar cuenta",
+    "errorCuenta": "Error al eliminar la cuenta"
+  },
+  "medallas": {
+    "explorador": "Explorador",
+    "exploradorTooltip": "Ha agregado futbolines en {count, plural, one {# provincia} other {# provincias}} distintas",
+    "pionero": "Pionero",
+    "pioneroTooltip": "Ha agregado el primer futbolín de {provincias}",
+    "fundador": "Fundador",
+    "fundadorTooltip": "Miembro desde {fecha, date, ::yMd}",
+    "perfilCompleto": "Perfil 100%",
+    "perfilCompletoTooltip": "Perfil completado al 100%"
+  }
+}

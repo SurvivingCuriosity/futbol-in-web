@@ -12,6 +12,7 @@ import {
 import { SpotDTO } from "futbol-in-core/types";
 import { Button } from "futbol-in-ui";
 import { Star } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { useRouter } from "@/src/i18n/navigation";
 import { useGetBarInfo } from "../../../features/futbolines/detalle/hooks/useGetBarInfo";
 import { TarjetaFutbolinEnBar } from "./TarjetaFutbolinEnBar";
@@ -24,6 +25,7 @@ export function TarjetaBar({
   closeCallback?: () => void;
 }) {
   const router = useRouter();
+  const t = useTranslations("common.bar");
   const {
     data: bar,
     isLoading,
@@ -33,14 +35,14 @@ export function TarjetaBar({
   const { data: allFutbolines } = useAllFutbolines();
   
   if (isLoading) return <TarjetaBarSkeleton />;
-  if (error || !bar) return <EstadoError mensaje="No hemos podido cargar la información del local." />;
+  if (error || !bar) return <EstadoError mensaje={t("errorCarga")} />;
 
   const futbolines = allFutbolines?.filter(
     (f) => f.googlePlaceId === bar.placeId
   );
 
   const handleShare = async () => {
-    const text = `${bar.nombre} en ${futbolin.ciudad} futbolines disponibles en Futbol-in`;
+    const text = t("compartir", { bar: bar.nombre, ciudad: futbolin.ciudad });
     const url = typeof window !== "undefined" ? window.location.href : "";
 
     if (navigator.share) {
@@ -89,7 +91,7 @@ export function TarjetaBar({
                 <div className="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-accent/10 border border-accent/20 w-fit mr-2">
                   <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
                   <span className="text-sm font-medium text-accent">
-                    Abierto
+                    {t("abierto")}
                   </span>
                 </div>
               )}
@@ -132,7 +134,7 @@ export function TarjetaBar({
             onClick={handleShare}
           />
           <Button
-            label="Cómo llegar"
+            label={t("comoLlegar")}
             icon={faShare}
             variant="neutral-outline"
             onClick={handleOpenMaps}
@@ -141,7 +143,7 @@ export function TarjetaBar({
           />
           {bar.telefono && (
             <Button
-              label="Llamar"
+              label={t("llamar")}
               icon={faPhone}
               size="sm"
               variant="neutral-outline"

@@ -18,6 +18,7 @@ import { SpotDTO, UserDTO } from "futbol-in-core/types";
 import { Button, TextInput } from "futbol-in-ui";
 import dynamic from "next/dynamic";
 import { useRouter } from "@/src/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 
 const SelectorMunicipio = dynamic(
@@ -62,6 +63,8 @@ export const EditarFutbolinPage = ({ futbolin, owner }: Props) => {
     useEditarFutbolin();
   const { confirm } = useConfirmDialog();
   const router = useRouter();
+  const t = useTranslations("futbolines.editar");
+  const tComun = useTranslations("futbolines.comun");
 
   const isOwner = user?.id === owner?.id;
   const isAdmin = user?.role.includes(UserRole.ADMIN);
@@ -76,10 +79,10 @@ export const EditarFutbolinPage = ({ futbolin, owner }: Props) => {
   const handleSubmit = async () => {
     if (!hayCambios || isEditandoFutbolin) return;
     const acepta = await confirm({
-      title: "¿Estás seguro?",
-      description: "Esta acción no se puede deshacer",
-      confirmText: "Actualizar",
-      cancelText: "Cancelar",
+      title: tComun("seguro"),
+      description: tComun("noDeshacer"),
+      confirmText: t("actualizar"),
+      cancelText: tComun("cancelar"),
     });
     if (acepta) {
       editarFutbolin({
@@ -93,10 +96,10 @@ export const EditarFutbolinPage = ({ futbolin, owner }: Props) => {
 
   const handleEliminarFutbolin = async () => {
     const acepta = await confirm({
-      title: "¿Estás seguro?",
-      description: "Esta acción no se puede deshacer",
-      confirmText: "Eliminar",
-      cancelText: "Cancelar",
+      title: tComun("seguro"),
+      description: tComun("noDeshacer"),
+      confirmText: tComun("eliminar"),
+      cancelText: tComun("cancelar"),
     });
     if (acepta) {
       eliminarFutbolin({
@@ -108,24 +111,23 @@ export const EditarFutbolinPage = ({ futbolin, owner }: Props) => {
 
   if (!isOwner && !isAdmin)
     return (
-      <p>Este futbolín solo puede ser editado por el usuario que lo creó</p>
+      <p>{t("soloPropietario")}</p>
     );
 
   return (
     <GoBackWrapper>
       <div className="p-3 flex flex-col max-w-2xl mx-auto bg-neutral-950/50 backdrop-blur-xs rounded-xl md:mt-12 md:border border-neutral-600 md:p-8 overflow-y-auto">
         <h1 className="font-bold text-2xl text-primary mb-3">
-          Editar futbolín
+          {t("titulo")}
         </h1>
         <div className="flex items-center gap-1 bg-neutral-800 rounded-lg p-2 text-xs text-neutral-500 mb-3">
           <FontAwesomeIcon icon={faInfoCircle} />
           <p>
-            No puedes modificar la ciudad ni el bar en el que se encuentra el
-            futbolín. Debes eliminar el futbolín y volver a agregarlo.
+            {t("aviso")}
           </p>
         </div>
         <FormField>
-          <FormLabel>Ciudad*</FormLabel>
+          <FormLabel>{tComun("ciudad")}</FormLabel>
           <SelectorMunicipio
             onSelect={() => {}}
             value={{
@@ -138,7 +140,7 @@ export const EditarFutbolinPage = ({ futbolin, owner }: Props) => {
         </FormField>
 
         <FormField>
-          <FormLabel>Establecimiento (bar o dirección)</FormLabel>
+          <FormLabel>{t("establecimiento")}</FormLabel>
           <SelectorBar
             onSelect={() => {}}
             ciudad={""}
@@ -152,7 +154,7 @@ export const EditarFutbolinPage = ({ futbolin, owner }: Props) => {
 
         <div className="flex items-center gap-2">
           <FormField>
-            <FormLabel>Tipo futbolín</FormLabel>
+            <FormLabel>{tComun("tipoFutbolin")}</FormLabel>
             <SelectorTipoFutbolin
               value={updatedFutbolin.tipoFutbolin}
               onSelect={(nuevoTipo) =>
@@ -164,7 +166,7 @@ export const EditarFutbolinPage = ({ futbolin, owner }: Props) => {
             />
           </FormField>
           <FormField>
-            <FormLabel>Distribución</FormLabel>
+            <FormLabel>{tComun("distribucion")}</FormLabel>
             <SelectorDistribucion
               value={updatedFutbolin.distribucion}
               onSelect={(nuevaDistribucion) =>
@@ -177,7 +179,7 @@ export const EditarFutbolinPage = ({ futbolin, owner }: Props) => {
           </FormField>
         </div>
         <FormField>
-          <FormLabel>Comentarios</FormLabel>
+          <FormLabel>{tComun("comentarios")}</FormLabel>
           <textarea
             value={updatedFutbolin.comentarios}
             onChange={(t) => {
@@ -187,12 +189,12 @@ export const EditarFutbolinPage = ({ futbolin, owner }: Props) => {
               }));
             }}
             className="border border-neutral-500 rounded-xl min-h-20 max-h-40 p-2 text-sm"
-            placeholder="Escribe aquí detalles útiles para el resto de usuarios"
+            placeholder={tComun("comentariosPlaceholder")}
           ></textarea>
         </FormField>
         <div className="flex items-center gap-2">
           <Button
-            label="Actualizar"
+            label={t("actualizar")}
             onClick={handleSubmit}
             icon={faPen}
             disabled={!hayCambios || isEliminandoFutbolin}
@@ -200,7 +202,7 @@ export const EditarFutbolinPage = ({ futbolin, owner }: Props) => {
           />
           {(isOwner || isAdmin) && (
             <Button
-              label="Eliminar"
+              label={tComun("eliminar")}
               onClick={handleEliminarFutbolin}
               icon={faTrash}
               variant="danger-outline"

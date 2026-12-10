@@ -4,9 +4,12 @@ import { timeAgo } from "@/src/shared/utils/timeAgo";
 import { useRouter } from "@/src/i18n/navigation";
 import { CarruselFutbolinesSkeleton } from "@/src/shared/components/Skeleton";
 import { FutbolinesCercanos } from "./FutbolinesCercanos";
+import { useLocale, useTranslations } from "next-intl";
 
 export const HomePage = () => {
   const router = useRouter();
+  const t = useTranslations("home.ultimos");
+  const locale = useLocale();
 
   const {
     ultimosFutbolines,
@@ -17,7 +20,7 @@ export const HomePage = () => {
     <div className="p-3 md:p-6 max-w-4xl mx-auto">
       <div className="mb-4 md:mb-8 flex flex-col md:p-6 md:bg-neutral-900 md:rounded-2xl">
         <h2 className="text-primary text-2xl font-bold mb-2">
-          Últimos futbolines
+          {t("titulo")}
         </h2>
         {isLoadingUltimos ? (
           <CarruselFutbolinesSkeleton />
@@ -31,7 +34,7 @@ export const HomePage = () => {
                 <TarjetaFutbolin
                   futbolin={f}
                   onClick={() => router.push(`/app/bar/${f.id}`)}
-                  bottomText={`Agregado hace ${timeAgo(new Date(f.createdAt))}`}
+                  bottomText={t("agregadoHace", { tiempo: timeAgo(new Date(f.createdAt), locale) })}
                 />
               </div>
             ))}

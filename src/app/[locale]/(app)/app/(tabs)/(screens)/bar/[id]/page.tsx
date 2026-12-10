@@ -8,9 +8,11 @@ import { GoBackWrapper } from "@/src/shared/components/GoBackWrapper";
 import { BarDetalleSkeleton } from "@/src/shared/components/Skeleton";
 import { useAllFutbolines } from "@/src/shared/hooks/useGetAllFutbolines";
 import { useParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 
 export default function Page() {
   const params = useParams();
+  const t = useTranslations("futbolines.detalle");
 
   const { data: allFutbolines, isLoading, error, refetch } = useAllFutbolines();
 
@@ -38,10 +40,10 @@ export default function Page() {
       </GoBackWrapper>
     );
   if (error || errorBar || errorOwner)
-    return <EstadoError mensaje="No hemos podido cargar este local." onRetry={() => refetch()} />;
+    return <EstadoError mensaje={t("errorCargarLocal")} onRetry={() => refetch()} />;
   if (!futbolin || !futbolines?.length)
-    return <EstadoError mensaje="Parece que este futbolín ya no existe." />;
-  if (!bar) return <EstadoError mensaje="No encontramos la información de este local." />;
+    return <EstadoError mensaje={t("yaNoExiste")} />;
+  if (!bar) return <EstadoError mensaje={t("sinInfoLocal")} />;
 
   return <DetalleBarScreen futbolines={futbolines} owner={owner} bar={bar} />;
 }

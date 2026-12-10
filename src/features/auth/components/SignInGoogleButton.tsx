@@ -11,15 +11,18 @@ import {
 import { UserStatus } from "futbol-in-core/enum";
 import { jwtDecode } from "jwt-decode";
 import { useRouter } from "@/src/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
 import toast from "react-hot-toast";
 
 export const GoogleSignInButton = ({ context }: { context?: Context }) => {
   const { login } = useAuth();
   const router = useRouter();
+  const t = useTranslations("auth.google");
+  const locale = useLocale();
 
   const handleSuccess = async (response: GoogleCredentialResponse) => {
     if (!response.credential) {
-      toast.error("No se recibió el token de Google");
+      toast.error(t("sinToken"));
       return;
     }
 
@@ -35,7 +38,7 @@ export const GoogleSignInButton = ({ context }: { context?: Context }) => {
 
       const json = await res.json();
       if (!json.success || !json.data.token) {
-        toast.error(json.message || "Error al iniciar sesión con Google");
+        toast.error(json.message || t("errorLogin"));
         return;
       }
 
@@ -58,12 +61,12 @@ export const GoogleSignInButton = ({ context }: { context?: Context }) => {
           : destinoTrasLogin(nextDeLaUrl())
       );
     } catch (error) {
-      toast.error("Error al autenticar con Google");
+      toast.error(t("errorAutenticar"));
       console.error(error);
     }
   };
 
-  const handleError = () => toast.error("Error en el login con Google");
+  const handleError = () => toast.error(t("error"));
 
   return (
     <div className="flex justify-center w-full">
@@ -72,7 +75,7 @@ export const GoogleSignInButton = ({ context }: { context?: Context }) => {
         onError={handleError}
         shape="circle"
         theme="filled_black"
-        locale="es"
+        locale={locale}
         ux_mode="popup"
         useOneTap
         text={context === "signup" ? "signup_with" : "signin_with"}

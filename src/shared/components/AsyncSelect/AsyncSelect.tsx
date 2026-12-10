@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import AsyncSelect from "react-select/async";
 import type { OptionProps } from "react-select";
@@ -27,15 +28,16 @@ export interface AsyncSelectProps<T extends OptionType> {
 export function CustomAsyncSelect<T extends OptionType>(
   props: AsyncSelectProps<T>
 ) {
+  const t = useTranslations("common.select");
   const {
     value,
     onSelect,
     loadOptions,
     disabled = false,
-    placeholder = "Escribe para buscar",
-    noOptionsMessage = "Sin resultados",
-    emptyInputMessage = "Escribe para buscar...", // 👈 NUEVO
-    loadingMessage = "Cargando...",
+    placeholder = t("placeholder"),
+    noOptionsMessage = t("sinResultados"),
+    emptyInputMessage = t("escribeParaBuscar"), // 👈 NUEVO
+    loadingMessage = t("cargando"),
     debounceDelay = 250,
     renderOption,
   } = props;

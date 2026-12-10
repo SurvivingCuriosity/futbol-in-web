@@ -2,12 +2,14 @@ import { useEffect } from "react";
 import { SpotDTO } from "futbol-in-core/types";
 import { useMapaStore } from "../store/useMapaStore";
 import { MarcadorFutbolin } from "../components/MarcadorFutbolin";
+import { useTextosMarcador } from "./useTextosMarcador";
 
 export function useSelectedOverlay(
   map: google.maps.Map | null,
   selectedMarker: SpotDTO | null
 ) {
   const showTarjeta = useMapaStore((state) => state.showTarjeta);
+  const textos = useTextosMarcador();
 
   useEffect(() => {
     if (!map || !selectedMarker || !window.google || !showTarjeta) return;
@@ -20,7 +22,8 @@ export function useSelectedOverlay(
     const el = MarcadorFutbolin.getHTML(
       selectedMarker.tipoFutbolin,
       hasIncidencia,
-      selectedMarker.id
+      selectedMarker.id,
+      textos(selectedMarker.tipoFutbolin)
     );
     el.id = "selected-marker";
     el.classList.add("animate-bounce", "border-2!", "border-primary!");
@@ -50,5 +53,5 @@ export function useSelectedOverlay(
     overlay.setMap(map);
 
     return () => overlay.setMap(null);
-  }, [map, selectedMarker, showTarjeta]);
+  }, [map, selectedMarker, showTarjeta, textos]);
 }

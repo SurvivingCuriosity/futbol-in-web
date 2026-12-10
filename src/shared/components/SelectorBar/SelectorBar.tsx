@@ -1,6 +1,7 @@
 "use client";
 import { IMapItem } from "futbol-in-core/types";
 import { CustomAsyncSelect } from "futbol-in-ui";
+import { useTranslations } from "next-intl";
 import { SingleValue } from "react-select";
 import { fetchBares, getCoordinatesFromPlaceId } from "./api";
 
@@ -20,7 +21,7 @@ export default function SelectorBar({
   onSelectPlaceOption,
   disabled,
   value,
-  placeholder = "Escribe para buscar..."
+  placeholder,
 }: {
   ciudad?:string
   onSelect: (
@@ -34,6 +35,7 @@ export default function SelectorBar({
   value?: PlaceOption
   placeholder?: string;
 }) {
+  const t = useTranslations("common.select");
   const handleSelect = async (place: SingleValue<PlaceOption>) => {
     if (!place) return;
     const coords = await getCoordinatesFromPlaceId(place.value);
@@ -58,9 +60,10 @@ export default function SelectorBar({
       onSelect={handleSelect}
       loadOptions={(input)=>fetchBares(input, ciudad)}
       disabled={disabled}
-      placeholder={placeholder}
-      noOptionsMessage="No hay resultados"
-      loadingMessage="Cargando..."
+      placeholder={placeholder ?? t("escribeParaBuscar")}
+      noOptionsMessage={t("noHayResultados")}
+      emptyInputMessage={t("escribeParaBuscar")}
+      loadingMessage={t("cargando")}
     />
   );
 }

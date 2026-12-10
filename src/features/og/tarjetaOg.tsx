@@ -1,4 +1,7 @@
 import { readFile } from "fs/promises";
+import en from "@/messages/en";
+import es from "@/messages/es";
+import { createTranslator } from "next-intl";
 import { ImageResponse } from "next/og";
 import path from "path";
 
@@ -13,15 +16,23 @@ const png = async (publicPath: string) => {
   }
 };
 
+// Estas rutas están fuera de [locale]: el idioma llega en ?lang=en (español por defecto).
+export const traductorOg = (request: Request) => {
+  const locale = new URL(request.url).searchParams.get("lang") === "en" ? "en" : "es";
+  return { locale, t: createTranslator({ locale, messages: locale === "en" ? en : es, namespace: "seo.og" }) };
+};
+
 export async function tarjetaOg({
   etiqueta,
   titulo,
   subtitulo,
+  pie,
   logoDerecha,
 }: {
   etiqueta: string;
   titulo: string;
   subtitulo: string;
+  pie: string;
   logoDerecha?: string; // ruta dentro de /public (PNG)
 }) {
   const [logo, derecha] = await Promise.all([
@@ -73,7 +84,7 @@ export async function tarjetaOg({
           {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}
           {logo && <img src={logo} width={64} height={64} style={{ borderRadius: 14 }} />}
           <div style={{ display: "flex", fontSize: 36, marginLeft: 20 }}>futbolin.app</div>
-          <div style={{ display: "flex", fontSize: 28, marginLeft: 24, color: "#a3a3a3" }}>El mapa de futbolines de España</div>
+          <div style={{ display: "flex", fontSize: 28, marginLeft: 24, color: "#a3a3a3" }}>{pie}</div>
         </div>
       </div>
     ),

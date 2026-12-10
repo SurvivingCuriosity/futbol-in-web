@@ -14,6 +14,7 @@ import { useMarkerCluster } from "../hooks/useMarkerCluster";
 import { useMapCamera } from "../hooks/useMapCamera";
 import { useMapInteractions } from "../hooks/useMapInteractions";
 import { useSelectedOverlay } from "../hooks/useSelectedOverlay";
+import { useTranslations } from "next-intl";
 
 export interface MapaProps {
   markers: SpotDTO[];
@@ -45,6 +46,7 @@ export function Mapa({
     libraries,
   });
 
+  const t = useTranslations("mapa");
   const containerRef = useRef<HTMLDivElement>(null);
   const [map, setMap] = useState<google.maps.Map | null>(null);
 
@@ -101,7 +103,7 @@ export function Mapa({
 
   if (loadError) {
     return (
-      <EstadoError mensaje="No hemos podido cargar el mapa. Revisa tu conexión." onRetry={() => window.location.reload()} />
+      <EstadoError mensaje={t("errorCargarMapa")} onRetry={() => window.location.reload()} />
     );
   }
 

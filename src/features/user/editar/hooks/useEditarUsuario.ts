@@ -3,10 +3,12 @@ import { API_URL } from "@/src/config";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { EditarUserBody } from "futbol-in-core/schemas";
 import { UserDTO } from "futbol-in-core/types";
+import { useTranslations } from "next-intl";
 import toast from "react-hot-toast";
 
 function useEditarUsuarioService() {
   const { token } = useAuth();
+  const t = useTranslations("user.editar");
 
   return async (payload: EditarUserBody): Promise<UserDTO> => {
     const res = await fetch(`${API_URL}/user/editar`, {
@@ -22,7 +24,7 @@ function useEditarUsuarioService() {
 
     if (!res.ok) {
       // El backend ya devuelve { success: false, message, error, ... }
-      const msg = data?.message || data?.error || "Error al actualizar usuario";
+      const msg = data?.message || data?.error || t("errorActualizar");
       throw new Error(msg);
     }
 
@@ -33,16 +35,17 @@ function useEditarUsuarioService() {
 export function useEditarUsuario() {
   const editar = useEditarUsuarioService();
   const qc = useQueryClient();
+  const t = useTranslations("user.editar");
 
   return useMutation({
     mutationFn: editar,
     onSuccess: (data) => {
-      toast.success("Perfil actualizado correctamente");
+      toast.success(t("actualizado"));
       qc.invalidateQueries({ queryKey: ["fullUser", data.id] });
     },
     onError: (err) => {
       const msg =
-        err instanceof Error ? err.message : "Error desconocido al actualizar";
+        err instanceof Error ? err.message : t("errorDesconocido");
       toast.error(msg);
       console.error(err);
     },

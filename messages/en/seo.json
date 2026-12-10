@@ -1,1 +1,103 @@
-{}
+{
+  "comun": {
+    "inicio": "Home",
+    "futbolinesEn": "Foosball in {name}",
+    "futbolin": "Foosball table",
+    "disponibles": "Available tables"
+  },
+  "ciudad": {
+    "meta": {
+      "noEncontradaTitulo": "City not found",
+      "noEncontradaDescripcion": "This city is not available on Futbolin.app",
+      "titulo": "Foosball in {name}: {count, plural, one {# bar with a foosball table} other {# bars and venues to play at}}",
+      "descripcion": "Foosball map of {name}: {count, plural, one {# table} other {# tables}} ({marcas}) with the bar, the brand and directions. Add yours and compete in the ranking."
+    },
+    "notFound": {
+      "titulo": "City not found",
+      "texto": "The city you are looking for is not available on Futbol-in.",
+      "enlace": "See all cities"
+    },
+    "hero": {
+      "titulo": "<prefijo>Foosball in </prefijo><nombre>{name}</nombre>",
+      "descripcion": "{count, plural, one {# foosball table} other {# foosball tables}} in bars and venues in {lugar}: the brand of each table and how to get there.",
+      "cta": "Explore tables",
+      "credito": "Photo by <enlaceAutor>{autor}</enlaceAutor> on <unsplash>Unsplash</unsplash>"
+    },
+    "mapa": {
+      "titulo": "Map of {name}",
+      "subtitulo": "Explore the tables available in {name}",
+      "vacio": "Oops... looks like there are no foosball tables in this city"
+    },
+    "destacados": {
+      "titulo": "Featured bars in {name}",
+      "subtitulo": "Discover the best bars with foosball in {name}",
+      "vacioTitulo": "No featured bars",
+      "vacioTexto": "Want to feature your bar? Get in touch with us on Instagram to show your bar in this section.",
+      "abierto": "Open"
+    },
+    "enlaces": {
+      "municipios": "Foosball in towns in {provincia}",
+      "provincias": "Foosball by province"
+    }
+  },
+  "bar": {
+    "meta": {
+      "noEncontrado": "Foosball table not found",
+      "titulo": "Foosball at {nombre}, {municipio}",
+      "descripcion": "{nombre} ({direccion}, {municipio}) has {count, plural, one {# foosball table} other {# foosball tables}}{hayMarcas, select, si { ({marcas})} other {}}. See where it is, how to get there and more bars with foosball in {municipio}."
+    },
+    "jsonLd": {
+      "descripcion": "Venue with {count, plural, one {# foosball table} other {# foosball tables}} ({marcas})."
+    },
+    "migas": "Breadcrumb",
+    "etiqueta": "Foosball in {municipio}",
+    "resumen": "{count, plural, one {There is # foosball table} other {There are # foosball tables}} at this venue. See the brand of each table and how to get there.",
+    "comoLlegar": "Get directions →",
+    "descargar": "Download the app and challenge players",
+    "futbolinesDe": "{count, plural, one {The foosball table} other {The foosball tables}} at {nombre}",
+    "futbolinTipo": "{tipo} foosball table",
+    "distribucion": "{distribucion} layout",
+    "actualizado": "Updated on {fecha}",
+    "avisanos": "Has something changed or is it gone? <enlace>Let us know from the app</enlace>.",
+    "dondeEsta": "Where it is",
+    "masFutbolines": "More foosball in {municipio}"
+  },
+  "marca": {
+    "meta": {
+      "noEncontradaTitulo": "Brand not found",
+      "noEncontradaDescripcion": "The brand {marca} is not available on Futbolin.app",
+      "titulo": "{marca} foosball tables",
+      "descripcion": "Discover {marca} foosball tables. Check locations, styles and featured {marca} models."
+    },
+    "jsonLd": {
+      "descripcion": "Information about {marca} foosball tables on Futbol-in App."
+    },
+    "notFound": {
+      "titulo": "Brand not found",
+      "texto": "The brand you are looking for is not available on Futbol-in.",
+      "enlace": "See all brands"
+    },
+    "hero": {
+      "logoAlt": "{marca} logo",
+      "titulo": "<destacado>{marca}</destacado> foosball tables"
+    },
+    "about": {
+      "titulo": "History and features",
+      "origen": "Origin",
+      "especialidad": "Specialty",
+      "recomendacion": "Recommendation",
+      "recomendacionTexto": "{marca} tables are the top choice of professionals and demanding enthusiasts."
+    },
+    "mapa": {
+      "titulo": "{marca} map",
+      "vacio": "Oops... looks like there are no tables of this brand"
+    }
+  },
+  "og": {
+    "pie": "The foosball map of Spain",
+    "barEtiqueta": "Foosball in {municipio}",
+    "barSubtitulo": "{count, plural, one {# foosball table} other {# foosball tables}} · {marcas}",
+    "ciudadEtiqueta": "Foosball in",
+    "ciudadSubtitulo": "{count, plural, one {# foosball table} other {# foosball tables}} in bars and venues{provincia}"
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { UserStatus } from "futbol-in-core/enum";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { ImagenEditableConCrop } from "./ImagenEditableConCrop";
@@ -18,6 +19,7 @@ export function CambiarImagenPerfil({
   nombreImagen,
   onImageChanged,
 }: CambiarImagenPerfilProps) {
+  const t = useTranslations("user.imagen");
   const [loading, setLoading] = useState(false);
 
   const { token } = useAuth();
@@ -40,16 +42,16 @@ export function CambiarImagenPerfil({
       });
 
       if (!res.ok) {
-        throw new Error(`Error al actualizar la imagen (${res.status})`);
+        throw new Error(t("error", { status: res.status }));
       }
 
       const data = await res.json();
 
       if (data.success && data.url) {
-        toast.success("Imagen actualizada correctamente");
+        toast.success(t("actualizada"));
         onImageChanged?.(data.url);
       } else {
-        toast.success("Imagen eliminada");
+        toast.success(t("eliminada"));
         onImageChanged?.(null);
       }
     } catch (err: unknown) {

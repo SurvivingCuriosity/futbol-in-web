@@ -1,1 +1,103 @@
-{}
+{
+  "comun": {
+    "inicio": "Inicio",
+    "futbolinesEn": "Futbolines en {name}",
+    "futbolin": "Futbolín",
+    "disponibles": "Futbolines disponibles"
+  },
+  "ciudad": {
+    "meta": {
+      "noEncontradaTitulo": "Ciudad no encontrada",
+      "noEncontradaDescripcion": "Esta ciudad no está disponible en Futbolin.app",
+      "titulo": "Futbolines en {name}: {count, plural, one {# bar con futbolín} other {# bares y locales donde jugar}}",
+      "descripcion": "Mapa de futbolines en {name}: {count, plural, one {# mesa} other {# mesas}} ({marcas}) con el bar, la marca y cómo llegar. Añade el tuyo y compite en el ranking."
+    },
+    "notFound": {
+      "titulo": "Ciudad no encontrada",
+      "texto": "La ciudad que buscas no está disponible en Futbol-in.",
+      "enlace": "Ver todas las ciudades"
+    },
+    "hero": {
+      "titulo": "<prefijo>Futbolines en </prefijo><nombre>{name}</nombre>",
+      "descripcion": "{count, plural, one {# futbolín} other {# futbolines}} en bares y locales de {lugar}: marca de cada mesa y cómo llegar.",
+      "cta": "Explorar Futbolines",
+      "credito": "Foto de <enlaceAutor>{autor}</enlaceAutor> en <unsplash>Unsplash</unsplash>"
+    },
+    "mapa": {
+      "titulo": "Mapa de {name}",
+      "subtitulo": "Explora las mesas disponibles en {name}",
+      "vacio": "Ups... parece que no hay futbolines en esta ciudad"
+    },
+    "destacados": {
+      "titulo": "Bares destacados en {name}",
+      "subtitulo": "Descubre los mejores bares con futbolín en {name}",
+      "vacioTitulo": "Sin bares destacados",
+      "vacioTexto": "¿Quieres destacar tu bar? Ponte en contacto con nosotros en nuestro instagram para mostrar tu bar en esta sección.",
+      "abierto": "Abierto"
+    },
+    "enlaces": {
+      "municipios": "Futbolines en municipios de {provincia}",
+      "provincias": "Futbolines por provincia"
+    }
+  },
+  "bar": {
+    "meta": {
+      "noEncontrado": "Futbolín no encontrado",
+      "titulo": "Futbolín en {nombre}, {municipio}",
+      "descripcion": "{nombre} ({direccion}, {municipio}) tiene {count, plural, one {# futbolín} other {# futbolines}}{hayMarcas, select, si { {marcas}} other {}}. Mira dónde está, cómo llegar y más bares con futbolín en {municipio}."
+    },
+    "jsonLd": {
+      "descripcion": "Local con {count, plural, one {# futbolín} other {# futbolines}} ({marcas})."
+    },
+    "migas": "Migas de pan",
+    "etiqueta": "Futbolín en {municipio}",
+    "resumen": "{count, plural, one {Hay # futbolín} other {Hay # futbolines}} en este local. Mira la marca de cada mesa y cómo llegar.",
+    "comoLlegar": "Cómo llegar →",
+    "descargar": "Descarga la app y reta a jugadores",
+    "futbolinesDe": "{count, plural, one {El futbolín} other {Los futbolines}} de {nombre}",
+    "futbolinTipo": "Futbolín {tipo}",
+    "distribucion": "Distribución {distribucion}",
+    "actualizado": "Actualizado el {fecha}",
+    "avisanos": "¿Ha cambiado algo o ya no está? <enlace>Avísanos desde la app</enlace>.",
+    "dondeEsta": "Dónde está",
+    "masFutbolines": "Más futbolines en {municipio}"
+  },
+  "marca": {
+    "meta": {
+      "noEncontradaTitulo": "Marca no encontrada",
+      "noEncontradaDescripcion": "La marca {marca} no está disponible en Futbolin.app",
+      "titulo": "Futbolines {marca}",
+      "descripcion": "Descubre los futbolines de la marca {marca}. Consulta ubicaciones, estilos y modelos destacados de futbolines {marca}."
+    },
+    "jsonLd": {
+      "descripcion": "Información sobre los futbolines {marca} en Futbol-in App."
+    },
+    "notFound": {
+      "titulo": "Marca no encontrada",
+      "texto": "La marca que buscas no está disponible en Futbol-in.",
+      "enlace": "Ver todas las marcas"
+    },
+    "hero": {
+      "logoAlt": "Logo de {marca}",
+      "titulo": "Futbolines<destacado> {marca}</destacado>"
+    },
+    "about": {
+      "titulo": "Historia y Características",
+      "origen": "Origen",
+      "especialidad": "Especialidad",
+      "recomendacion": "Recomendación",
+      "recomendacionTexto": "Las mesas {marca} son la opción preferida de profesionales y aficionados exigentes."
+    },
+    "mapa": {
+      "titulo": "Mapa {marca}",
+      "vacio": "Ups... parece que no hay futbolines de esta marca"
+    }
+  },
+  "og": {
+    "pie": "El mapa de futbolines de España",
+    "barEtiqueta": "Futbolín en {municipio}",
+    "barSubtitulo": "{count, plural, one {# futbolín} other {# futbolines}} · {marcas}",
+    "ciudadEtiqueta": "Futbolines en",
+    "ciudadSubtitulo": "{count, plural, one {# futbolín} other {# futbolines}} en bares y locales{provincia}"
+  }
+}

@@ -1,6 +1,7 @@
 "use client";
 import React, { useRef, useState, useCallback, useEffect } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 interface ImagenEditableProps {
   url: string;
@@ -17,6 +18,7 @@ export const ImagenEditable: React.FC<ImagenEditableProps> = ({
   height = 100,
   loading = false,
 }) => {
+  const t = useTranslations("user.imagen");
   const [preview, setPreview] = useState(url);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -53,7 +55,7 @@ export const ImagenEditable: React.FC<ImagenEditableProps> = ({
       >
         <Image
           src={preview || "https://placehold.co/100x100?text=User"}
-          alt="Imagen de usuario"
+          alt={t("alt")}
           width={width}
           height={height}
           className="object-cover w-full h-full"
@@ -64,7 +66,7 @@ export const ImagenEditable: React.FC<ImagenEditableProps> = ({
           type="button"
           onClick={handlePick}
           className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity"
-          title="Cambiar imagen"
+          title={t("cambiar")}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

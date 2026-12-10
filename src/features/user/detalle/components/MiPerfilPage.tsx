@@ -4,6 +4,8 @@ import { FullUser } from "@/src/features/user/detalle/hooks/useGetFullUser";
 import { Button } from "futbol-in-ui";
 import { useRouter } from "@/src/i18n/navigation";
 import { EstadoError } from "@/src/shared/components/EstadoError";
+import { SelectorIdioma } from "@/src/shared/components/SelectorIdioma";
+import { useTranslations } from "next-intl";
 import { MainInfo } from "./MainInfo";
 import { MisFutbolines } from "./MisFutbolines";
 import { useAuth } from "@/src/features/auth/context/AuthContext";
@@ -12,7 +14,8 @@ import { MedallasUsuario } from "@/src/features/user/detalle/components/Medallas
 export const MiPerfilPage = ({ user }: { user: FullUser }) => {
   const router = useRouter();
   const { logout } = useAuth();
-  if (!user) return <EstadoError mensaje="No hemos podido cargar tu perfil." />;
+  const t = useTranslations("user");
+  if (!user) return <EstadoError mensaje={t("errores.cargarTuPerfil")} />;
 
   return (
     <div className="p-3 flex flex-col gap-2 h-full max-w-4xl mx-auto">
@@ -20,12 +23,13 @@ export const MiPerfilPage = ({ user }: { user: FullUser }) => {
       <MedallasUsuario createdAt={user.user.createdAt} user={user.user} futbolines={user.futbolines} />
       <div className="flex items-center gap-2 my-3">
         <Button
-          label="Editar perfil"
+          label={t("perfil.editarPerfil")}
           variant="neutral-outline"
           size="sm"
           onClick={() => router.push("/app/perfil/editar")}
         />
-        <Button label="Salir" variant="danger-outline" size="sm" onClick={logout} />
+        <Button label={t("perfil.salir")} variant="danger-outline" size="sm" onClick={logout} />
+        <SelectorIdioma className="ml-auto" />
       </div>
       <MisFutbolines futbolines={user.futbolines} />
     </div>

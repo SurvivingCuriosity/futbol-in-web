@@ -4,9 +4,11 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope, faPaperPlane } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "@/src/i18n/navigation";
 import { Instagram } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { Footer } from "@/src/features/landing/components/footer";
 
 export default function ContactoPage() {
+  const t = useTranslations("legal.contacto");
   return (
     <>
       <main className="min-h-screen bg-neutral-950 text-neutral-100 flex items-center justify-center px-6">
@@ -14,12 +16,10 @@ export default function ContactoPage() {
           {/* Título principal */}
           <div className="space-y-3">
             <h1 className="text-5xl font-bold text-accent">
-              Ponte en contacto
+              {t("title")}
             </h1>
             <p className="text-neutral-400 text-lg max-w-2xl mx-auto">
-              Si tienes dudas, sugerencias o simplemente quieres saludar, puedes
-              escribirme directamente. ¡Toda idea para mejorar Futbolin.app es
-              bienvenida!
+              {t("intro")}
             </p>
           </div>
 
@@ -31,9 +31,9 @@ export default function ContactoPage() {
                 icon={faEnvelope}
                 className="text-accent text-3xl mb-4"
               />
-              <h2 className="text-xl font-semibold mb-2">Correo electrónico</h2>
+              <h2 className="text-xl font-semibold mb-2">{t("emailTitle")}</h2>
               <p className="text-neutral-400 mb-4">
-                Puedes escribirme en cualquier momento:
+                {t("emailText")}
               </p>
               <a
                 href="mailto:contacto@futbolin.app"
@@ -48,7 +48,7 @@ export default function ContactoPage() {
               <Instagram className="text-accent text-3xl mb-4" />
               <h2 className="text-xl font-semibold mb-2">Instagram</h2>
               <p className="text-neutral-400 mb-4">
-                Síguenos para ver novedades y torneos de futbolín:
+                {t("instagramText")}
               </p>
               <Link
                 href="https://instagram.com/futbolinapp"
@@ -68,7 +68,7 @@ export default function ContactoPage() {
               className="text-accent text-lg"
             />
             <p className="text-sm">
-              Estaré encantado de leer tus mensajes y propuestas
+              {t("cierre")}
             </p>
           </div>
         </section>

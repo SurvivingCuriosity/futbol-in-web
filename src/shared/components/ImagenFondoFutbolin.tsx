@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
+import { etiquetaEnum } from "@/src/i18n/enums";
 
 import { TipoFutbolin } from "futbol-in-core/enum";
 
@@ -24,6 +26,8 @@ export function ImagenFondoFutbolin({
   tipo: TipoFutbolin;
   isSelected?: boolean;
 }) {
+  const t = useTranslations("common.futbolin");
+  const locale = useLocale();
   const src = fondosFutbolines[tipo] || defaultLogoFutbolin;
 
   return (
@@ -31,7 +35,7 @@ export function ImagenFondoFutbolin({
       <div className="relative h-full w-full">
         <Image
           src={src}
-          alt={`Imagen de fondo de futbolin ${tipo}`}
+          alt={t("altFondo", { tipo: etiquetaEnum(tipo, locale) })}
           width={300}
           height={300}
           className="object-contain ml-auto h-auto"

@@ -1,7 +1,9 @@
 import { Marca } from "@/src/shared/db/marcas";
 import { Award, Globe, Zap } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export function InfoMarca({brand}:{brand:Marca}) {
+  const t = useTranslations("seo.marca.about");
 
 
   return (
@@ -10,7 +12,7 @@ export function InfoMarca({brand}:{brand:Marca}) {
         <div className="grid md:grid-cols-3 gap-8 mb-16">
           <div className="md:col-span-2">
             <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-8">
-              Historia y Características
+              {t("titulo")}
             </h2>
 
             <p className="text-foreground/80 mb-8 md:text-lg">{brand.description}</p>
@@ -47,7 +49,7 @@ export function InfoMarca({brand}:{brand:Marca}) {
             <div className="bg-card/50 border border-border/30 rounded-lg p-8">
               <div className="flex items-center gap-3 mb-4">
                 <Globe className="w-6 h-6 text-accent" />
-                <h3 className="font-semibold text-foreground">Origen</h3>
+                <h3 className="font-semibold text-foreground">{t("origen")}</h3>
               </div>
               <p className="text-foreground/80">{brand.origin}</p>
             </div>
@@ -55,7 +57,7 @@ export function InfoMarca({brand}:{brand:Marca}) {
             <div className="bg-card/50 border border-border/30 rounded-lg p-8">
               <div className="flex items-center gap-3 mb-4">
                 <Award className="w-6 h-6 text-accent" />
-                <h3 className="font-semibold text-foreground">Especialidad</h3>
+                <h3 className="font-semibold text-foreground">{t("especialidad")}</h3>
               </div>
               <p className="text-foreground/80">{brand.tagline}</p>
             </div>
@@ -63,11 +65,10 @@ export function InfoMarca({brand}:{brand:Marca}) {
             <div className="bg-linear-to-br from-accent/10 to-accent/5 border border-accent/30 rounded-lg p-8">
               <div className="flex items-center gap-3 mb-4">
                 <Zap className="w-6 h-6 text-accent" />
-                <h3 className="font-semibold text-foreground">Recomendación</h3>
+                <h3 className="font-semibold text-foreground">{t("recomendacion")}</h3>
               </div>
               <p className="text-foreground/80 text-sm">
-                Las mesas {brand.label} son la opción preferida de profesionales
-                y aficionados exigentes.
+                {t("recomendacionTexto", { marca: brand.label })}
               </p>
             </div>
           </div>

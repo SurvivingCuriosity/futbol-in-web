@@ -2,6 +2,7 @@
 
 import { useAllFutbolines } from "@/src/shared/hooks/useGetAllFutbolines";
 import { Tooltip } from "@/src/shared/components/Tooltip";
+import { useTranslations } from "next-intl";
 import { Medal } from "../Medal";
 import { Flag } from "lucide-react";
 import { useMemo } from "react";
@@ -19,6 +20,7 @@ export const MedallaPioneroProvincia = ({
   showTooltip = true,
   showLabel = true,
 }: MedallaPioneroProvinciaProps) => {
+  const t = useTranslations("user.medallas");
   const { data: allFutbolines = [] } = useAllFutbolines();
 
   const pioneroProvincias = useMemo(() => {
@@ -49,14 +51,14 @@ export const MedallaPioneroProvincia = ({
 
   const count = pioneroProvincias.length;
   const tier = (count >= 10 ? 5 : count >= 7 ? 4 : count >= 5 ? 3 : count >= 3 ? 2 : 1) as 1 | 2 | 3 | 4 | 5;
-  const tooltipText = `Ha agregado el primer futbolín de ${pioneroProvincias.join(", ")}`;
+  const tooltipText = t("pioneroTooltip", { provincias: pioneroProvincias.join(", ") });
 
   const medal = (
     <Medal
       icon={Flag}
       tier={tier}
       shape="rosette"
-      label={showLabel ? "Pionero" : ""}
+      label={showLabel ? t("pionero") : ""}
       size={size}
     />
   );

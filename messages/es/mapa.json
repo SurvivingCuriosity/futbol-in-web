@@ -1,1 +1,24 @@
-{}
+{
+  "errorCargarFutbolines": "No hemos podido cargar los futbolines.",
+  "errorCargarMapa": "No hemos podido cargar el mapa. Revisa tu conexión.",
+  "filtros": {
+    "titulo": "Filtros",
+    "abrir": "Abrir filtros",
+    "cambiarVista": "Cambiar vista",
+    "expandir": "Expandir filtros mapa",
+    "marca": "Marca",
+    "todas": "Todas",
+    "ciudad": "Ciudad: {ciudad}"
+  },
+  "lista": {
+    "vacia": "No se encontraron futbolines."
+  },
+  "overlay": {
+    "logoAlt": "Logo",
+    "viajando": "Viajando..."
+  },
+  "marcador": {
+    "logoAlt": "Logo {marca}",
+    "incidenciasAbiertas": "Tiene incidencias abiertas"
+  }
+}

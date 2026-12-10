@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 
 export interface LatLngLiteral {
@@ -18,6 +19,7 @@ export type PermissionStatus =
 const MIN_DELTA = 1.8e-5;
 
 export function useUserLocation() {
+  const t = useTranslations("common.ubicacion");
   const [userLocation, setUserLocation] = useState<LatLngLiteral | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -35,7 +37,7 @@ export function useUserLocation() {
     setError(null);
 
     if (!navigator.geolocation) {
-      setError("La geolocalización no es soportada en este navegador.");
+      setError(t("noSoportada"));
       setPermissionStatus("unavailable");
       setIsLoading(false);
       return;

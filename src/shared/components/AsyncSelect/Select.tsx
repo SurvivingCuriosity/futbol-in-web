@@ -1,5 +1,6 @@
 "use client"
 
+import { useTranslations } from "next-intl";
 import React from "react";
 import Select, { type GroupBase } from "react-select";
 import { sharedSelectStyles } from "./sharedStyles";
@@ -25,14 +26,15 @@ export interface CustomSelectProps<T extends OptionType> {
 export function CustomSelect<T extends OptionType>(
   props: CustomSelectProps<T>
 ): React.JSX.Element {
+  const t = useTranslations("common.select");
   const {
     value,
     onSelect,
     options,
     disabled = false,
-    placeholder = "Escribe para buscar",
-    noOptionsMessage = "Sin resultados",
-    loadingMessage = "Cargando...",
+    placeholder = t("placeholder"),
+    noOptionsMessage = t("sinResultados"),
+    loadingMessage = t("cargando"),
     searchable = false
   } = props;
 

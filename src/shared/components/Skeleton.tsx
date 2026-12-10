@@ -1,3 +1,4 @@
+import { useTranslations } from "next-intl";
 import { cn } from "../utils/cn";
 
 // Bloque gris con pulso. Los skeletons de abajo copian las clases exteriores del
@@ -10,8 +11,9 @@ const veces = (n: number) => Array.from({ length: n }, (_, i) => i);
 
 // Envoltorio accesible: los lectores de pantalla anuncian "Cargando" una sola vez.
 function Cargando({ children, className }: { children: React.ReactNode; className?: string }) {
+  const t = useTranslations("common.estados");
   return (
-    <div role="status" aria-label="Cargando" className={className}>
+    <div role="status" aria-label={t("cargando")} className={className}>
       {children}
     </div>
   );

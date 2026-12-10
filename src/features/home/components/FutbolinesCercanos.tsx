@@ -5,9 +5,12 @@ import { TarjetaFutbolin } from "@/src/shared/components/TarjetaFutbolin/Tarjeta
 import { useGetNearestFutbolines } from "@/src/features/home/hooks/useNearestFutbolines";
 import { CarruselFutbolinesSkeleton } from "@/src/shared/components/Skeleton";
 import { formatDistance } from "@/src/features/home/utils/formatDistance";
+import { useLocale, useTranslations } from "next-intl";
 
 export const FutbolinesCercanos = ({ cantidad = 5 }: { cantidad?: number }) => {
   const router = useRouter();
+  const t = useTranslations("home.cercanos");
+  const locale = useLocale();
   const {
     nearestFutbolines,
     distancesInMeters,
@@ -21,10 +24,9 @@ export const FutbolinesCercanos = ({ cantidad = 5 }: { cantidad?: number }) => {
     if (permissionStatus === "denied") {
       return (
         <div className="flex flex-col items-center p-6 text-center gap-1">
-          <p className="text-neutral-300 font-medium">Ubicación bloqueada</p>
+          <p className="text-neutral-300 font-medium">{t("ubicacionBloqueada")}</p>
           <p className="text-sm text-neutral-500">
-            Actívala en los ajustes de tu navegador para ver los futbolines más
-            cercanos.
+            {t("ubicacionBloqueadaAyuda")}
           </p>
         </div>
       );
@@ -34,11 +36,10 @@ export const FutbolinesCercanos = ({ cantidad = 5 }: { cantidad?: number }) => {
       return (
         <div className="flex flex-col items-center p-6 text-center gap-1">
           <p className="text-neutral-300 font-medium">
-            Tu navegador no soporta geolocalización
+            {t("sinGeolocalizacion")}
           </p>
           <p className="text-sm text-neutral-500">
-            Prueba con un navegador moderno para ver los futbolines más
-            cercanos.
+            {t("sinGeolocalizacionAyuda")}
           </p>
         </div>
       );
@@ -53,15 +54,15 @@ export const FutbolinesCercanos = ({ cantidad = 5 }: { cantidad?: number }) => {
     if (error) {
       return (
         <div className="flex flex-col items-center p-6 text-center gap-1">
-          <p className="text-neutral-300 font-medium">Algo ha ido mal</p>
+          <p className="text-neutral-300 font-medium">{t("errorTitulo")}</p>
           <p className="text-sm text-neutral-500">
-            No hemos podido obtener tu ubicación. Inténtalo de nuevo.
+            {t("errorUbicacion")}
           </p>
           <button
             onClick={() => requestLocation?.()}
             className="mt-3 px-4 py-2 text-sm bg-neutral-800 text-neutral-200 font-medium rounded-lg hover:bg-neutral-700 transition-colors"
           >
-            Reintentar
+            {t("reintentar")}
           </button>
         </div>
       );
@@ -71,13 +72,13 @@ export const FutbolinesCercanos = ({ cantidad = 5 }: { cantidad?: number }) => {
       return (
         <div className="flex flex-col items-center p-6 text-center gap-2">
           <p className="text-neutral-400">
-            Necesitamos tu ubicación para mostrarte los futbolines más cercanos.
+            {t("pedirUbicacion")}
           </p>
           <button
             onClick={() => requestLocation?.()}
             className="px-4 py-2 bg-primary text-black font-bold rounded-lg hover:bg-primary/90 active:scale-95 transition-all"
           >
-            Activar ubicación
+            {t("activarUbicacion")}
           </button>
         </div>
       );
@@ -86,7 +87,7 @@ export const FutbolinesCercanos = ({ cantidad = 5 }: { cantidad?: number }) => {
     if (!nearestFutbolines.length) {
       return (
         <p className="text-center p-6 text-neutral-500 text-sm">
-          No hemos encontrado futbolines cerca de ti.
+          {t("vacio")}
         </p>
       );
     }
@@ -98,7 +99,7 @@ export const FutbolinesCercanos = ({ cantidad = 5 }: { cantidad?: number }) => {
             <TarjetaFutbolin
               futbolin={f}
               onClick={() => router.push(`/app/bar/${f.id}`)}
-              bottomText={`Está a ${formatDistance(distancesInMeters[index])}`}
+              bottomText={t("estaA", { distancia: formatDistance(distancesInMeters[index], locale) })}
             />
           </div>
         ))}
@@ -109,7 +110,7 @@ export const FutbolinesCercanos = ({ cantidad = 5 }: { cantidad?: number }) => {
   return (
     <div className="mb-4 md:mb-8 flex flex-col md:p-6 md:bg-neutral-900 md:rounded-2xl">
       <h2 className="text-primary text-2xl font-bold mb-2">
-        Futbolines cercanos
+        {t("titulo")}
       </h2>
       {content}
     </div>

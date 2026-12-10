@@ -8,6 +8,7 @@ import { Bar, SpotDTO } from "futbol-in-core/types";
 import { Button } from "futbol-in-ui";
 import Image from "next/image";
 import { useRouter } from "@/src/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 interface BarDetailPageClientProps {
   bar: Bar;
@@ -22,9 +23,14 @@ export default function DetalleBarScreen({
 }: BarDetailPageClientProps) {
 
   const router = useRouter();
+  const t = useTranslations("futbolines.detalle");
 
   const handleShare = async () => {
-    const text = `${bar.nombre} en ${futbolines[0].ciudad} - ${futbolines.length} futbolines disponibles en Futbol-in`;
+    const text = t("textoCompartirBar", {
+      bar: bar.nombre,
+      ciudad: futbolines[0].ciudad,
+      count: futbolines.length,
+    });
     const url = typeof window !== "undefined" ? window.location.href : "";
 
     if (navigator.share) {
@@ -74,7 +80,7 @@ export default function DetalleBarScreen({
           {/* Futbolines List */}
           <div className="space-y-3">
             <h2 className="text-sm lg:text-2xl font-semibold text-foreground">
-              Futbolines
+              {t("futbolines")}
             </h2>
             <ul className="flex items-center gap-2 overflow-x-auto pb-2">
               {futbolines.map((futbolin) => (
@@ -88,14 +94,14 @@ export default function DetalleBarScreen({
                     <div onClick={() => router.push(`/app/user/${owner.user.name}`)} className="bg-card border border-border rounded-lg p-4 flex items-center gap-3 mt-auto">
                       <Image
                         src={owner.imagen ?? "/default_user.svg"}
-                        alt={"Foto de " + owner.user.nombre}
+                        alt={t("fotoDe", { nombre: owner.user.nombre ?? owner.user.name })}
                         className="w-10 h-10 rounded-full object-cover bg-muted"
                         width={40}
                         height={40}
                       />
                       <div className="flex-1">
                         <p className="text-xs text-muted-foreground">
-                          Agregado por
+                          {t("agregadoPor")}
                         </p>
                         <p className="text-sm font-medium text-foreground">
                           {owner.user.name}
@@ -106,17 +112,17 @@ export default function DetalleBarScreen({
                     <div className="bg-card border border-border rounded-lg p-4 flex items-center gap-3">
                       <Image
                         src={"/default_user.svg"}
-                        alt={"Foto de usuario por defecto"}
+                        alt={t("fotoPorDefecto")}
                         className="w-10 h-10 rounded-full object-cover bg-muted"
                         width={40}
                         height={40}
                       />
                       <div className="flex-1">
                         <p className="text-xs text-muted-foreground">
-                          Agregado por
+                          {t("agregadoPor")}
                         </p>
                         <p className="text-sm font-medium text-foreground">
-                          Usuario inexistente
+                          {t("usuarioInexistente")}
                         </p>
                       </div>
                     </div>
@@ -129,13 +135,13 @@ export default function DetalleBarScreen({
           {/* Action Buttons */}
           <div className="grid grid-cols-2 gap-3 mt-auto">
             <Button
-              label="Compartir"
+              label={t("compartir")}
               variant="outline"
               icon={faShareNodes}
               onClick={handleShare}
             />
             <Button
-              label="Cómo llegar"
+              label={t("comoLlegar")}
               icon={faMapMarkerAlt}
               onClick={handleOpenMaps}
             />

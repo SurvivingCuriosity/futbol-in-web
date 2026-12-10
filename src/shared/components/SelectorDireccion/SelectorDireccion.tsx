@@ -1,6 +1,7 @@
 "use client";
 import { IMapItem } from "futbol-in-core/types";
 import { CustomAsyncSelect } from "futbol-in-ui";
+import { useTranslations } from "next-intl";
 import { SingleValue } from "react-select";
 import { getCoordinatesFromPlaceId } from "../SelectorBar/api";
 import { fetchDirecciones } from "./api";
@@ -17,7 +18,7 @@ export interface PlaceOption extends OptionType {
 export default function SelectorDireccion({
   onSelect,
   disabled,
-  placeholder="Escribe para buscar..."
+  placeholder,
 }: {
   onSelect: (
     val: Pick<
@@ -28,6 +29,7 @@ export default function SelectorDireccion({
   disabled?: boolean;
   placeholder?: string;
 }) {
+  const t = useTranslations("common.select");
   const handleSelect = async (place: SingleValue<PlaceOption>) => {
     if (!place) return;
     const coords = await getCoordinatesFromPlaceId(place.value);
@@ -49,9 +51,10 @@ export default function SelectorDireccion({
       onSelect={handleSelect}
       loadOptions={fetchDirecciones}
       disabled={disabled}
-      placeholder={placeholder}
-      noOptionsMessage="No hay resultados"
-      loadingMessage="Cargando..."
+      placeholder={placeholder ?? t("escribeParaBuscar")}
+      noOptionsMessage={t("noHayResultados")}
+      emptyInputMessage={t("escribeParaBuscar")}
+      loadingMessage={t("cargando")}
     />
   );
 }

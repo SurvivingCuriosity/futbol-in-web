@@ -1,1 +1,179 @@
-{}
+{
+  "shared": {
+    "courtesyNotice": "This English version is a courtesy translation. In case of any discrepancy, the <link>Spanish version</link> prevails.",
+    "updated": "Última actualización: {date}",
+    "tocLabel": "Índice",
+    "tocTitle": "Contenido",
+    "backToTop": "Volver arriba ↑"
+  },
+  "terminos": {
+    "metaTitle": "Términos de Uso y Aviso Legal",
+    "title": "Términos de Uso y Aviso Legal",
+    "descripcion": {
+      "title": "1. Descripción del servicio",
+      "p1": "<strong>Futbolin.app</strong> es una plataforma gratuita para descubrir futbolines, añadir ubicaciones y participar en un ranking público de jugadores. No mostramos publicidad actualmente. En el futuro podrían incorporarse funciones adicionales, lo que se comunicará y actualizará en las políticas correspondientes."
+    },
+    "cuenta": {
+      "title": "2. Cuenta y autenticación",
+      "li1": "Registro propio (email/contraseña) y acceso con Google.",
+      "li2": "Debes mantener la confidencialidad de tus credenciales.",
+      "li3": "Podemos solicitar verificación de email para activar la cuenta.",
+      "li4": "Puedes eliminar tu cuenta desde la app cuando quieras (esto elimina tus datos personales; consulta los detalles en Privacidad)."
+    },
+    "usoAceptable": {
+      "title": "3. Uso aceptable",
+      "li1": "No publiques información errónea o deliberadamente falsa.",
+      "li2": "No subas contenido ilegal, ofensivo o que infrinja derechos de terceros.",
+      "li3": "No intentes dañar la plataforma (spam, scraping abusivo, ataques, ingeniería inversa).",
+      "li4": "Respeta a la comunidad y a los propietarios de los locales."
+    },
+    "contenido": {
+      "tocTitle": "4. Contenido aportado",
+      "title": "4. Contenido aportado por usuarios",
+      "p1": "Los usuarios pueden aportar información funcional (bar, ciudad, tipo de futbolín) y comentarios de texto al crear un spot. Al enviarla, confirmas que es veraz y no vulnera derechos.",
+      "p2": "Podemos moderar o retirar contenido que incumpla estos términos o la ley."
+    },
+    "ranking": {
+      "title": "5. Ranking y perfiles",
+      "p1": "El ranking es público y muestra tu <strong>nickname</strong> y métricas de juego. El <strong>email nunca es público</strong>. Ajustes adicionales de visibilidad podrán añadirse en el futuro."
+    },
+    "propiedad": {
+      "title": "6. Propiedad intelectual",
+      "p1": "El software, diseño y marca de Futbolin.app son de sus titulares. Las marcas de mesas/empresas mostradas pertenecen a sus respectivos propietarios. El uso en Futbolin.app es meramente identificativo.",
+      "p2": "<strong>Base de datos de futbolines.</strong> El conjunto de ubicaciones, locales, marcas y demás datos del mapa es una base de datos creada, verificada y mantenida por Futbolin.app y su comunidad, protegida por el derecho <em>sui generis</em> del fabricante de bases de datos (arts. 133 y siguientes del Real Decreto Legislativo 1/1996, Ley de Propiedad Intelectual, y Directiva 96/9/CE).",
+      "li1": "Puedes consultarla libremente para uso personal a través de la web y la app.",
+      "li2": "Queda prohibida, sin autorización previa y por escrito, la extracción o reutilización de la totalidad o de una parte sustancial de la base de datos, así como la extracción repetida de partes no sustanciales, por cualquier medio (scraping, uso de la API fuera de las aplicaciones oficiales, copia manual, etc.), y en particular su incorporación a otros mapas, directorios, aplicaciones o servicios.",
+      "li3": "La API de Futbolin.app es de uso exclusivo de las aplicaciones oficiales. Que sea técnicamente accesible no concede licencia alguna sobre los datos.",
+      "li4": "¿Quieres usar los datos o colaborar? Escríbenos (ver Contacto): estamos abiertos a acuerdos con atribución."
+    },
+    "serviciosTerceros": {
+      "title": "7. Servicios de terceros",
+      "p1": "Utilizamos proveedores para infraestructura y analítica (p. ej., MongoDB Atlas en AWS, Google Cloud Storage, Umami). Su uso se rige por sus propios términos; los seleccionamos por su seriedad y cumplimiento."
+    },
+    "disponibilidad": {
+      "title": "8. Disponibilidad y cambios",
+      "p1": "El servicio se ofrece “tal cual”. Podemos modificar, suspender o interrumpir funciones sin previo aviso para mantener o mejorar la plataforma."
+    },
+    "responsabilidad": {
+      "title": "9. Limitación de responsabilidad",
+      "p1": "Dentro de lo permitido por la ley, no somos responsables de daños indirectos, pérdida de datos o lucro cesante derivados del uso del servicio. Haremos esfuerzos razonables de seguridad y continuidad."
+    },
+    "terminacion": {
+      "title": "10. Terminación",
+      "p1": "Puedes cerrar tu cuenta cuando quieras. Podemos suspender o cancelar cuentas que incumplan estos términos o la ley."
+    },
+    "jurisdiccion": {
+      "title": "11. Ley aplicable y jurisdicción",
+      "p1": "Estos términos se rigen por la legislación española. Cualquier disputa se someterá a los juzgados competentes de Salamanca (España), salvo que la normativa de consumo disponga otra cosa."
+    },
+    "contacto": {
+      "title": "12. Contacto",
+      "p1": "Dudas legales: <mail>contacto@futbolin.app</mail>"
+    }
+  },
+  "privacidad": {
+    "metaTitle": "Privacidad y Cookies",
+    "title": "Política de Privacidad y Cookies",
+    "responsable": {
+      "title": "1. Responsable",
+      "p1": "<strong>Futbolin.app</strong> es gestionado por <strong>Fernando Rodríguez (Salamanca, España)</strong> como responsable del tratamiento de datos personales.",
+      "p2": "Correo de contacto para privacidad: <mail>contacto@futbolin.app</mail>"
+    },
+    "datos": {
+      "title": "2. Datos que tratamos",
+      "li1": "<strong>Cuenta</strong>: email, nombre y nickname.",
+      "li2": "<strong>Foto de perfil</strong> (si la subes).",
+      "li3": "<strong>Ubicación</strong>: podemos acceder a tu ubicación para mostrar futbolines cercanos, pero <strong>no se almacena</strong>.",
+      "li4": "<strong>Contenido funcional</strong>: ciudad, bar y tipo de futbolín al crear un spot, y comentarios asociados.",
+      "li5": "<strong>Analítica</strong>: estadísticas agregadas con Umami (sin cookies ni identificación personal)."
+    },
+    "fines": {
+      "title": "3. Fines y base legal",
+      "li1": "<strong>Gestionar tu cuenta</strong> y permitir el uso del servicio (base legal: ejecución de contrato).",
+      "li2": "<strong>Verificar tu email</strong> (envío de correos solo para verificación) (base: interés legítimo / ejecución de contrato).",
+      "li3": "<strong>Mostrar perfil y ranking públicos</strong> (solo nickname y datos de juego, nunca tu email) (base: ejecución de contrato / interés legítimo de la comunidad).",
+      "li4": "<strong>Mejorar el servicio</strong> con métricas agregadas (base: interés legítimo).",
+      "p1": "No cedemos datos a terceros con fines comerciales."
+    },
+    "donde": {
+      "title": "4. Dónde se guardan",
+      "li1": "<strong>Usuarios</strong>: MongoDB Atlas (infraestructura AWS).",
+      "li2": "<strong>Imágenes</strong>: Google Cloud Storage."
+    },
+    "transferencias": {
+      "title": "5. Transferencias internacionales",
+      "p1": "Los datos pueden alojarse fuera del EEE (por la infraestructura de AWS/GCP). Trabajamos con proveedores que aplican medidas contractuales (cláusulas tipo) y de seguridad equivalentes a RGPD."
+    },
+    "plazos": {
+      "title": "6. Plazos de conservación",
+      "li1": "Cuenta y perfil: mientras mantengas tu cuenta activa.",
+      "li2": "Foto de perfil: se elimina al cambiarla o borrar la cuenta.",
+      "li3": "Log/analítica agregada: sin identificación personal."
+    },
+    "derechos": {
+      "title": "7. Tus derechos",
+      "p1": "Puedes ejercer acceso, rectificación, supresión, oposición, limitación y portabilidad:",
+      "li1": "<strong>Eliminar tu cuenta y datos</strong> directamente desde la app (preferido).",
+      "li2": "O escribiendo a <mail>contacto@futbolin.app</mail>.",
+      "p2": "Si lo necesitas, también puedes reclamar ante la AEPD (España)."
+    },
+    "menores": {
+      "title": "8. Menores",
+      "p1": "El servicio puede ser utilizado por menores <strong>con el consentimiento</strong> de sus padres o tutores. No tratamos datos con fines comerciales ni de perfilado."
+    },
+    "seguridad": {
+      "title": "9. Seguridad",
+      "p1": "Aplicamos medidas técnicas y organizativas adecuadas (cifrado en tránsito, controles de acceso y borrado a petición del usuario). Aun así, ningún sistema es 100% inmune."
+    },
+    "cookies": {
+      "title": "10. Cookies y almacenamiento local",
+      "p1": "No usamos cookies de seguimiento. Utilizamos <strong>almacenamiento local (localStorage)</strong> para mantener tu sesión iniciada; es estrictamente necesario para el funcionamiento del servicio."
+    },
+    "analitica": {
+      "title": "11. Analítica (Umami)",
+      "p1": "Usamos <strong>Umami Cloud</strong> con script sin cookies (modo cookieless). Recogemos métricas agregadas (páginas vistas, origen de tráfico) sin identificarte ni rastrearte entre sitios."
+    },
+    "cambios": {
+      "title": "12. Cambios en esta política",
+      "p1": "Si en el futuro incorporamos publicidad u otras funciones que impliquen nuevas cookies o tratamientos, actualizaremos esta política y, si procede, pediremos tu consentimiento."
+    },
+    "contacto": {
+      "title": "13. Contacto",
+      "p1": "Para dudas o ejercicio de derechos: <mail>contacto@futbolin.app</mail>"
+    }
+  },
+  "nosotros": {
+    "metaTitle": "Sobre nosotros",
+    "metaDescription": "Quiénes estamos detrás de Futbolin.app, el mapa colaborativo de futbolines de España, y por qué lo hacemos.",
+    "title": "Sobre Futbolin.app",
+    "subtitle": "Una idea sencilla nacida entre amigos, convertida en un mapa vivo del futbolín en España.",
+    "p1": "Todo empezó una tarde, tomando una cerveza en una terraza. Comenté con un amigo la frustración de no saber dónde había futbolines cuando viajaba, y de esa conversación salió la motivación para crear <strong>Futbolin.app</strong>: una aplicación para descubrir, añadir y compartir los futbolines de cada ciudad.",
+    "p2": "Lo que comenzó como una idea práctica se convirtió en un proyecto personal que combina dos pasiones: la tecnología y el futbolín. En apenas tres meses desarrollé una primera versión funcional, aunque el proyecto sigue creciendo y evolucionando. Hoy, tras más de un año de desarrollo, continúa mejorando gracias a la comunidad que lo usa y aporta cada día.",
+    "p3": "<strong>El objetivo</strong> siempre ha sido claro: resolver un problema real y, al mismo tiempo, conectar personas. Futbolin.app no solo te muestra dónde jugar, también es una excusa perfecta para viajar, conocer gente nueva y descubrir bares y locales con el mejor ambiente futbolinero.",
+    "p4": "A medio plazo, la meta es sencilla: <strong>llenar el mapa de futbolines de toda España.</strong> A largo plazo, el sueño es aún más grande: crear un sistema descentralizado de <strong>ligas y torneos</strong>, donde cualquier persona o bar pueda organizar partidas y la comunidad participe directamente desde la app.",
+    "p5": "<strong>Tecnología:</strong> Futbolin.app está construida con React, Next.js y React Native. El backend funciona con Express, MongoDB y Mongoose, validado con Zod. Los datos se almacenan en <em>MongoDB Atlas</em>, las imágenes en <em>Google Cloud Storage</em> y los correos se envían mediante <em>Amazon SES</em>. Todo desarrollado por una sola persona: <strong>Fernando Rodríguez Esteban</strong>, con ayuda puntual de amigos en marketing y comunicación.",
+    "p6": "Futbolin.app es <strong>gratuita y sin publicidad</strong>. En el futuro, quizás se incluya alguna forma de monetización, pero el espíritu del proyecto seguirá siendo el mismo: disfrutar del futbolín sin rodeos.",
+    "cierre": "Futbolin.app es comunidad, curiosidad y juego. Si te gusta el futbolín, este mapa también es tuyo."
+  },
+  "contacto": {
+    "metaTitle": "Contacto",
+    "metaDescription": "Escríbenos: dudas, colaboraciones, bares que quieren aparecer o cualquier cosa sobre Futbolin.app.",
+    "title": "Ponte en contacto",
+    "intro": "Si tienes dudas, sugerencias o simplemente quieres saludar, puedes escribirme directamente. ¡Toda idea para mejorar Futbolin.app es bienvenida!",
+    "emailTitle": "Correo electrónico",
+    "emailText": "Puedes escribirme en cualquier momento:",
+    "instagramText": "Síguenos para ver novedades y torneos de futbolín:",
+    "cierre": "Estaré encantado de leer tus mensajes y propuestas"
+  },
+  "descargar": {
+    "metaTitle": "Descargar la app de futbolín para iOS y Android",
+    "metaDescription": "Descarga Futbolin.app: el mapa de futbolines de España en tu móvil. Encuentra bares con futbolín, añade mesas y reta a otros jugadores.",
+    "title": "Versión móvil",
+    "intro": "Estamos trabajando en la versión nativa de Futbolin.app para <store>App Store</store> y <store>Google Play</store>. Muy pronto podrás disfrutar de una experiencia fluida, optimizada y lista para tu móvil.",
+    "googlePlay": "Próximamente en Google Play",
+    "appStore": "Próximamente en App Store",
+    "pronto": "Estamos ultimando los detalles... ¡falta muy poco!",
+    "imageAlt": "Futbolin.app Mobile Preview",
+    "volver": "← Volver a la página principal"
+  }
+}

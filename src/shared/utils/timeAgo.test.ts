@@ -43,4 +43,12 @@ describe("timeAgo", () => {
 
     expect(timeAgo(date)).toBe("2 años");
   });
+
+  it("devuelve el texto en inglés si se pide", () => {
+    const hace = (ms: number) => new Date(Date.now() - ms);
+
+    expect(timeAgo(hace(3 * 86400 * 1000), "en")).toBe("3 days");
+    expect(timeAgo(hace(5 * 3600 * 1000), "en")).toBe("5 hours");
+    expect(timeAgo(hace(1000), "en")).toBe("1 second");
+  });
 });

@@ -1,8 +1,9 @@
 import { getFutbolinesMarca } from "@/src/features/landing/actions/getFutbolinesCiudad";
 import { LandingMarcaPage } from "@/src/features/marcas/components/LandingMarcaPage";
-import { marcas } from "@/src/shared/db/marcas";
+import { marcas, textoMarca } from "@/src/shared/db/marcas";
 import type { Locale } from "@/src/i18n/routing";
-import { setRequestLocale } from "next-intl/server";
+import { alternatesIdioma, OG_LOCALE, urlIdioma } from "@/src/features/seo/urls";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 export const revalidate = 3600;
@@ -16,45 +17,43 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: Promise<{ marca: string }>;
+  params: Promise<{ marca: string; locale: Locale }>;
 }) {
-  const { marca: marcaParam } = await params;
+  const { marca: marcaParam, locale } = await params;
+  const t = await getTranslations({ locale, namespace: "seo.marca.meta" });
 
   const marca = marcas.find((m) => m.label === decodeURIComponent(marcaParam));
 
   if (!marca) {
     return {
-      title: `Marca no encontrada`,
-      description: `La marca ${marcaParam} no está disponible en Futbolin.app`,
+      title: t("noEncontradaTitulo"),
+      description: t("noEncontradaDescripcion", { marca: marcaParam }),
       robots: { index: false },
     };
   }
 
-  const title = `Futbolines ${marca.label}`;
-  const description = `Descubre los futbolines de la marca ${marca.label}. Consulta ubicaciones, estilos y modelos destacados de futbolines ${marca.label}.`;
+  const title = t("titulo", { marca: marca.label });
+  const description = t("descripcion", { marca: marca.label });
+  const path = `/marcas/${encodeURIComponent(marcaParam)}`;
 
   return {
     title,
     description,
-    alternates: {
-      canonical: `https://futbolin.app/marcas/${encodeURIComponent(
-        marcaParam
-      )}`,
-    },
+    alternates: alternatesIdioma(path, locale),
     openGraph: {
       title,
       description,
-      url: `https://futbolin.app/marcas/${encodeURIComponent(marcaParam)}`,
+      url: urlIdioma(path, locale),
       siteName: "Futbolin.app",
       images: [
         {
           url: "https://futbolin.app/GraficoDeFunciones.png",
           width: 1200,
           height: 630,
-          alt: `Futbolines ${marca.label}`,
+          alt: title,
         },
       ],
-      locale: "es_ES",
+      locale: OG_LOCALE[locale],
       type: "website",
     },
     twitter: {
@@ -73,6 +72,7 @@ export default async function MarcaRoute({
 }) {
   const { marca: marcaParam, locale } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "seo.marca" });
 
   const marca = marcas.find((m) => m.label === marcaParam);
   if (!marca) notFound();
@@ -83,9 +83,10 @@ export default async function MarcaRoute({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
-    name: `Futbolines ${marca.label}`,
-    description: `Información sobre los futbolines ${marca.label} en Futbol-in App.`,
-    url: `https://futbolin.app/marcas/${encodeURIComponent(marcaParam)}`,
+    name: t("meta.titulo", { marca: marca.label }),
+    description: t("jsonLd.descripcion", { marca: marca.label }),
+    url: urlIdioma(`/marcas/${encodeURIComponent(marcaParam)}`, locale),
+    inLanguage: locale,
   };
 
   return (
@@ -96,7 +97,7 @@ export default async function MarcaRoute({
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <LandingMarcaPage marca={marca} futbolines={futbolines} />
+      <LandingMarcaPage marca={textoMarca(marca, locale)} futbolines={futbolines} />
     </>
   );
 }

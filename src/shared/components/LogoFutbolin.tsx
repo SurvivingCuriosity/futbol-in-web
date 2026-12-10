@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { useLocale, useTranslations } from "next-intl";
+import { etiquetaEnum } from "@/src/i18n/enums";
 
 import { TipoFutbolin } from "futbol-in-core/enum";
 
@@ -18,11 +20,13 @@ export const logosFutbolines: Record<TipoFutbolin, string> = {
 export const defaultLogoFutbolin = "/futbolines/desconocido_200x200.png";
 
 export function LogoFutbolin({ tipo, size = 64 }: { tipo: TipoFutbolin; size?: number }) {
+  const t = useTranslations("common.futbolin");
+  const locale = useLocale();
   const src = logosFutbolines[tipo] || defaultLogoFutbolin;
   return (
     <Image
       src={src}
-      alt={`Logo de futbolin ${tipo}`}
+      alt={t("altLogo", { tipo: etiquetaEnum(tipo, locale) })}
       width={size}
       height={size}
       className="object-contain"

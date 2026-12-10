@@ -5,6 +5,7 @@ import { SpotDTO } from "futbol-in-core/types";
 import { Virtuoso, VirtuosoHandle } from "react-virtuoso";
 import { useEffect, useRef } from "react";
 import { useMapaStore } from "../store/useMapaStore";
+import { useTranslations } from "next-intl";
 
 interface Props {
   futbolines: SpotDTO[];
@@ -12,6 +13,7 @@ interface Props {
 }
 
 export const ListaFutbolines = ({ futbolines, onClickItem }: Props) => {
+  const t = useTranslations("mapa.lista");
   const virtuosoRef = useRef<VirtuosoHandle>(null);
   const selected = useMapaStore((s) => s.selected);
   const showTarjeta = useMapaStore((s) => s.showTarjeta);
@@ -36,7 +38,7 @@ export const ListaFutbolines = ({ futbolines, onClickItem }: Props) => {
   if (!futbolines.length) {
     return (
       <div className="text-center text-neutral-400 py-25 bg-neutral-950 rounded-2xl border border-neutral-500">
-        No se encontraron futbolines.
+        {t("vacia")}
       </div>
     );
   }

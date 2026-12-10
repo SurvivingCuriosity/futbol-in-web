@@ -7,6 +7,7 @@ import { Button, TextInput } from "futbol-in-ui";
 import { jwtDecode } from "jwt-decode";
 import { useRouter } from "@/src/i18n/navigation";
 import { useSearchParams } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 
@@ -18,6 +19,7 @@ export default function ConfirmarEmailPage() {
   const nuevoEmail = searchParams.get("new-email");
 
   const router = useRouter();
+  const t = useTranslations("auth");
   const { user, login, logout } = useAuth();
   const validEmail = nuevoEmail || user?.email;
 
@@ -67,12 +69,12 @@ export default function ConfirmarEmailPage() {
 
       const json = await res.json();
       if (!json.success || !json.data?.token) {
-        setError(json.message || "Código inválido");
+        setError(json.message || t("confirmarEmail.codigoInvalido"));
         setLoading(false);
         return;
       }
 
-      toast.success("Email verificado correctamente");
+      toast.success(t("confirmarEmail.verificado"));
       const token = json.data.token as string;
       const payload = jwtDecode<JwtPayload>(token);
 
@@ -88,7 +90,7 @@ export default function ConfirmarEmailPage() {
 
       router.replace("/app/home");
     } catch {
-      setError("Error de red");
+      setError(t("comun.errorRed"));
     } finally {
       setLoading(false);
     }
@@ -109,14 +111,14 @@ export default function ConfirmarEmailPage() {
       const json = await res.json();
 
       if (!json.success) {
-        setError(json.message || "No pudimos reenviar el código");
+        setError(json.message || t("confirmarEmail.noReenviado"));
       } else {
         localStorage.setItem("lastResend", Date.now().toString());
         startCooldown(RESEND_COOLDOWN);
-        toast.success("Código reenviado a tu correo");
+        toast.success(t("confirmarEmail.reenviado"));
       }
     } catch {
-      setError("Error de red");
+      setError(t("comun.errorRed"));
     } finally {
       setResending(false);
     }
@@ -126,23 +128,24 @@ export default function ConfirmarEmailPage() {
     <div className="bg-neutral-950/80 backdrop-blur-xs border border-neutral-800 p-4 md:p-8 max-w-xl mx-auto rounded-2xl flex flex-col items-center gap-4">
 
       <h1 className="text-3xl font-bold text-primary text-center">
-        Verifica tu correo
+        {t("confirmarEmail.titulo")}
       </h1>
 
       <p className="text-center text-neutral-400">
-        Hemos enviado un código a{" "}
-        <span className="text-primary">{validEmail}</span>
+        {t.rich("confirmarEmail.enviado", {
+          email: () => <span className="text-primary">{validEmail}</span>,
+        })}
       </p>
 
       {error && <p className="text-red-400 text-center">{error}</p>}
 
       <FormField>
-        <FormLabel>Código de verificación</FormLabel>
+        <FormLabel>{t("confirmarEmail.codigo")}</FormLabel>
         <TextInput placeholder="123456" value={code} onChangeText={setCode} />
       </FormField>
 
       <Button
-        label={loading ? "Verificando..." : "Confirmar"}
+        label={loading ? t("confirmarEmail.verificando") : t("comun.confirmar")}
         onClick={onVerify}
         loading={loading}
         disabled={!code || code.length < 6}
@@ -154,17 +157,17 @@ export default function ConfirmarEmailPage() {
         className="block w-full text-center text-sm mt-3 text-neutral-400 hover:text-primary transition"
       >
         {resending
-          ? "Reenviando..."
+          ? t("confirmarEmail.reenviando")
           : cooldown > 0
-          ? `Reenviar en ${cooldown}s`
-          : "Reenviar código"}
+          ? t("confirmarEmail.reenviarEn", { segundos: cooldown })
+          : t("confirmarEmail.reenviar")}
       </button>
 
       <button
         onClick={logout}
         className="block mx-auto mt-4 text-xs text-neutral-500 hover:text-red-400"
       >
-        Cerrar sesión
+        {t("comun.cerrarSesion")}
       </button>
     </div>
   );

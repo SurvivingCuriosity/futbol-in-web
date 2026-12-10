@@ -6,6 +6,7 @@ import { UserStatus } from "futbol-in-core/enum";
 import Image from "next/image";
 import { usePathname, useRouter } from "@/src/i18n/navigation";
 import { useEffect } from "react";
+import { useTranslations } from "next-intl";
 
 export default function TabsLayout({
   children,
@@ -43,11 +44,12 @@ export default function TabsLayout({
 }
 
 const ImagenFondoFixed = () => {
+  const t = useTranslations("home.layout");
   return (
     <div className="fixed bottom-16 md:bottom-0 md:right-1/2 md:translate-x-[calc(50%+100px)]">
       <Image
         src={"/fondo-tsunami.jpg"}
-        alt="Fondo"
+        alt={t("fondoAlt")}
         width={960}
         height={540}
         className="object-contain grayscale mx-auto blur-[2px] pt-3"

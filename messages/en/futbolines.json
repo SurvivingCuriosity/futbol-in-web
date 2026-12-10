@@ -1,1 +1,80 @@
-{}
+{
+  "comun": {
+    "seguro": "Are you sure?",
+    "noDeshacer": "This can't be undone",
+    "cancelar": "Cancel",
+    "eliminar": "Delete",
+    "ciudad": "City*",
+    "tipoFutbolin": "Table type",
+    "distribucion": "Layout",
+    "comentarios": "Comments",
+    "comentariosPlaceholder": "Add any details other players might find useful"
+  },
+  "agregar": {
+    "titulo": "Add a new table",
+    "direccion": "Address (with street number)*",
+    "nombreBar": "Name of the bar, arcade, etc.*",
+    "noApareceBar": "I can't find the bar I'm looking for",
+    "agregar": "Add",
+    "modalTitulo": "Table added! 🎉",
+    "gracias": "Thanks for contributing to the Futbolin.app community.",
+    "irAlMapa": "Go to map",
+    "agregarOtro": "Add another",
+    "toastOk": "Table added",
+    "errorServicio": "Couldn't add the table",
+    "errorDesconocido": "Unknown error while adding the table"
+  },
+  "editar": {
+    "titulo": "Edit table",
+    "soloPropietario": "Only the user who added this table can edit it",
+    "aviso": "You can't change the city or the bar where the table is. Delete the table and add it again instead.",
+    "establecimiento": "Venue (bar or address)",
+    "actualizar": "Update",
+    "toastOk": "Table updated",
+    "errorActualizar": "Couldn't update the table",
+    "errorInesperado": "Unexpected error",
+    "toastEliminado": "Table deleted",
+    "errorEliminarServicio": "Couldn't delete the table",
+    "errorEliminar": "Couldn't delete the table",
+    "errorCargar": "We couldn't load this table."
+  },
+  "detalle": {
+    "futbolines": "Foosball tables",
+    "fotoDe": "Photo of {nombre}",
+    "fotoPorDefecto": "Default user photo",
+    "agregadoPor": "Added by",
+    "usuarioInexistente": "Deleted user",
+    "compartir": "Share",
+    "comoLlegar": "Directions",
+    "abrirEnMapas": "Open in maps",
+    "textoCompartirBar": "{bar} in {ciudad} - {count, plural, one {# foosball table} other {# foosball tables}} on Futbolin.app",
+    "textoCompartirFutbolin": "Check out this foosball table on futbolin.app!",
+    "errorBarInfo": "Couldn't load the bar details",
+    "errorCargarLocal": "We couldn't load this venue.",
+    "yaNoExiste": "It looks like this table no longer exists.",
+    "sinInfoLocal": "We couldn't find any details for this venue."
+  },
+  "reportar": {
+    "titulo": "Report table ({tipo})",
+    "reportar": "Report",
+    "motivoObligatorio": "Please tell us the reason",
+    "placeholder": "Tell us if the table is no longer there or if any of the information is wrong."
+  },
+  "incidencias": {
+    "titulo": "Issue",
+    "confirmEliminarIncidencia": "Delete this issue?",
+    "confirmEliminarFutbolin": "Delete this table?",
+    "descEliminarFutbolin": "The table will be removed from the platform completely.",
+    "idCopiado": "ID copied to clipboard",
+    "noSePudoCopiar": "Couldn't copy: {error}",
+    "futbolinId": "Table: {id}",
+    "ups": "Oops... {mensaje}",
+    "eliminarFutbolin": "Delete table",
+    "eliminarIncidencia": "Delete issue",
+    "editarFutbolin": "Edit table",
+    "creada": "Issue reported",
+    "errorCreando": "Couldn't report the issue",
+    "eliminada": "Issue deleted",
+    "errorBorrando": "Couldn't delete the issue"
+  }
+}

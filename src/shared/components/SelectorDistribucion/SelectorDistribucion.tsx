@@ -1,6 +1,8 @@
 "use client";
 import { DistribucionFutbolin, TipoFutbolin } from "futbol-in-core/enum";
 import { CustomSelect } from "futbol-in-ui";
+import { useLocale, useTranslations } from "next-intl";
+import { etiquetaEnum } from "@/src/i18n/enums";
 import { memo } from "react";
 
 export interface SelectorDistribucionProps {
@@ -18,6 +20,9 @@ const SelectorDistribucion = memo((props: SelectorDistribucionProps) => {
     incluirOpcionTodos = false,
   } = props;
 
+  const t = useTranslations("common.select");
+  const locale = useLocale();
+
   const futbolinOptions = [
     { value: DistribucionFutbolin.F4, label: "F4" },
     { value: DistribucionFutbolin.F5, label: "F5" },
@@ -25,7 +30,7 @@ const SelectorDistribucion = memo((props: SelectorDistribucionProps) => {
 
   const options = incluirOpcionTodos
     ? [
-        { value: TipoFutbolin.CUALQUIERA, label: "Cualquiera" },
+        { value: TipoFutbolin.CUALQUIERA, label: etiquetaEnum("Cualquiera", locale) },
         ...futbolinOptions,
       ]
     : futbolinOptions;
@@ -37,6 +42,9 @@ const SelectorDistribucion = memo((props: SelectorDistribucionProps) => {
         onSelect(selectedOption.value as DistribucionFutbolin);
       }}
       options={options}
+      placeholder={t("seleccionaOpcion")}
+      noOptionsMessage={t("sinResultados")}
+      loadingMessage={t("cargando")}
       disabled={disabled}
     />
   );

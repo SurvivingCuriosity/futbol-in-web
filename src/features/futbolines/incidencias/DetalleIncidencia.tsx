@@ -18,6 +18,7 @@ import { SpotDTO } from "futbol-in-core/types";
 import { Button } from "futbol-in-ui";
 import { useRouter } from "@/src/i18n/navigation";
 import toast from "react-hot-toast";
+import { useFormatter, useTranslations } from "next-intl";
 import { useBorrarIncidencia } from "./hooks";
 import { IncidenciaDTO } from "./types";
 
@@ -31,6 +32,9 @@ export const DetalleIncidencia = ({
   onClose: () => void;
 }) => {
   const router = useRouter();
+  const t = useTranslations("futbolines.incidencias");
+  const tComun = useTranslations("futbolines.comun");
+  const format = useFormatter();
   const { confirm } = useConfirmDialog();
   const { user } = useAuth();
   const isAdmin = user?.role.includes("admin");
@@ -49,10 +53,10 @@ export const DetalleIncidencia = ({
 
   const handleEliminarIncidencia = async () => {
     const acepta = await confirm({
-      title: "¿Quieres eliminar la incidencia?",
-      description: "Esta acción no se puede deshacer",
-      confirmText: "Eliminar",
-      cancelText: "Cancelar",
+      title: t("confirmEliminarIncidencia"),
+      description: tComun("noDeshacer"),
+      confirmText: tComun("eliminar"),
+      cancelText: tComun("cancelar"),
     });
     if (acepta) {
       borrarIncidencia({
@@ -65,10 +69,10 @@ export const DetalleIncidencia = ({
 
   const handleEliminarFutbolin = async () => {
     const acepta = await confirm({
-      title: "¿Quieres eliminar este futbolín?",
-      description: "Se eliminará el futbolín por completo de la plataforma.",
-      confirmText: "Eliminar",
-      cancelText: "Cancelar",
+      title: t("confirmEliminarFutbolin"),
+      description: t("descEliminarFutbolin"),
+      confirmText: tComun("eliminar"),
+      cancelText: tComun("cancelar"),
     });
     if (acepta) {
       eliminarFutbolin({
@@ -100,11 +104,11 @@ export const DetalleIncidencia = ({
             className="select-text text-sm"
             onClick={() => {
               copyToClipboard(futbolin.id)
-                .then(() => toast.success("Id copiado al portapapeles"))
-                .catch((e) => toast.error("No se pudo copiar: " + String(e)));
+                .then(() => toast.success(t("idCopiado")))
+                .catch((e) => toast.error(t("noSePudoCopiar", { error: String(e) })));
             }}
           >
-            Futbolin: {futbolin.id}
+            {t("futbolinId", { id: futbolin.id })}
           </p>
         </div>
       )}
@@ -119,17 +123,17 @@ export const DetalleIncidencia = ({
         )}
         <div className="flex items-center gap-2">
           <FontAwesomeIcon icon={faCalendar} />
-          <p>{new Date(incidencia.createdAt).toLocaleDateString()}</p>
+          <p>{format.dateTime(new Date(incidencia.createdAt))}</p>
         </div>
       </div>
       <p className="bg-neutral-800 text-neutral-300 p-2 my-4 rounded-xl">
         {incidencia.texto}
       </p>
-      {errorUser && <p className="text-red-500">Ups... {errorUser.message}</p>}
+      {errorUser && <p className="text-red-500">{t("ups", { mensaje: errorUser.message })}</p>}
       {isAdmin && (
         <div className="flex flex-wrap items-center gap-2">
           <Button
-            label="Eliminar fubtolín"
+            label={t("eliminarFutbolin")}
             icon={faSkull}
             size="sm"
             variant="danger-outline"
@@ -138,7 +142,7 @@ export const DetalleIncidencia = ({
             disabled={isBorrandoIncidencia}
           />
           <Button
-            label="Eliminar incidencia"
+            label={t("eliminarIncidencia")}
             icon={faTrash}
             size="sm"
             variant="danger-outline"
@@ -148,12 +152,12 @@ export const DetalleIncidencia = ({
           />
           {(isAdmin || isFutbolinOwner) && (
             <Button
-              label="Editar fubtolín"
+              label={t("editarFutbolin")}
               variant="neutral-outline"
               size="sm"
               icon={faPen}
               disabled={isEliminandoFutbolin || isBorrandoIncidencia}
-              onClick={() => router.push(`/app/bar/${futbolin.id}/editar`)}
+              onClick={() => router.push(`/app/futbolines/${futbolin.id}/editar`)}
             />
           )}
         </div>

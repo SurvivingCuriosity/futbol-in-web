@@ -1,6 +1,7 @@
 import { Localidad } from "../localidades";
 import { Bar } from "futbol-in-core/types";
 import { MapPin, Star } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 export function BaresDestacados({
   city,
@@ -9,15 +10,16 @@ export function BaresDestacados({
   city: Localidad;
   bares: Bar[];
 }) {
+  const t = useTranslations("seo.ciudad.destacados");
   return (
     <section className="py-20 bg-background border-t border-border/30">
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center mb-16">
           <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            Bares destacados en {city.name}
+            {t("titulo", { name: city.name })}
           </h2>
           <p className="text-lg text-muted-foreground">
-            Descubre los mejores bares con futbolín en {city.name}
+            {t("subtitulo", { name: city.name })}
           </p>
         </div>
 
@@ -30,9 +32,9 @@ export function BaresDestacados({
         ) : (
           <div className="bg-neutral-900 rounded-2xl p-10 flex flex-col gap-10 items-center justify-center">
             <p className="mx-auto text-center text-lg text-neutral-200">
-              Sin bares destacados
+              {t("vacioTitulo")}
             </p>
-            <p className="max-w-lg text-sm text-neutral-400 text-center text-balance">¿Quieres destacar tu bar? Ponte en contacto con nosotros en nuestro instagram para mostrar tu bar en esta sección.</p>
+            <p className="max-w-lg text-sm text-neutral-400 text-center text-balance">{t("vacioTexto")}</p>
           </div>
         )}
       </div>
@@ -41,6 +43,7 @@ export function BaresDestacados({
 }
 
 const TarjetaBar = ({ bar }: { bar: Bar }) => {
+  const t = useTranslations("seo.ciudad.destacados");
   return (
     <article
       key={bar.placeId}
@@ -57,7 +60,7 @@ const TarjetaBar = ({ bar }: { bar: Bar }) => {
         <div className="absolute inset-0 bg-linear-to-t from-background/80 to-transparent" />
         {bar.abiertoAhora && (
           <div className="absolute top-3 right-3 bg-accent/90 text-accent-foreground px-3 py-1 rounded-full text-sm font-semibold">
-            Abierto
+            {t("abierto")}
           </div>
         )}
       </div>

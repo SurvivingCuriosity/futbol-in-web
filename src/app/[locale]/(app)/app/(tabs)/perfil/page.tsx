@@ -8,9 +8,12 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { UserStatus } from "futbol-in-core/enum";
 import { Link } from "@/src/i18n/navigation";
 import { EstadoError } from "@/src/shared/components/EstadoError";
+import { useTranslations } from "next-intl";
 import { PerfilSkeleton } from "@/src/shared/components/Skeleton";
 
 export default function Perfil() {
+  const t = useTranslations("user.errores");
+  const tVerificar = useTranslations("user.verificarEmail");
   const { user, loading: loadingAuth } = useAuth();
 
   const { data: fullUser, isLoading, error, refetch } = useGetFullUser(user?.id || "");
@@ -18,7 +21,7 @@ export default function Perfil() {
   if (loadingAuth || isLoading) return <PerfilSkeleton conBotones />;
 
   if (error || !fullUser)
-    return <EstadoError mensaje="No hemos podido cargar tu perfil." onRetry={() => refetch()} />;
+    return <EstadoError mensaje={t("cargarTuPerfil")} onRetry={() => refetch()} />;
 
   return (
     <>
@@ -28,12 +31,12 @@ export default function Perfil() {
             icon={faExclamationCircle}
             className="mr-2 text-red-500"
           />
-          <p className="text-red-500">Debes verificar tu correo electrónico</p>
+          <p className="text-red-500">{tVerificar("aviso")}</p>
           <Link
             href={"/app/confirmar-email"}
             className="ml-4 underline underline-offset-2"
           >
-            Verificar correo
+            {tVerificar("enlace")}
           </Link>
         </div>
       )}

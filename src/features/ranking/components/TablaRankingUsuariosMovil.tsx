@@ -4,12 +4,14 @@ import { MedallasUsuario } from "@/src/features/user/detalle/components/Medallas
 import { UsuarioEnRanking } from "futbol-in-core/types";
 import Image from "next/image";
 import { Link } from "@/src/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 export default function TablaRankingUsuariosMovil({
   users,
 }: {
   users: UsuarioEnRanking[];
 }) {
+  const t = useTranslations("ranking");
   return (
     <ul className="flex flex-col gap-1">
       {users.map((user) => (
@@ -24,7 +26,7 @@ export default function TablaRankingUsuariosMovil({
                 width={32}
                 height={32}
                 className="size-8 rounded-full object-top object-cover flex items-center justify-center relative"
-                alt="Imagen de usuario"
+                alt={t("imagenUsuarioAlt")}
               />
               <div className="flex flex-col gap-0">
 
@@ -36,7 +38,7 @@ export default function TablaRankingUsuariosMovil({
               <p className="text-xl text-primary text-right font-bold">
                 {user.puntuacion}
               </p>
-              <p className="text-sm text-neutral-700">futbolines</p>
+              <p className="text-sm text-neutral-700">{t("futbolines")}</p>
             </div>
           </div>
         </Link>

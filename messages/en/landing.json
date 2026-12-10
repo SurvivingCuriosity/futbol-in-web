@@ -1,1 +1,103 @@
-{}
+{
+  "meta": {
+    "defaultDescription": "Find and add foosball tables in your city, and create or join tournaments and leagues!",
+    "title": "Futbolin.app: map of foosball tables and foosball bars",
+    "description": "The foosball map of Spain: find bars with a foosball table in your city, check the brand of each table, add the ones that are missing and compete in the player ranking.",
+    "twitterDescription": "Discover the best foosball tables in your city, add new ones and compete in the ranking with other players.",
+    "keywords": "foosball, foosball tables, foosball map, foosball ranking, foosball players, bars with foosball, table football Spain",
+    "imageAlt": "Foosball table map and player ranking",
+    "ogLocale": "en_GB",
+    "inLanguage": "en"
+  },
+  "nav": {
+    "logoAlt": "Futbol-In logo",
+    "menu": "Menu"
+  },
+  "hero": {
+    "imageAlt": "Foosball table seen from behind the goal",
+    "titleTop": "Foosball tables",
+    "titleBottom": "near you",
+    "subtitle": "Discover foosball tables near you. Add your favourites to the map and compete in the ranking with the player community.",
+    "fullMap": "Full map",
+    "viewMap": "View map",
+    "addTable": "Add a table",
+    "viewFullMap": "View full map",
+    "statTables": "Foosball tables",
+    "statUsers": "Users",
+    "scrollTop": "Back to top"
+  },
+  "map": {
+    "alt": "Foosball table map",
+    "altCity": "Foosball table map of {city}",
+    "viewInteractive": "View interactive map",
+    "yourLocation": "Your location"
+  },
+  "features": {
+    "title": "Everything you need to find your <accent>favourite foosball table</accent>",
+    "subtitle": "A complete platform built by and for foosball lovers",
+    "mapTitle": "Interactive Map",
+    "mapDescription": "Find foosball tables near you on our real-time map. Filter by table type and distance.",
+    "communityTitle": "Active Community",
+    "communityDescription": "Join the other players. Share locations, rate bars and connect with fellow fans.",
+    "rankingTitle": "Global Ranking",
+    "rankingDescription": "Compete to be the user who has added the most tables. Earn badges and recognition."
+  },
+  "howItWorks": {
+    "title": "How <accent>Futbol-in</accent> works",
+    "subtitle": "Four simple steps to start having fun",
+    "accountTitle": "Create your account",
+    "accountDescription": "Sign up for free in seconds and join the foosball player community.",
+    "addTitle": "Add tables",
+    "addDescription": "Spot a foosball table in a bar and add it to the map. Choose the table type and leave comments.",
+    "rankTitle": "Climb the ranking",
+    "rankDescription": "Every table you add earns points. Compete to be number one in your city.",
+    "shareTitle": "Share and play",
+    "shareDescription": "Invite your friends, discover new places and enjoy the best foosball."
+  },
+  "ranking": {
+    "badge": "Live Ranking",
+    "title": "Top Contributors",
+    "subtitle": "The users who have added the most tables to the community",
+    "avatarAlt": "Profile picture of {user}",
+    "tables": "tables",
+    "viewFull": "View Full Ranking"
+  },
+  "cities": {
+    "title": "Find foosball in your city",
+    "subtitle": "Foosball tables in the main cities",
+    "imageAlt": "Photo of {city}",
+    "tablesIn": "Foosball in"
+  },
+  "brands": {
+    "title": "Got a preference? Find your <accent>favourite brand</accent>"
+  },
+  "cta": {
+    "title": "Start discovering foosball tables today",
+    "titleCity": "Start discovering foosball tables in <accent>{city}</accent> today",
+    "subtitle": "Join the largest community of foosball players. Download the app for free and find your next game.",
+    "download": "Download the App",
+    "demo": "Watch Demo",
+    "platforms": "Available on iOS and Android"
+  },
+  "footer": {
+    "logoAlt": "Futbol-in logo",
+    "tagline": "The ultimate platform to find and share foosball tables in your city.",
+    "product": "Product",
+    "features": "Features",
+    "howItWorks": "How it works",
+    "ranking": "Ranking",
+    "download": "Download the App",
+    "tables": "Foosball",
+    "tablesIn": "Foosball in {city}",
+    "allProvinces": "All provinces",
+    "company": "Company",
+    "about": "About us",
+    "contact": "Contact",
+    "legal": "Legal",
+    "privacy": "Privacy and cookies",
+    "terms": "Terms and legal",
+    "copyright": "© 2025 Futbolin.app. All rights reserved.",
+    "instagram": "Futbolin.app on Instagram",
+    "linkedin": "Futbolin.app on LinkedIn"
+  }
+}

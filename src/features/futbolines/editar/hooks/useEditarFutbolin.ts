@@ -3,9 +3,11 @@ import { API_URL } from "@/src/config";
 import { useMutation } from "@tanstack/react-query";
 import { EditarFutbolinBody } from "futbol-in-core/schemas";
 import toast from "react-hot-toast";
+import { useTranslations } from "next-intl";
 
 export function useEditarFutbolin() {
   const { token } = useAuth();
+  const t = useTranslations("futbolines.editar");
 
   const mutation = useMutation({
     mutationFn: async (payload: EditarFutbolinBody & {idFutbolin:string}) => {
@@ -23,15 +25,15 @@ export function useEditarFutbolin() {
 
       const data = await res.json();
       if (!res.ok)
-        throw new Error(data?.message || "Error al actualizar futbolin");
+        throw new Error(data?.message || t("errorActualizar"));
 
       return data;
     },
     onSuccess: () => {
-      toast.success("Futbolín actualizado");
+      toast.success(t("toastOk"));
     },
     onError: (err) => {
-      toast.error(err instanceof Error ? err.message : "Error inesperado");
+      toast.error(err instanceof Error ? err.message : t("errorInesperado"));
     },
   });
 

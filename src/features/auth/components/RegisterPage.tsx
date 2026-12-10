@@ -9,13 +9,14 @@ import { RegisterBody } from "futbol-in-core/schemas";
 import { Button, PasswordInput, TextInput } from "futbol-in-ui";
 import { Link } from "@/src/i18n/navigation";
 import { useRouter } from "@/src/i18n/navigation";
-import { useState } from "react";
+import { useTranslations } from "next-intl";
+import { useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { registerRequest } from "../api/registerRequest";
 import {
   RegisterLocalBody,
-  registerLocalSchema,
+  crearRegisterLocalSchema,
 } from "../schemas/registerLocalSchema";
 import { mapTokenToUser } from "../utils/mapTokenToUser";
 import { Separador } from "./LoginPage";
@@ -23,13 +24,15 @@ import { Separador } from "./LoginPage";
 export default function RegisterPage() {
   const { login } = useAuth();
   const router = useRouter();
+  const t = useTranslations("auth");
+  const schema = useMemo(() => crearRegisterLocalSchema(t), [t]);
 
   const {
     handleSubmit,
     control,
     formState: { errors, isSubmitting },
   } = useForm<RegisterLocalBody>({
-    resolver: zodResolver(registerLocalSchema),
+    resolver: zodResolver(schema),
   });
 
   const [error, setError] = useState<string | null>(null);
@@ -51,7 +54,7 @@ export default function RegisterPage() {
         router.replace(`/app/confirmar-email`);
       }
     } catch (e) {
-      toast.error("Ups... Algo salió mal" + String(e));
+      toast.error(t("comun.algoSalioMal") + String(e));
     }
   };
 
@@ -71,7 +74,7 @@ export default function RegisterPage() {
         className="bg-neutral-950/90 p-2 pt-0 md:p-8 max-w-xl mx-auto rounded-lg flex flex-col items-center"
       >
         <h1 className="text-3xl font-bold mr-auto mb-4 text-accent">
-          Registro
+          {t("registro.titulo")}
         </h1>
         <FormField>
           <FormLabel htmlFor="register-email">Email</FormLabel>
@@ -95,7 +98,7 @@ export default function RegisterPage() {
         </FormField>
 
         <FormField>
-          <FormLabel htmlFor="register-username">Nombre de usuario</FormLabel>
+          <FormLabel htmlFor="register-username">{t("registro.nombreUsuario")}</FormLabel>
           <Controller
             control={control}
             name="username"
@@ -115,15 +118,15 @@ export default function RegisterPage() {
 
         <div className="md:grid grid-cols-2 gap-2 w-full">
           <FormField>
-            <FormLabel htmlFor="register-pass">Contraseña</FormLabel>
+            <FormLabel htmlFor="register-pass">{t("comun.contrasena")}</FormLabel>
             <Controller
               control={control}
               name="password"
               render={({ field }) => (
                 <PasswordInput
                   id="register-pass"
-                  aria-label="Contraseña"
-                  placeholder="Contraseña"
+                  aria-label={t("comun.contrasena")}
+                  placeholder={t("comun.contrasena")}
                   onChangeText={field.onChange}
                   value={field.value}
                   autoComplete="new-password"
@@ -135,7 +138,7 @@ export default function RegisterPage() {
 
           <FormField>
             <FormLabel htmlFor="register-confirm-pass">
-              Confirmar contraseña
+              {t("registro.confirmarContrasena")}
             </FormLabel>
             <Controller
               control={control}
@@ -143,8 +146,8 @@ export default function RegisterPage() {
               render={({ field }) => (
                 <PasswordInput
                   id="register-confirm-pass"
-                  aria-label="Confirmar contraseña"
-                  placeholder="Confirmar contraseña"
+                  aria-label={t("registro.confirmarContrasena")}
+                  placeholder={t("registro.confirmarContrasena")}
                   onChangeText={field.onChange}
                   value={field.value}
                   autoComplete="new-password"
@@ -156,13 +159,13 @@ export default function RegisterPage() {
         </div>
 
         <Button
-          label="Registrarme"
+          label={t("registro.registrarme")}
           onClick={handleSubmit(onSubmit)}
           loading={isSubmitting}
         />
 
         <Link href="/app/login" className="underline my-5">
-          Ya tengo una cuenta
+          {t("registro.yaTengoCuenta")}
         </Link>
 
         <Separador />

@@ -1,6 +1,7 @@
 "use client";
 
 import { CustomAsyncSelect, OptionType } from "futbol-in-ui";
+import { useTranslations } from "next-intl";
 import { useCallback } from "react";
 import { MapsClient } from "./fetchMunicipios";
 
@@ -11,6 +12,7 @@ type Props = {
 };
 
 export const SelectorMunicipio = ({ value, onSelect, disabled }: Props) => {
+  const t = useTranslations("common.select");
   const loadOptions = useCallback(
     async (inputValue: string|number): Promise<OptionType[]> => {
       const res = await MapsClient.searchMunicipio(String(inputValue));
@@ -28,10 +30,10 @@ export const SelectorMunicipio = ({ value, onSelect, disabled }: Props) => {
       value={value}
       onSelect={onSelect}
       loadOptions={loadOptions}
-      placeholder="Buscar municipio..."
-      noOptionsMessage="Sin resultados"
-      emptyInputMessage="Escribe para buscar..."
-      loadingMessage="Buscando..."
+      placeholder={t("buscarMunicipio")}
+      noOptionsMessage={t("sinResultados")}
+      emptyInputMessage={t("escribeParaBuscar")}
+      loadingMessage={t("buscando")}
       disabled={disabled}
       renderOption={(o: OptionType) => (
         <div className="flex items-center justify-between p-2 rounded-lg hover:bg-neutral-800">

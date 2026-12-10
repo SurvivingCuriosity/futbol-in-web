@@ -12,12 +12,14 @@ import { LoginBody, loginSchema } from "futbol-in-core/schemas";
 import { Button, PasswordInput, TextInput } from "futbol-in-ui";
 import { Link } from "@/src/i18n/navigation";
 import { useRouter } from "@/src/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { Controller, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 
 export default function LoginPage() {
   const { login } = useAuth();
   const router = useRouter();
+  const t = useTranslations("auth");
 
   const {
     handleSubmit,
@@ -31,7 +33,7 @@ export default function LoginPage() {
     try {
       const json = await loginRequest(data);
       if (!json.success || !json.data?.token) {
-        toast.error(json.message || "Error al iniciar sesión");
+        toast.error(json.message || t("comun.errorLogin"));
         return;
       }
 
@@ -44,7 +46,7 @@ export default function LoginPage() {
           : destinoTrasLogin(nextDeLaUrl())
       );
     } catch (e) {
-      toast.error("Ups... Algo salió mal " + String(e));
+      toast.error(t("comun.algoSalioMal") + " " + String(e));
     }
   };
 
@@ -63,7 +65,7 @@ export default function LoginPage() {
       className="bg-neutral-950/90 backdrop-blur-xs p-2 pt-0 md:p-8 max-w-xl mx-auto rounded-lg flex flex-col items-center"
     >
       <h1 className="text-3xl font-bold mr-auto mb-4 text-accent">
-        Iniciar sesión
+        {t("login.titulo")}
       </h1>
 
       <FormField>
@@ -87,15 +89,15 @@ export default function LoginPage() {
       </FormField>
 
       <FormField>
-        <FormLabel htmlFor="login-pass">Contraseña</FormLabel>
+        <FormLabel htmlFor="login-pass">{t("comun.contrasena")}</FormLabel>
         <Controller
           control={control}
           name="password"
           render={({ field }) => (
             <PasswordInput
               id="login-pass"
-              aria-label="Contraseña"
-              placeholder="Contraseña"
+              aria-label={t("comun.contrasena")}
+              placeholder={t("comun.contrasena")}
               onChangeText={field.onChange}
               value={field.value}
               errorText={errors.password?.message}
@@ -105,10 +107,10 @@ export default function LoginPage() {
         />
       </FormField>
 
-      <Button label="Entrar" onClick={handleSubmit(onSubmit)} loading={isSubmitting} />
+      <Button label={t("login.entrar")} onClick={handleSubmit(onSubmit)} loading={isSubmitting} />
 
       <Link href="/app/register" className="underline my-5">
-        No tengo una cuenta
+        {t("login.sinCuenta")}
       </Link>
 
       <Separador />
@@ -117,10 +119,13 @@ export default function LoginPage() {
   );
 }
 
-export const Separador = () => (
-  <div className="flex items-center gap-1 w-full mb-5">
-    <div className="w-1/3 h-0.5 bg-neutral-500"></div>
-    <p className="w-1/3 text-center text-neutral-500 text-sm">O si prefieres</p>
-    <div className="w-1/3 h-0.5 bg-neutral-500"></div>
-  </div>
-);
+export const Separador = () => {
+  const t = useTranslations("auth.comun");
+  return (
+    <div className="flex items-center gap-1 w-full mb-5">
+      <div className="w-1/3 h-0.5 bg-neutral-500"></div>
+      <p className="w-1/3 text-center text-neutral-500 text-sm">{t("separador")}</p>
+      <div className="w-1/3 h-0.5 bg-neutral-500"></div>
+    </div>
+  );
+};

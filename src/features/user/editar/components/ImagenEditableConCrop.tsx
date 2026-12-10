@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import ReactCrop, { Crop, PixelCrop } from "react-image-crop";
 import "react-image-crop/dist/ReactCrop.css";
 
@@ -20,6 +21,7 @@ export const ImagenEditableConCrop: React.FC<ImagenEditableConCropProps> = ({
   height = 150,
   loading = false,
 }) => {
+  const t = useTranslations("user.imagen");
   const [src, setSrc] = useState<string>(url);
   const [crop, setCrop] = useState<Crop>({ unit: "%", width: 80, height: 80, x: 0, y: 0 });
   const [completedCrop, setCompletedCrop] = useState<PixelCrop | null>(null);
@@ -109,7 +111,7 @@ export const ImagenEditableConCrop: React.FC<ImagenEditableConCropProps> = ({
       >
         <Image
           src={src || "/default_user.svg"}
-          alt="Avatar"
+          alt={t("avatarAlt")}
           width={width}
           height={height}
           className="object-cover w-full h-full"
@@ -118,7 +120,7 @@ export const ImagenEditableConCrop: React.FC<ImagenEditableConCropProps> = ({
           type="button"
           onClick={handlePick}
           className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity"
-          title="Cambiar imagen"
+          title={t("cambiar")}
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -167,7 +169,7 @@ export const ImagenEditableConCrop: React.FC<ImagenEditableConCropProps> = ({
               <img
                 ref={imgRef}
                 src={src}
-                alt="Recortar"
+                alt={t("recortarAlt")}
                 className="max-h-[70vh] max-w-[90vw]"
               />
             </ReactCrop>
@@ -179,13 +181,13 @@ export const ImagenEditableConCrop: React.FC<ImagenEditableConCropProps> = ({
                 className="px-4 py-2 bg-neutral-700 rounded hover:bg-neutral-600"
                 onClick={() => setShowCropper(false)}
               >
-                Cancelar
+                {t("cancelar")}
               </button>
               <button
                 className="px-4 py-2 bg-yellow-400 text-black font-semibold rounded hover:bg-yellow-500"
                 onClick={handleConfirmCrop}
               >
-                Confirmar recorte
+                {t("confirmarRecorte")}
               </button>
             </div>
           </div>

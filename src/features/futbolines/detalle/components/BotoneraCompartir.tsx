@@ -1,5 +1,7 @@
 import { faMapLocationDot, faShare } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useLocale, useTranslations } from "next-intl";
+import { getPathname } from "@/src/i18n/navigation";
 
 export const BotoneraCompartir = ({
   googlePlaceId,
@@ -8,6 +10,9 @@ export const BotoneraCompartir = ({
   googlePlaceId: string;
   idSpot: string;
 }) => {
+  const t = useTranslations("futbolines.detalle");
+  const locale = useLocale();
+
   const handleClickShare = async () => {
     if (typeof navigator === "undefined" || !navigator.share) {
       console.warn("Web Share API no disponible");
@@ -16,8 +21,8 @@ export const BotoneraCompartir = ({
 
     await navigator.share({
       title: "Futbolin",
-      text: "¡Échale un ojo a este futbolín en futbolin.app!",
-      url: `https://futbolin.app/app/bar/${idSpot}`,
+      text: t("textoCompartirFutbolin"),
+      url: `https://futbolin.app${getPathname({ href: `/app/bar/${idSpot}`, locale })}`,
     });
   };
 
@@ -39,7 +44,7 @@ export const BotoneraCompartir = ({
   return (
     <div className="flex items-center gap-2 text-sm mt-auto">
       <button
-        aria-label="Compartir"
+        aria-label={t("compartir")}
         onClick={handleClickShare}
         className="cursor-pointer size-8 border border-neutral-400 text-neutral-400 w-fit p-1 aspect-square rounded-lg bg-neutral-900"
       >
@@ -47,7 +52,7 @@ export const BotoneraCompartir = ({
       </button>
 
       <button
-        aria-label="Abrir en mapas"
+        aria-label={t("abrirEnMapas")}
         onClick={handleClickAbrirEnMaps}
         className="cursor-pointer size-8 border border-neutral-400 text-neutral-400 w-fit p-1 aspect-square rounded-lg bg-neutral-900"
       >

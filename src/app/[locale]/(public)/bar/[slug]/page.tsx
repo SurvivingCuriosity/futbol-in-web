@@ -4,7 +4,9 @@ import { getLocalidades, slugify } from "@/src/features/ciudades/localidades";
 import { Metadata } from "next";
 import { permanentRedirect } from "@/src/i18n/navigation";
 import type { Locale } from "@/src/i18n/routing";
-import { setRequestLocale } from "next-intl/server";
+import { alternatesIdioma, BASE, ogLang, OG_LOCALE, urlIdioma } from "@/src/features/seo/urls";
+import { etiquetaEnum } from "@/src/i18n/enums";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 
 export const revalidate = 3600;
@@ -14,24 +16,30 @@ export function generateStaticParams() {
   return [];
 }
 
-const BASE = "https://futbolin.app";
+export async function generateMetadata({ params }: { params: Promise<{ slug: string; locale: Locale }> }): Promise<Metadata> {
+  const { slug, locale } = await params;
+  const t = await getTranslations({ locale, namespace: "seo.bar.meta" });
+  const bar = findBar(await getBares(), slug);
+  if (!bar) return { title: t("noEncontrado"), robots: { index: false } };
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const bar = findBar(await getBares(), (await params).slug);
-  if (!bar) return { title: "Futbolín no encontrado", robots: { index: false } };
-
-  const n = bar.futbolines.length;
-  const marcas = [...new Set(bar.futbolines.map((f) => f.tipoFutbolin))].filter((m) => m !== "Desconocido").join(", ");
-  const title = `Futbolín en ${bar.nombre}, ${bar.municipio}`;
-  const description = `${bar.nombre} (${bar.direccion}, ${bar.municipio}) tiene ${n} ${n === 1 ? "futbolín" : "futbolines"}${marcas ? ` ${marcas}` : ""}. Mira dónde está, cómo llegar y más bares con futbolín en ${bar.municipio}.`;
-  const url = BASE + barPath(bar);
-  const image = { url: `/og/bar/${bar.id}`, width: 1200, height: 630, alt: title };
+  const marcas = [...new Set(bar.futbolines.map((f) => f.tipoFutbolin))].filter((m) => m !== "Desconocido").map((m) => etiquetaEnum(m, locale)).join(", ");
+  const title = t("titulo", { nombre: bar.nombre, municipio: bar.municipio });
+  const description = t("descripcion", {
+    nombre: bar.nombre,
+    direccion: bar.direccion,
+    municipio: bar.municipio,
+    count: bar.futbolines.length,
+    hayMarcas: marcas ? "si" : "no",
+    marcas,
+  });
+  const url = urlIdioma(barPath(bar), locale);
+  const image = { url: `/og/bar/${bar.id}${ogLang(locale)}`, width: 1200, height: 630, alt: title };
 
   return {
     title,
     description,
-    alternates: { canonical: url },
-    openGraph: { title, description, url, siteName: "Futbolin.app", images: [image], locale: "es_ES", type: "website" },
+    alternates: alternatesIdioma(barPath(bar), locale),
+    openGraph: { title, description, url, siteName: "Futbolin.app", images: [image], locale: OG_LOCALE[locale], type: "website" },
     twitter: { card: "summary_large_image", title, description, images: [image] },
   };
 }
@@ -39,6 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function BarRoute({ params }: { params: Promise<{ slug: string; locale: Locale }> }) {
   const { slug, locale } = await params;
   setRequestLocale(locale);
+  const t = await getTranslations({ locale, namespace: "seo" });
   const bares = await getBares();
   const bar = findBar(bares, slug);
   if (!bar) notFound();
@@ -46,7 +55,7 @@ export default async function BarRoute({ params }: { params: Promise<{ slug: str
   if (slug !== bar.slug) permanentRedirect({ href: barPath(bar), locale });
 
   const cercanos = bares.filter((b) => b.id !== bar.id && b.municipio === bar.municipio).slice(0, 9);
-  const url = BASE + barPath(bar);
+  const url = urlIdioma(barPath(bar), locale);
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -56,8 +65,11 @@ export default async function BarRoute({ params }: { params: Promise<{ slug: str
         "@id": url,
         name: bar.nombre,
         url,
-        description: `Local con ${bar.futbolines.length} ${bar.futbolines.length === 1 ? "futbolín" : "futbolines"} (${[...new Set(bar.futbolines.map((f) => f.tipoFutbolin))].join(", ")}).`,
-        image: `${BASE}/og/bar/${bar.id}`,
+        description: t("bar.jsonLd.descripcion", {
+          count: bar.futbolines.length,
+          marcas: [...new Set(bar.futbolines.map((f) => etiquetaEnum(f.tipoFutbolin, locale)))].join(", "),
+        }),
+        image: `${BASE}/og/bar/${bar.id}${ogLang(locale)}`,
         address: {
           "@type": "PostalAddress",
           streetAddress: bar.direccion,
@@ -67,13 +79,13 @@ export default async function BarRoute({ params }: { params: Promise<{ slug: str
         },
         geo: { "@type": "GeoCoordinates", latitude: bar.coords[1], longitude: bar.coords[0] },
         hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(bar.nombre)}&query_place_id=${bar.googlePlaceId}`,
-        amenityFeature: { "@type": "LocationFeatureSpecification", name: "Futbolín", value: true },
+        amenityFeature: { "@type": "LocationFeatureSpecification", name: t("comun.futbolin"), value: true },
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Inicio", item: BASE },
-          { "@type": "ListItem", position: 2, name: `Futbolines en ${bar.provincia}`, item: `${BASE}/ciudad/${slugify(bar.provincia)}` },
+          { "@type": "ListItem", position: 1, name: t("comun.inicio"), item: urlIdioma("/", locale) },
+          { "@type": "ListItem", position: 2, name: t("comun.futbolinesEn", { name: bar.provincia }), item: urlIdioma(`/ciudad/${slugify(bar.provincia)}`, locale) },
           { "@type": "ListItem", position: 3, name: bar.nombre, item: url },
         ],
       },

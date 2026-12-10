@@ -1,12 +1,28 @@
-import { Metadata } from "next";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+
+import type { Locale } from "@/src/i18n/routing";
+
+const URL_ES = "https://futbolin.app/nosotros";
+const URL_EN = "https://futbolin.app/en/nosotros";
+
+type Props = { children: React.ReactNode; params: Promise<{ locale: string }> };
 
 // La página es un componente cliente: los metadatos van en este layout.
-export const metadata: Metadata = {
-  title: "Sobre nosotros",
-  description: "Quiénes estamos detrás de Futbolin.app, el mapa colaborativo de futbolines de España, y por qué lo hacemos.",
-  alternates: { canonical: "https://futbolin.app/nosotros" },
-};
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const locale = (await params).locale as Locale;
+  const t = await getTranslations({ locale, namespace: "legal.nosotros" });
+  return {
+    title: t("metaTitle"),
+    description: t("metaDescription"),
+    alternates: {
+      canonical: locale === "en" ? URL_EN : URL_ES,
+      languages: { es: URL_ES, en: URL_EN, "x-default": URL_ES },
+    },
+  };
+}
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default async function Layout({ children, params }: Props) {
+  setRequestLocale((await params).locale as Locale);
   return children;
 }

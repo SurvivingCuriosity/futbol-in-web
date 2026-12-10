@@ -10,18 +10,20 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "@/src/i18n/navigation";
 import { usePathname } from "@/src/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { AppLogo } from "../NavLayout/AppLogo";
 
 const navItems = [
-  { href: "/app/home", label: "Inicio", icon: faHome },
-  { href: "/app/mapa", label: "Mapa", icon: faMap },
-  { href: "/app/agregar", label: "Agregar", icon: faPlusCircle },
-  { href: "/app/ranking", label: "Ranking", icon: faTrophy },
-  { href: "/app/perfil", label: "Perfil", icon: faUser },
-];
+  { href: "/app/home", clave: "inicio", icon: faHome },
+  { href: "/app/mapa", clave: "mapa", icon: faMap },
+  { href: "/app/agregar", clave: "agregar", icon: faPlusCircle },
+  { href: "/app/ranking", clave: "ranking", icon: faTrophy },
+  { href: "/app/perfil", clave: "perfil", icon: faUser },
+] as const;
 
 export const BottomNav = () => {
   const pathname = usePathname();
+  const t = useTranslations("common.bottomNav");
 
   const isActive = (href: string) => {
     return pathname?.startsWith(href);
@@ -45,7 +47,7 @@ export const BottomNav = () => {
                 ? "text-primary md:scale-100 md:bg-neutral-800 scale-120 border-primary"
                 : "text-white scale-100 border-neutral-700"
             } transition-transform duration-300 origin-center md:border  md:w-40`}
-            aria-label={"Inicio"}
+            aria-label={t(item.clave)}
           >
             <FontAwesomeIcon
               icon={item.icon}
@@ -53,7 +55,7 @@ export const BottomNav = () => {
               height={26}
               className="text-xl"
             />
-            <p className={`hidden md:block`}>{item.label}</p>
+            <p className={`hidden md:block`}>{t(item.clave)}</p>
           </Link>
         ))}
       </ul>

@@ -2,6 +2,7 @@ import { FormField, FormLabel } from "@/src/shared/components/FormField";
 import { useCambiarEmail } from "@/src/features/user/editar/hooks/useActualizarEmail";
 import { Button, PasswordInput, TextInput } from "futbol-in-ui";
 import { useRouter } from "@/src/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 export interface CambiarEmailProps {
@@ -13,6 +14,7 @@ export const CambiarEmail = (props: CambiarEmailProps) => {
   const { emailActual, closeCallback } = props;
 
   const router = useRouter();
+  const t = useTranslations("user.email");
 
   const [nuevoEmail, setNuevoEmail] = useState<string>("");
   const [confirmNuevoEmail, setConfirmNuevoEmail] = useState<string>("");
@@ -34,23 +36,22 @@ export const CambiarEmail = (props: CambiarEmailProps) => {
 
   return (
     <>
-      <p className="text-primary text-lg">Cambiar email</p>
+      <p className="text-primary text-lg">{t("titulo")}</p>
       <p className="text-xs my-2 mb-4 bg-neutral-900 p-1 border text-neutral-500 rounded-lg">
-        Deberás volver a confirmar el nuevo email a través de un código enviado
-        a tu nuevo email.
+        {t("aviso")}
       </p>
       <FormField>
-        <FormLabel>Email actual</FormLabel>
+        <FormLabel>{t("actual")}</FormLabel>
         <TextInput value={emailActual} onChangeText={() => {}} disabled />
       </FormField>
 
       <FormField>
-        <FormLabel>Nuevo email</FormLabel>
+        <FormLabel>{t("nuevo")}</FormLabel>
         <TextInput value={nuevoEmail} onChangeText={setNuevoEmail} />
       </FormField>
 
       <FormField>
-        <FormLabel>Confirmar nuevo email</FormLabel>
+        <FormLabel>{t("confirmar")}</FormLabel>
         <TextInput
           value={confirmNuevoEmail}
           onChangeText={setConfirmNuevoEmail}
@@ -58,19 +59,19 @@ export const CambiarEmail = (props: CambiarEmailProps) => {
       </FormField>
 
       <FormField>
-        <FormLabel>Contraseña</FormLabel>
+        <FormLabel>{t("contrasena")}</FormLabel>
         <PasswordInput value={password} onChangeText={setPassword} />
       </FormField>
 
       <span className="flex items-center gap-2">
         <Button
-          label="Cancelar"
+          label={t("cancelar")}
           variant="neutral-outline"
           size="sm"
           onClick={closeCallback}
         />
         <Button
-          label="Cambiar email"
+          label={t("enviar")}
           variant="outline"
           size="sm"
           onClick={handleClickCambiarEmail}

@@ -2,10 +2,12 @@ import { FormField, FormLabel } from "@/src/shared/components/FormField";
 import { useCambiarPassword } from "@/src/features/user/editar/hooks/useActualizarPass";
 import { Button, PasswordInput } from "futbol-in-ui";
 import { useRouter } from "@/src/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { useState } from "react";
 
 export const CambiarContrasena = () => {
   const router = useRouter();
+  const t = useTranslations("user.pass");
 
   const [nuevaPass, setNuevaPass] = useState<string>("");
   const [confirmNuevaPass, setConfirmNuevaPass] = useState<string>("");
@@ -24,9 +26,9 @@ export const CambiarContrasena = () => {
 
   return (
     <>
-      <p className="text-primary text-lg">Cambiar contraseña</p>
+      <p className="text-primary text-lg">{t("titulo")}</p>
       <FormField>
-        <FormLabel>Contraseña actual</FormLabel>
+        <FormLabel>{t("actual")}</FormLabel>
         <PasswordInput
           value={currentPassword}
           onChangeText={setCurrentPassword}
@@ -34,12 +36,12 @@ export const CambiarContrasena = () => {
       </FormField>
 
       <FormField>
-        <FormLabel>Nueva contraseña</FormLabel>
+        <FormLabel>{t("nueva")}</FormLabel>
         <PasswordInput value={nuevaPass} onChangeText={setNuevaPass} />
       </FormField>
 
       <FormField>
-        <FormLabel>Confirmar nueva contraseña</FormLabel>
+        <FormLabel>{t("confirmar")}</FormLabel>
         <PasswordInput
           value={confirmNuevaPass}
           onChangeText={setConfirmNuevaPass}
@@ -48,13 +50,13 @@ export const CambiarContrasena = () => {
 
       <span className="flex items-center gap-2">
         <Button
-          label="Cancelar"
+          label={t("cancelar")}
           variant="neutral-outline"
           size="sm"
           onClick={() => router.back()}
         />
         <Button
-          label="Cambiar contraseña"
+          label={t("enviar")}
           variant="outline"
           size="sm"
           onClick={handleClickCambiarContrasena}

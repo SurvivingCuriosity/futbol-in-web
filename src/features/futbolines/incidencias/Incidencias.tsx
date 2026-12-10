@@ -2,11 +2,13 @@ import { useModal } from "@/src/shared/context/UIProvider/hooks/useUI";
 import { faExclamationTriangle } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Incidencia, SpotDTO } from "futbol-in-core/types";
+import { useTranslations } from "next-intl";
 import { DetalleIncidencia } from "./DetalleIncidencia";
 
 export const Incidencias = ({ futbolin }: { futbolin: SpotDTO }) => {
   const incidencias = futbolin.incidencias?.filter((i) => !i.resuelto) ?? [];
 
+  const t = useTranslations("futbolines.incidencias");
   const { openModal, closeModal } = useModal();
 
   if (incidencias.length === 0) return null;
@@ -18,7 +20,7 @@ export const Incidencias = ({ futbolin }: { futbolin: SpotDTO }) => {
         incidencia={i}
         onClose={closeModal}
       />,
-      { title: "Incidencia" }
+      { title: t("titulo") }
     );
   };
 

@@ -3,6 +3,7 @@ import { faMapMarkerAlt } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { UserDTO } from "futbol-in-core/types";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 
 export const MainInfo = ({
   user,
@@ -11,6 +12,7 @@ export const MainInfo = ({
   user: UserDTO;
   imagen?: string;
 }) => {
+  const t = useTranslations("user.perfil");
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center gap-4">
@@ -18,7 +20,7 @@ export const MainInfo = ({
           <Image
             src={imagen || "/default_user.svg"}
             className="size-22 rounded-full md:size-32 object-cover object-top bg-neutral-800"
-            alt="Imagen de usuario"
+            alt={t("imagenAlt")}
             width={100}
             height={100}
           />
@@ -26,7 +28,7 @@ export const MainInfo = ({
           <Image
             src={"/default_user.svg"}
             className="size-22 rounded-full md:size-32 bg-neutral-800"
-            alt="Imagen de usuario"
+            alt={t("imagenAlt")}
             width={100}
             height={100}
           />

@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -141,40 +142,31 @@ export default function Typewriter({
 
   return (
     <div className={className}>
-      <div className="flex flex-col items-start gap-2">
-        <p className="text-neutral-200 text-5xl font-bold">Futbolines</p>
-        <p
-          className="text-5xl font-bold text-accent"
-          aria-live="polite"
-          aria-atomic
-        >
-          {text}
-          {cursor && (
-            <span className="text-white inline-block w-px h-10 align-[-2px] bg-current ml-1 animate-pulse" />
-          )}
-        </p>
-        <p className="text-neutral-200  text-5xl font-bold">cerca de ti</p>
-      </div>
+      <Titular>
+        {text}
+        {cursor && (
+          <span className="text-white inline-block w-px h-10 align-[-2px] bg-current ml-1 animate-pulse" />
+        )}
+      </Titular>
+    </div>
+  );
+}
+
+// Las dos líneas fijas del titular, compartidas con el estado de carga
+function Titular({ children }: { children: React.ReactNode }) {
+  const t = useTranslations("landing.hero");
+  return (
+    <div className="flex flex-col items-start gap-2">
+      <p className="text-neutral-200 text-5xl font-bold">{t("titleTop")}</p>
+      <p className="text-5xl font-bold text-accent" aria-live="polite" aria-atomic>
+        {children}
+      </p>
+      <p className="text-neutral-200  text-5xl font-bold">{t("titleBottom")}</p>
     </div>
   );
 }
 
 export const TypewriterClient = dynamic(
   () => import("@/src/features/landing/components/TypeWriter"),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="flex flex-col items-start gap-2">
-        <p className="text-neutral-200 text-5xl font-bold">Futbolines</p>
-        <p
-          className="text-5xl font-bold text-accent"
-          aria-live="polite"
-          aria-atomic
-        >
-          Tsunami
-        </p>
-        <p className="text-neutral-200  text-5xl font-bold">cerca de ti</p>
-      </div>
-    ),
-  }
+  { ssr: false, loading: () => <Titular>Tsunami</Titular> }
 );

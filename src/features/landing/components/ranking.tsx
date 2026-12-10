@@ -1,6 +1,7 @@
 import { UsuarioEnRanking } from "futbol-in-core/types";
 import { Trophy, Medal, Award, TrendingUp } from "lucide-react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { Link } from "@/src/i18n/navigation";
 
 interface RankingProps {
@@ -8,6 +9,7 @@ interface RankingProps {
 }
 
 export function Ranking({ ranking }: RankingProps) {
+  const t = useTranslations("landing.ranking");
   const getRankIcon = (rank: number) => {
     switch (rank) {
       case 0:
@@ -37,14 +39,14 @@ export function Ranking({ ranking }: RankingProps) {
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
             <TrendingUp className="w-4 h-4 text-accent" />
             <span className="text-sm font-medium text-accent">
-              Ranking en Vivo
+              {t("badge")}
             </span>
           </div>
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-balance">
-            Top Contribuidores{" "}
+            {t("title")}
           </h2>
           <p className="text-xl text-muted-foreground text-pretty">
-            Los usuarios que más futbolines han añadido a la comunidad
+            {t("subtitle")}
           </p>
         </div>
 
@@ -69,7 +71,7 @@ export function Ranking({ ranking }: RankingProps) {
                   <div className="size-12 md:size-16">
                     <Image
                       src={"/default_user.svg"}
-                      alt={`Imagen de perfil de ${user.usuario}`}
+                      alt={t("avatarAlt", { user: user.usuario })}
                       width={100}
                       height={100}
                     />
@@ -88,7 +90,7 @@ export function Ranking({ ranking }: RankingProps) {
                     <div className="text-3xl font-bold text-accent">
                       {user.spotsCreados}
                     </div>
-                    <p className="text-sm text-muted-foreground">futbolines</p>
+                    <p className="text-sm text-muted-foreground">{t("tables")}</p>
                   </div>
                 </div>
 
@@ -104,7 +106,7 @@ export function Ranking({ ranking }: RankingProps) {
           <div className="text-center mt-12">
             <Link href={"/app/ranking"}>
               <button className="px-8 py-4 rounded-xl bg-card border border-border hover:border-accent/50 hover:bg-accent/5 transition-all font-medium">
-                Ver Ranking Completo
+                {t("viewFull")}
               </button>
             </Link>
           </div>

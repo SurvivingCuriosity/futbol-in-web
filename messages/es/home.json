@@ -1,1 +1,23 @@
-{}
+{
+  "ultimos": {
+    "titulo": "Últimos futbolines",
+    "agregadoHace": "Agregado hace {tiempo}"
+  },
+  "cercanos": {
+    "titulo": "Futbolines cercanos",
+    "ubicacionBloqueada": "Ubicación bloqueada",
+    "ubicacionBloqueadaAyuda": "Actívala en los ajustes de tu navegador para ver los futbolines más cercanos.",
+    "sinGeolocalizacion": "Tu navegador no soporta geolocalización",
+    "sinGeolocalizacionAyuda": "Prueba con un navegador moderno para ver los futbolines más cercanos.",
+    "errorTitulo": "Algo ha ido mal",
+    "errorUbicacion": "No hemos podido obtener tu ubicación. Inténtalo de nuevo.",
+    "reintentar": "Reintentar",
+    "pedirUbicacion": "Necesitamos tu ubicación para mostrarte los futbolines más cercanos.",
+    "activarUbicacion": "Activar ubicación",
+    "vacio": "No hemos encontrado futbolines cerca de ti.",
+    "estaA": "Está a {distancia}"
+  },
+  "layout": {
+    "fondoAlt": "Fondo"
+  }
+}

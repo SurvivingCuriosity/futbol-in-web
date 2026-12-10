@@ -9,6 +9,8 @@ import { UserRole } from "futbol-in-core/enum";
 import { SpotDTO } from "futbol-in-core/types";
 import { Button } from "futbol-in-ui";
 import { useRouter } from "@/src/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { etiquetaEnum } from "@/src/i18n/enums";
 import { cn } from "../../utils/cn";
 import { ImagenFondoFutbolin } from "../ImagenFondoFutbolin";
 import { LogoFutbolin } from "../LogoFutbolin";
@@ -21,6 +23,8 @@ export function TarjetaFutbolinEnBar({
   onClick: () => void;
 }) {
   const router = useRouter();
+  const t = useTranslations("common.futbolin");
+  const locale = useLocale();
   const { user } = useAuth();
   const isAdmin = user?.role.includes(UserRole.ADMIN);
   const isOwner = user?.id === futbolin?.addedByUserId;
@@ -41,19 +45,19 @@ export function TarjetaFutbolinEnBar({
         <div className="flex items-center gap-2">
           <LogoFutbolin tipo={futbolin.tipoFutbolin} size={32} />
           <h3 className="text-lg font-bold text-white leading-tight">
-            {futbolin.tipoFutbolin}
+            {etiquetaEnum(futbolin.tipoFutbolin, locale)}
           </h3>
         </div>
       </div>
       <div className="z-10 max-w-2/3 px-2">
         <Incidencias futbolin={futbolin} />
       </div>
-      <p className="p-3 z-2">Distribución: {futbolin.distribucion}</p>
+      <p className="p-3 z-2">{t("distribucion", { distribucion: futbolin.distribucion })}</p>
 
       {futbolin.comentarios && (
         <div className="mx-2 p-1.5 bg-neutral-700/20 rounded-lg z-20 w-fit">
           <p className="font-light text-neutral-500 text-xs mb-2">
-            Comentarios:
+            {t("comentarios")}
           </p>
           <p className="font-light text-neutral-300 text-[13px] line-clamp-2">
             {futbolin.comentarios}
@@ -64,7 +68,7 @@ export function TarjetaFutbolinEnBar({
       <div className="flex items-center gap-2 p-2 w-full z-10">
         {(isOwner || isAdmin) && (
           <Button
-            label="Editar"
+            label={t("editar")}
             icon={faPen}
             variant="neutral"
             size="sm"

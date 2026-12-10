@@ -1,34 +1,32 @@
 import { MapPin, Trophy, Users } from "lucide-react"
+import { useTranslations } from "next-intl";
 
 const features = [
   {
     icon: MapPin,
-    title: "Mapa Interactivo",
-    description:
-      "Encuentra futbolines cerca de ti con nuestro mapa en tiempo real. Filtra por tipo de futbolín y distancia.",
+    key: "map",
   },
   {
     icon: Users,
-    title: "Comunidad Activa",
-    description: "Únete al resto de jugadores. Comparte ubicaciones, valora bares y conecta con otros aficionados.",
+    key: "community",
   },
   {
     icon: Trophy,
-    title: "Ranking Global",
-    description: "Compite por ser el usuario que más futbolines ha añadido. Gana insignias y reconocimiento.",
+    key: "ranking",
   }
-]
+] as const
 
 export function Features() {
+  const t = useTranslations("landing.features");
   return (
     <section id="caracteristicas" className="py-24 relative overflow-hidden">
       <div className="container mx-auto px-4">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-balance">
-            Todo lo que necesitas para encontrar tu <span className="text-accent">futbolín favorito</span>
+            {t.rich("title", { accent: (c) => <span className="text-accent">{c}</span> })}
           </h2>
           <p className="text-xl text-muted-foreground text-pretty">
-            Una plataforma completa diseñada por y para amantes del futbolín
+            {t("subtitle")}
           </p>
         </div>
 
@@ -41,8 +39,8 @@ export function Features() {
               <div className="mb-6 inline-flex p-3 rounded-xl bg-accent/10 text-accent group-hover:bg-accent group-hover:text-accent-foreground transition-colors">
                 <feature.icon className="w-6 h-6" />
               </div>
-              <h3 className="text-xl font-semibold mb-3">{feature.title}</h3>
-              <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
+              <h3 className="text-xl font-semibold mb-3">{t(`${feature.key}Title`)}</h3>
+              <p className="text-muted-foreground leading-relaxed">{t(`${feature.key}Description`)}</p>
             </div>
           ))}
         </div>

@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useRef } from "react";
 import { SpotDTO } from "futbol-in-core/types";
 import { createMarkerElement } from "../utils/createMarkerElement";
+import { useTextosMarcador } from "./useTextosMarcador";
 
 export function useMarkers(
   map: google.maps.Map | null,
   markers: SpotDTO[],
   onSelectMarker: (marker: SpotDTO) => void
 ): google.maps.marker.AdvancedMarkerElement[] {
+  const textos = useTextosMarcador();
+
   // Persistent map of spotId → AdvancedMarkerElement to avoid full recreation
   const markerMapRef = useRef<
     Map<string, google.maps.marker.AdvancedMarkerElement>
@@ -35,7 +38,7 @@ export function useMarkers(
       if (!prevMap.has(spot.id)) {
         const marker = new window.google.maps.marker.AdvancedMarkerElement({
           position: { lat: spot.coordinates[1], lng: spot.coordinates[0] },
-          content: createMarkerElement(spot),
+          content: createMarkerElement(spot, textos(spot.tipoFutbolin)),
           gmpClickable: true,
           title: spot.nombre,
         });
@@ -44,7 +47,7 @@ export function useMarkers(
       }
       return prevMap.get(spot.id)!;
     });
-  }, [map, markers, onSelectMarker]);
+  }, [map, markers, onSelectMarker, textos]);
 
   // Surgically update marker content when incidencia status changes inside a spot.
   // This avoids full marker recreation — only touches the DOM nodes that changed.
@@ -53,10 +56,10 @@ export function useMarkers(
     markersRef.current.forEach((spot) => {
       const marker = markerMap.get(spot.id);
       if (marker) {
-        marker.content = createMarkerElement(spot);
+        marker.content = createMarkerElement(spot, textos(spot.tipoFutbolin));
       }
     });
-  }, [markers]);
+  }, [markers, textos]);
 
   // Cleanup on unmount only
   useEffect(() => {

@@ -3,11 +3,13 @@
 import { useGetFullUserByUsername } from "@/src/features/user/detalle/hooks/useGetFullUser";
 import { PerfilPublicoPage } from "@/src/features/user/publico/PerfilPublicoPage";
 import { EstadoError } from "@/src/shared/components/EstadoError";
+import { useTranslations } from "next-intl";
 import { GoBackWrapper } from "@/src/shared/components/GoBackWrapper";
 import { PerfilSkeleton } from "@/src/shared/components/Skeleton";
 import { useParams } from "next/navigation";
 
 export default function Perfil() {
+  const t = useTranslations("user.errores");
   const params = useParams();
 
   const {
@@ -23,8 +25,8 @@ export default function Perfil() {
         <PerfilSkeleton />
       </GoBackWrapper>
     );
-  if (error) return <EstadoError mensaje="No hemos podido cargar este perfil." onRetry={() => refetch()} />;
-  if (!fullUser) return <EstadoError mensaje="Este jugador no existe." />;
+  if (error) return <EstadoError mensaje={t("cargarEstePerfil")} onRetry={() => refetch()} />;
+  if (!fullUser) return <EstadoError mensaje={t("jugadorNoExiste")} />;
 
   return <PerfilPublicoPage user={fullUser} />;
 }

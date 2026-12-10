@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Poppins } from "next/font/google";
 import { notFound } from "next/navigation";
 import Script from "next/script";
@@ -10,23 +10,33 @@ import { routing } from "@/src/i18n/routing";
 
 import "../../globals.css";
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://futbolin.app"),
-  title: {
-    default: "Futbolin.app",
-    template: "%s | Futbolin.app",
-  },
-  description:
-    "Descubre y agrega futbolines de tu ciudad, crea y participa en torneos y ligas!",
-  creator: "Fernando Rodríguez Esteban",
-  manifest: "/manifest.json",
-  robots: { index: true, follow: true },
-  icons: {
-    icon: "/favicon/favicon.ico",
-    shortcut: "/favicon/favicon.ico",
-    apple: "/favicon/apple-touch-icon.png",
-  },
-};
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({
+    locale: hasLocale(routing.locales, locale) ? locale : routing.defaultLocale,
+    namespace: "landing.meta",
+  });
+  return {
+    metadataBase: new URL("https://futbolin.app"),
+    title: {
+      default: "Futbolin.app",
+      template: "%s | Futbolin.app",
+    },
+    description: t("defaultDescription"),
+    creator: "Fernando Rodríguez Esteban",
+    manifest: "/manifest.json",
+    robots: { index: true, follow: true },
+    icons: {
+      icon: "/favicon/favicon.ico",
+      shortcut: "/favicon/favicon.ico",
+      apple: "/favicon/apple-touch-icon.png",
+    },
+  };
+}
 
 const poppins = Poppins({
   weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],

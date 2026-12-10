@@ -12,5 +12,55 @@
     "etiqueta": "Language",
     "es": "Español",
     "en": "English"
+  },
+  "bottomNav": {
+    "inicio": "Home",
+    "mapa": "Map",
+    "agregar": "Add",
+    "ranking": "Ranking",
+    "perfil": "Profile"
+  },
+  "estados": {
+    "cargando": "Loading",
+    "algoHaIdoMal": "Something went wrong",
+    "errorPantalla": "We couldn't load this screen.",
+    "reintentar": "Try again"
+  },
+  "acciones": {
+    "volver": "Back",
+    "verMapa": "View map"
+  },
+  "confirmDialog": {
+    "titulo": "Are you sure?",
+    "descripcion": "This action can't be undone.",
+    "confirmar": "Confirm",
+    "cancelar": "Cancel"
+  },
+  "select": {
+    "placeholder": "Type to search",
+    "escribeParaBuscar": "Type to search...",
+    "seleccionaOpcion": "Select an option",
+    "sinResultados": "No results",
+    "noHayResultados": "No results",
+    "cargando": "Loading...",
+    "buscarMunicipio": "Search town...",
+    "buscando": "Searching..."
+  },
+  "futbolin": {
+    "altLogo": "{tipo} foosball table logo",
+    "altFondo": "{tipo} foosball table background image",
+    "distribucion": "Layout: {distribucion}",
+    "comentarios": "Comments:",
+    "editar": "Edit"
+  },
+  "bar": {
+    "errorCarga": "We couldn't load this venue's information.",
+    "abierto": "Open",
+    "comoLlegar": "Directions",
+    "llamar": "Call",
+    "compartir": "{bar} in {ciudad}: foosball tables available on Futbol-in"
+  },
+  "ubicacion": {
+    "noSoportada": "Geolocation is not supported in this browser."
   }
 }

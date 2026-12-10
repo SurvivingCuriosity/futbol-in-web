@@ -5,6 +5,7 @@ import { SpotDTO } from "futbol-in-core/types";
 import { Button } from "futbol-in-ui";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import { useTranslations } from "next-intl";
 import { useCrearIncidencia } from "../../incidencias/hooks";
 
 export const ReportarFutbolinForm = ({
@@ -14,6 +15,8 @@ export const ReportarFutbolinForm = ({
   futbolin: SpotDTO;
   onClose?: () => void;
 }) => {
+  const t = useTranslations("futbolines.reportar");
+  const tComun = useTranslations("futbolines.comun");
   const [text, setText] = useState("");
 
   const { confirm } = useConfirmDialog();
@@ -21,14 +24,14 @@ export const ReportarFutbolinForm = ({
 
   const handleReportar = async () => {
     if(text.trim() === "") {
-      toast.error("Debes escribir el motivo");
+      toast.error(t("motivoObligatorio"));
       return;
     }
     const acepta = await confirm({
-      title: "¿Estás seguro?",
-      description: "Esta acción no se puede deshacer",
-      confirmText: "Reportar",
-      cancelText: "Cancelar",
+      title: tComun("seguro"),
+      description: tComun("noDeshacer"),
+      confirmText: t("reportar"),
+      cancelText: tComun("cancelar"),
     });
     if (acepta) {
       crearIncidencia({
@@ -56,18 +59,18 @@ export const ReportarFutbolinForm = ({
         autoFocus={true}
         value={text}
         onChange={(e) => setText(e.target.value)}
-        placeholder="Indica si el futbolín ya no se encuentra en el lugar o si encuentras alguna información errónea."
+        placeholder={t("placeholder")}
         className="bg-transparent border border-neutral-500 w-full rounded-xl p-2 text-neutral-200 min-h-20 max-h-40 placeholder:font-light placeholder:text-neutral-500 text-sm"
       ></textarea>
       <div className="flex items-center gap-1">
         <Button
-          label="Cancelar"
+          label={tComun("cancelar")}
           variant="neutral-outline"
           onClick={onClose}
           disabled={isPending}
         />
         <Button
-          label="Reportar"
+          label={t("reportar")}
           variant="danger-outline"
           onClick={handleReportar}
           loading={isPending}

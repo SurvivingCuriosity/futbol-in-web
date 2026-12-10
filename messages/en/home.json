@@ -1,1 +1,23 @@
-{}
+{
+  "ultimos": {
+    "titulo": "Latest tables",
+    "agregadoHace": "Added {tiempo} ago"
+  },
+  "cercanos": {
+    "titulo": "Tables near you",
+    "ubicacionBloqueada": "Location blocked",
+    "ubicacionBloqueadaAyuda": "Turn it on in your browser settings to see the nearest foosball tables.",
+    "sinGeolocalizacion": "Your browser doesn't support geolocation",
+    "sinGeolocalizacionAyuda": "Try a modern browser to see the nearest foosball tables.",
+    "errorTitulo": "Something went wrong",
+    "errorUbicacion": "We couldn't get your location. Please try again.",
+    "reintentar": "Retry",
+    "pedirUbicacion": "We need your location to show you the nearest foosball tables.",
+    "activarUbicacion": "Enable location",
+    "vacio": "We couldn't find any foosball tables near you.",
+    "estaA": "{distancia} away"
+  },
+  "layout": {
+    "fondoAlt": "Background"
+  }
+}

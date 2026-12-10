@@ -1,46 +1,40 @@
 import { UserPlus, MailPlus as MapPinPlus, Trophy, Share2 } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 const steps = [
   {
     icon: UserPlus,
     number: "01",
-    title: "Crea tu cuenta",
-    description:
-      "Regístrate gratis en segundos y únete a la comunidad de jugadores de futbolín.",
+    key: "account",
   },
   {
     icon: MapPinPlus,
     number: "02",
-    title: "Añade futbolines",
-    description:
-      "Encuentra un futbolín en un bar y añádelo al mapa. Indica el tipo de futbolín y agrega comentarios.",
+    key: "add",
   },
   {
     icon: Trophy,
     number: "03",
-    title: "Sube en el ranking",
-    description:
-      "Cada futbolín que añadas suma puntos. Compite por ser el número uno de tu ciudad.",
+    key: "rank",
   },
   {
     icon: Share2,
     number: "04",
-    title: "Comparte y juega",
-    description:
-      "Invita a tus amigos, descubre nuevos lugares y disfruta del mejor futbolín.",
+    key: "share",
   },
-];
+] as const;
 
 export function HowItWorks() {
+  const t = useTranslations("landing.howItWorks");
   return (
     <section id="how-it-works" className="py-24 relative">
       <div className="container mx-auto px-4">
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6 text-balance">
-            Cómo funciona <span className="text-accent">Futbol-in</span>
+            {t.rich("title", { accent: (c) => <span className="text-accent">{c}</span> })}
           </h2>
           <p className="text-xl text-muted-foreground text-pretty">
-            Cuatro pasos simples para empezar a disfrutar
+            {t("subtitle")}
           </p>
         </div>
 
@@ -69,9 +63,9 @@ export function HowItWorks() {
 
                 {/* Content */}
                 <div className="space-y-3">
-                  <h3 className="text-xl font-semibold">{step.title}</h3>
+                  <h3 className="text-xl font-semibold">{t(`${step.key}Title`)}</h3>
                   <p className="text-muted-foreground leading-relaxed">
-                    {step.description}
+                    {t(`${step.key}Description`)}
                   </p>
                 </div>
               </div>

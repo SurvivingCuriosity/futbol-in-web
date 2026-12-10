@@ -1,4 +1,5 @@
 import { Tooltip } from "@/src/shared/components/Tooltip";
+import { useTranslations } from "next-intl";
 import { SpotDTO } from "futbol-in-core/types";
 import { Compass } from "lucide-react";
 import { useMemo } from "react";
@@ -12,12 +13,12 @@ interface MedallaExploradorProps {
   showLabel?: boolean;
 }
 
-const TIERS: { min: number; tier: MedalTier; label: string }[] = [
-  { min: 15, tier: 5, label: "Explorador" },
-  { min: 10, tier: 4, label: "Explorador" },
-  { min: 7,  tier: 3, label: "Explorador" },
-  { min: 5,  tier: 2, label: "Explorador" },
-  { min: 2,  tier: 1, label: "Explorador" },
+const TIERS: { min: number; tier: MedalTier }[] = [
+  { min: 15, tier: 5 },
+  { min: 10, tier: 4 },
+  { min: 7,  tier: 3 },
+  { min: 5,  tier: 2 },
+  { min: 2,  tier: 1 },
 ];
 
 export const MedallaExplorador = ({
@@ -27,6 +28,7 @@ export const MedallaExplorador = ({
   showTooltip = true,
   showLabel = true,
 }: MedallaExploradorProps) => {
+  const t = useTranslations("user.medallas");
   const { tier, provinciasCount } = useMemo(() => {
     const count = provincias
       ? provincias.length
@@ -43,7 +45,7 @@ export const MedallaExplorador = ({
       icon={Compass}
       tier={tier.tier}
       shape="rosette"
-      label={showLabel ? tier.label : ""}
+      label={showLabel ? t("explorador") : ""}
       size={size}
     />
   );
@@ -52,7 +54,7 @@ export const MedallaExplorador = ({
 
   return (
     <Tooltip
-      content={`Ha agregado futbolines en ${provinciasCount} provincia${provinciasCount !== 1 ? "s" : ""} distintas`}
+      content={t("exploradorTooltip", { count: provinciasCount })}
       placement="bottom"
     >
       {medal}

@@ -5,6 +5,7 @@ import { UsuarioEnRanking } from "futbol-in-core/types";
 import { Award, Medal, Trophy } from "lucide-react";
 import Image from "next/image";
 import { useRouter } from "@/src/i18n/navigation";
+import { useTranslations } from "next-intl";
 
 export default function TarjetaUsuarioTopRanking({
   usuario,
@@ -12,6 +13,7 @@ export default function TarjetaUsuarioTopRanking({
   usuario: UsuarioEnRanking;
 }) {
   const router = useRouter();
+  const t = useTranslations("ranking");
 
   const handleNavigateToUser = () => {
     router.push(`/app/user/${usuario.usuario}`);
@@ -52,7 +54,7 @@ export default function TarjetaUsuarioTopRanking({
           width={200}
           height={200}
           className="size-[200px] absolute -top-1/2 -right-5 opacity-10 object-cover object-top rotate-12"
-          alt="Imagen de usuario"
+          alt={t("imagenUsuarioAlt")}
         />
 
         <Image
@@ -60,7 +62,7 @@ export default function TarjetaUsuarioTopRanking({
           width={50}
           height={50}
           className="size-[50px] rounded-full object-top object-cover flex items-center justify-center relative"
-          alt="Imagen de usuario"
+          alt={t("imagenUsuarioAlt")}
         />
 
         <span className="flex flex-col gap-0.5">
@@ -73,7 +75,7 @@ export default function TarjetaUsuarioTopRanking({
             {usuario.puntuacion}
           </p>
           <p className="text-sm text-primary text-right font-medium">
-            futbolines
+            {t("futbolines")}
           </p>
         </div>
       </div>

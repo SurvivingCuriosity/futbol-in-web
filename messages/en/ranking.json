@@ -1,1 +1,12 @@
-{}
+{
+  "titulo": "Ranking",
+  "errorCargar": "We couldn't load the ranking.",
+  "imagenUsuarioAlt": "User picture",
+  "futbolines": "tables",
+  "tabla": {
+    "posicion": "Position",
+    "usuario": "User",
+    "medallas": "Badges",
+    "futbolinesAgregados": "Tables added"
+  }
+}

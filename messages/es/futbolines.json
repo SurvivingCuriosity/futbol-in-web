@@ -1,1 +1,80 @@
-{}
+{
+  "comun": {
+    "seguro": "¿Estás seguro?",
+    "noDeshacer": "Esta acción no se puede deshacer",
+    "cancelar": "Cancelar",
+    "eliminar": "Eliminar",
+    "ciudad": "Ciudad*",
+    "tipoFutbolin": "Tipo futbolín",
+    "distribucion": "Distribución",
+    "comentarios": "Comentarios",
+    "comentariosPlaceholder": "Escribe aquí detalles útiles para el resto de usuarios"
+  },
+  "agregar": {
+    "titulo": "Agregar nuevo futbolín",
+    "direccion": "Dirección (incluye número)*",
+    "nombreBar": "Nombre del bar/sala de juegos etc.*",
+    "noApareceBar": "No aparece el bar que busco",
+    "agregar": "Agregar",
+    "modalTitulo": "¡Futbolín agregado! 🎉",
+    "gracias": "Gracias por contribuir a la comunidad de Futbol-In.",
+    "irAlMapa": "Ir al mapa",
+    "agregarOtro": "Agregar otro",
+    "toastOk": "Futbolín agregado correctamente",
+    "errorServicio": "Error al actualizar usuario",
+    "errorDesconocido": "Error desconocido al crear futbolín"
+  },
+  "editar": {
+    "titulo": "Editar futbolín",
+    "soloPropietario": "Este futbolín solo puede ser editado por el usuario que lo creó",
+    "aviso": "No puedes modificar la ciudad ni el bar en el que se encuentra el futbolín. Debes eliminar el futbolín y volver a agregarlo.",
+    "establecimiento": "Establecimiento (bar o dirección)",
+    "actualizar": "Actualizar",
+    "toastOk": "Futbolín actualizado",
+    "errorActualizar": "Error al actualizar futbolin",
+    "errorInesperado": "Error inesperado",
+    "toastEliminado": "Futbolín eliminado",
+    "errorEliminarServicio": "Error al eliminar futboin",
+    "errorEliminar": "Error eliminando futbolin",
+    "errorCargar": "No hemos podido cargar este futbolín."
+  },
+  "detalle": {
+    "futbolines": "Futbolines",
+    "fotoDe": "Foto de {nombre}",
+    "fotoPorDefecto": "Foto de usuario por defecto",
+    "agregadoPor": "Agregado por",
+    "usuarioInexistente": "Usuario inexistente",
+    "compartir": "Compartir",
+    "comoLlegar": "Cómo llegar",
+    "abrirEnMapas": "Abrir en mapas",
+    "textoCompartirBar": "{bar} en {ciudad} - {count} futbolines disponibles en Futbol-in",
+    "textoCompartirFutbolin": "¡Échale un ojo a este futbolín en futbolin.app!",
+    "errorBarInfo": "Error al obtener info del bar",
+    "errorCargarLocal": "No hemos podido cargar este local.",
+    "yaNoExiste": "Parece que este futbolín ya no existe.",
+    "sinInfoLocal": "No encontramos la información de este local."
+  },
+  "reportar": {
+    "titulo": "Reportar {tipo}",
+    "reportar": "Reportar",
+    "motivoObligatorio": "Debes escribir el motivo",
+    "placeholder": "Indica si el futbolín ya no se encuentra en el lugar o si encuentras alguna información errónea."
+  },
+  "incidencias": {
+    "titulo": "Incidencia",
+    "confirmEliminarIncidencia": "¿Quieres eliminar la incidencia?",
+    "confirmEliminarFutbolin": "¿Quieres eliminar este futbolín?",
+    "descEliminarFutbolin": "Se eliminará el futbolín por completo de la plataforma.",
+    "idCopiado": "Id copiado al portapapeles",
+    "noSePudoCopiar": "No se pudo copiar: {error}",
+    "futbolinId": "Futbolin: {id}",
+    "ups": "Ups... {mensaje}",
+    "eliminarFutbolin": "Eliminar futbolín",
+    "eliminarIncidencia": "Eliminar incidencia",
+    "editarFutbolin": "Editar futbolín",
+    "creada": "Incidencia creada correctamente",
+    "errorCreando": "Error creando incidencia",
+    "eliminada": "Incidencia eliminada",
+    "errorBorrando": "Error borrando incidencia"
+  }
+}

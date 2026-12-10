@@ -1,19 +1,21 @@
 
 import { MapPin } from "lucide-react"
 import Image from "next/image"
+import { useTranslations } from "next-intl";
 
 interface InteractiveMapProps {
   city?: string
 }
 
 export function InteractiveMap({ city }: InteractiveMapProps) {
+  const t = useTranslations("landing.map");
   return (
     <div className="relative w-full aspect-square rounded-2xl overflow-hidden border border-border bg-card shadow-2xl">
       {/* Map Placeholder */}
       <div className="absolute inset-0 bg-gradient-to-br from-secondary to-background">
         <Image
           src="/dark-map-interface-with-pins-modern-ui.jpg"
-          alt={`Mapa de futbolines ${city ? `en ${city}` : ""}`}
+          alt={city ? t("altCity", { city }) : t("alt")}
           className="w-full h-full object-cover opacity-60"
           width={300}
           height={300}
@@ -57,7 +59,7 @@ export function InteractiveMap({ city }: InteractiveMapProps) {
       {/* Location Badge */}
       <div className="absolute bottom-4 left-4 px-4 py-2 rounded-full bg-card/90 backdrop-blur-sm border border-border flex items-center gap-2">
         <div className="w-2 h-2 rounded-full bg-accent animate-pulse" />
-        <span className="text-sm font-medium">{city || "Tu ubicación"}</span>
+        <span className="text-sm font-medium">{city || t("yourLocation")}</span>
       </div>
     </div>
   )

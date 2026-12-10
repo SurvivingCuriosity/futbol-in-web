@@ -1,4 +1,5 @@
 // components/ConfirmDialog.tsx
+import { useTranslations } from "next-intl";
 import { type ReactNode, useEffect } from "react";
 import { Portal } from "./Portal";
 import { useLayerZ } from "../hooks/ui/useLayerZ";
@@ -18,13 +19,14 @@ export const ConfirmDialog = ({
   isOpen,
   onConfirm,
   onCancel,
-  title = "¿Estás seguro?",
-  description = "Esta acción no se puede deshacer.",
-  confirmText = "Confirmar",
-  cancelText = "Cancelar",
+  title,
+  description,
+  confirmText,
+  cancelText,
   icon,
 }: ConfirmDialogProps) => {
   const z = useLayerZ();
+  const t = useTranslations("common.confirmDialog");
 
   // bloquear scroll cuando está abierto
   useEffect(() => {
@@ -52,16 +54,16 @@ export const ConfirmDialog = ({
           role="dialog" aria-modal="true"
         >
           {icon && <div className="mb-4 text-center">{icon}</div>}
-          <h2 className="text-lg font-semibold text-center mb-2 text-primary">{title}</h2>
-          <p className="text-sm text-neutral-400 text-center mb-4">{description}</p>
+          <h2 className="text-lg font-semibold text-center mb-2 text-primary">{title ?? t("titulo")}</h2>
+          <p className="text-sm text-neutral-400 text-center mb-4">{description ?? t("descripcion")}</p>
           <div className="flex justify-end gap-2">
             <button onClick={onCancel}
               className="px-4 py-2 w-full text-sm rounded border border-neutral-300 hover:bg-neutral-100 text-neutral-400">
-              {cancelText}
+              {cancelText ?? t("cancelar")}
             </button>
             <button onClick={onConfirm}
               className="px-4 py-2 w-full text-sm rounded bg-red-600 text-white hover:bg-red-700">
-              {confirmText}
+              {confirmText ?? t("confirmar")}
             </button>
           </div>
         </div>

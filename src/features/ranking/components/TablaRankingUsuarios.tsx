@@ -5,13 +5,17 @@ import { DataTable } from "@/src/shared/components/Tabla/Table";
 import { Column } from "@/src/shared/components/Tabla/types";
 import { UsuarioEnRanking } from "futbol-in-core/types";
 import { Link } from "@/src/i18n/navigation";
+import { useTranslations } from "next-intl";
+import { useMemo } from "react";
 
-const columns: Column<UsuarioEnRanking>[] = [
+const getColumns = (
+  t: ReturnType<typeof useTranslations<"ranking.tabla">>
+): Column<UsuarioEnRanking>[] => [
   {
     key: "posicion",
     header: (sortState) => (
       <span>
-        Posicion
+        {t("posicion")}
         {sortState.columnKey === "posicion" && (
           <span className="ml-1">
             {sortState.direction === "asc" ? "▲" : "▼"}
@@ -28,7 +32,7 @@ const columns: Column<UsuarioEnRanking>[] = [
   },
   {
     key: "usuario",
-    header: "Usuario",
+    header: t("usuario"),
     accessor: (row) => row.usuario,
     sortable: false,
     cell: ({ row }) => {
@@ -45,7 +49,7 @@ const columns: Column<UsuarioEnRanking>[] = [
   },
   {
     key: "createdAt",
-    header: "Medallas",
+    header: t("medallas"),
     accessor: (row) => row.createdAt ?? "",
     sortable: false,
     cell: ({ row }) => (
@@ -56,7 +60,7 @@ const columns: Column<UsuarioEnRanking>[] = [
     key: "spotsCreados",
     header: (sortState) => (
       <span>
-        Futbolines agregados
+        {t("futbolinesAgregados")}
         {sortState.columnKey === "age" && (
           <span className="ml-1">
             {sortState.direction === "asc" ? "▲" : "▼"}
@@ -79,5 +83,7 @@ export default function TablaRankingUsuarios({
 }: {
   users: UsuarioEnRanking[];
 }) {
+  const t = useTranslations("ranking.tabla");
+  const columns = useMemo(() => getColumns(t), [t]);
   return <DataTable data={users} columns={columns} />;
 }

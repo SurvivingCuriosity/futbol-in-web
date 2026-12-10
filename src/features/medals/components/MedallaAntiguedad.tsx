@@ -1,4 +1,5 @@
 import { Tooltip } from "@/src/shared/components/Tooltip";
+import { useTranslations } from "next-intl";
 import { Medal } from "../Medal";
 import { Timer } from "lucide-react";
 
@@ -17,13 +18,14 @@ export const MedallaAntiguedad = ({
   showTooltip = true,
   showLabel = true,
 }: MedallaAntiguedadProps) => {
+  const t = useTranslations("user.medallas");
   if (!createdAt || new Date(createdAt) >= CUTOFF) return null;
 
-  const medal = <Medal icon={Timer} tier={5} shape="rosette" label={showLabel ? "Fundador" : ""} size={size} />;
+  const medal = <Medal icon={Timer} tier={5} shape="rosette" label={showLabel ? t("fundador") : ""} size={size} />;
 
   if (!showTooltip) return medal;
 
-  const content = `Miembro desde ${new Date(createdAt).toLocaleDateString()}`;
+  const content = t("fundadorTooltip", { fecha: new Date(createdAt) });
   return (
     <Tooltip content={content} placement="bottom">
       {medal}

@@ -8,6 +8,7 @@ import {
 import { SpotDTO } from "futbol-in-core/types";
 import { MapPin, Users } from "lucide-react";
 import Image from "next/image";
+import { getTranslations } from "next-intl/server";
 import { Link } from "@/src/i18n/navigation";
 import { MapFacade } from "./MapFacade";
 // import { MapaLandingClient } from "./MapaLanding";
@@ -20,6 +21,7 @@ interface HeroProps {
 }
 
 export async function Hero({ spots, users = 0 }: HeroProps) {
+  const t = await getTranslations("landing.hero");
   return (
     <>
       <ScrollTopBtn />
@@ -31,7 +33,7 @@ export async function Hero({ spots, users = 0 }: HeroProps) {
         <div className="absolute inset-0 z-0">
           <Image
             src="/foosball-table-view-from-goal-perspective-dark-moo.jpg"
-            alt="Futbolín vista desde el fondo"
+            alt={t("imageAlt")}
             className="w-full h-full object-cover opacity-30"
             width={300}
             height={300}
@@ -58,28 +60,27 @@ export async function Hero({ spots, users = 0 }: HeroProps) {
               </h1>
 
               <p className="xl:text-xl text-neutral-400 leading-relaxed text-pretty sm:py-0 py-4">
-                Descubre futbolines cerca de ti. Añade tus favoritos al mapa y
-                compite en el ranking con la comunidad de jugadores.
+                {t("subtitle")}
               </p>
 
               <div className="flex flex-col sm:flex-row items-center gap-4 max-w-xl">
                 <Link href="/app/mapa" className="w-full hidden md:block">
                   <LandingButton
-                    label="Mapa completo"
+                    label={t("fullMap")}
                     size="lg"
                     icon={faMagnifyingGlass}
                   />
                 </Link>
                 <Link href="/#mapa-landing" className="w-full md:hidden">
                   <LandingButton
-                    label="Ver mapa"
+                    label={t("viewMap")}
                     size="lg"
                     icon={faLocationDot}
                   />
                 </Link>
                 <Link href="/app/agregar" className="w-full">
                   <LandingButton
-                    label="Añadir futbolín"
+                    label={t("addTable")}
                     size="lg"
                     variant="outline"
                     icon={faPlus}
@@ -92,14 +93,14 @@ export async function Hero({ spots, users = 0 }: HeroProps) {
                     <MapPin className="w-5 h-5" />
                     <span className="text-3xl font-bold">{spots?.length}</span>
                   </div>
-                  <p className="text-sm text-muted-foreground">Futbolines</p>
+                  <p className="text-sm text-muted-foreground">{t("statTables")}</p>
                 </div>
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-accent">
                     <Users className="w-5 h-5" />
                     <span className="text-3xl font-bold">{users}</span>
                   </div>
-                  <p className="text-sm text-muted-foreground">Usuarios</p>
+                  <p className="text-sm text-muted-foreground">{t("statUsers")}</p>
                 </div>
               </div>
             </div>
@@ -113,7 +114,7 @@ export async function Hero({ spots, users = 0 }: HeroProps) {
             </div>
             <Link href="/app/mapa" className="w-full md:hidden">
               <LandingButton
-                label="Ver mapa completo"
+                label={t("viewFullMap")}
                 size="lg"
                 icon={faMagnifyingGlass}
                 variant="primary"

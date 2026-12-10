@@ -9,7 +9,12 @@ export interface Marca {
   description: string;
   fullDescription: string;
   origin: string;
+  en?: Partial<Pick<Marca, "tagline" | "description" | "fullDescription" | "origin">>;
 }
+
+// La marca con su texto en el idioma pedido (el español es la base; `label` no cambia nunca).
+export const textoMarca = (marca: Marca, locale: string): Marca =>
+  locale === "en" ? { ...marca, ...marca.en } : marca;
 
 export const marcas: Marca[] = [
   {
@@ -24,6 +29,15 @@ export const marcas: Marca[] = [
       • Modelo surfing: Muñecos modelo surfing, fabricados en diferentes aleaciones y colores, adaptados y diseñados para el juego de pies y cabeza más exigente. Dotados de contrapesas para el perfecto control de la bola.
     `,
     origin: "Almería",
+    en: {
+      tagline: "Professional foosball table",
+      description: `Built from a single piece of oak and available in several colours. Latest-generation LED lighting. Includes 3 spirit levels on the sides and four adjusters on its legs for precise levelling.`,
+      fullDescription: `
+      • Stands and coin holder
+      • Octagonal handle and accessories
+      • Surfing model: Surfing-model players, made in different alloys and colours, adapted and designed for the most demanding foot and head play. Fitted with counterweights for perfect ball control.
+    `,
+    },
   },
   {
     label: "Infinity",
@@ -39,6 +53,18 @@ export const marcas: Marca[] = [
         • Avalado por la Federación Española de Futbolín
     `,
     origin: "Zaragoza (España), 1947",
+    en: {
+      tagline: "Designed by professionals for professionals",
+      description: `Designed for those passionate about the game and endorsed by professionals, the Infinity redefines the foosball experience with an unprecedented level of excitement and performance.`,
+      fullDescription: `
+      Immerse yourself in the ultimate foosball experience with the Infinity foosball table. Created by professionals for professionals, this table has been meticulously designed to deliver an unmatched level of competition and excitement. Every detail has been carefully considered to give you an authentic and thrilling game.
+        • Sturdy and durable. It does not break. (130 kg)
+        • Optimal pitch lighting for play.
+        • Programmable electronic score and ball counter
+        • Endorsed by the Spanish Foosball Federation
+    `,
+      origin: "Zaragoza (Spain), 1947",
+    },
   },
   {
     label: "EVO",
@@ -55,5 +81,17 @@ export const marcas: Marca[] = [
       • Pantalla táctil  
     `,
     origin: "Pontevedra",
+    en: {
+      tagline: "Professional foosball table with high-quality materials and finishes.",
+      description: `Official table of the Liga Nacional de Futbolín (LNF).`,
+      fullDescription: `
+      The patented foosball table chosen by operators to build customer loyalty.
+
+      Available to rent or buy, with area exclusivity and online management: leagues, tournaments, takings, accounting, ...
+      • Innovative design with high-quality materials and finishes (150kg)
+      • Carbon rods
+      • Touchscreen
+    `,
+    },
   },
 ];

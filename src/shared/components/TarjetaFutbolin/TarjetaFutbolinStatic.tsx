@@ -1,6 +1,8 @@
 import { faBuilding, faMapMarkerAlt } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { SpotDTO } from "futbol-in-core/types";
+import { useLocale } from "next-intl";
+import { etiquetaEnum } from "@/src/i18n/enums";
 import { cn } from "../../utils/cn";
 import { ImagenFondoFutbolin } from "../ImagenFondoFutbolin";
 import { LogoFutbolin } from "../LogoFutbolin";
@@ -12,6 +14,7 @@ export function TarjetaFutbolinStatic({
   futbolin: SpotDTO;
   bottomText?: string;
 }) {
+  const locale = useLocale();
   if (!futbolin) return null;
 
   const ciudad =
@@ -33,7 +36,7 @@ export function TarjetaFutbolinStatic({
         <div className="flex items-center gap-2">
           <LogoFutbolin tipo={futbolin.tipoFutbolin} size={32} />
           <p className="text-lg font-bold text-white leading-tight">
-            {futbolin.tipoFutbolin}
+            {etiquetaEnum(futbolin.tipoFutbolin, locale)}
           </p>
         </div>
 

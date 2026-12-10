@@ -1,1 +1,89 @@
-{}
+{
+  "errores": {
+    "cargarTuPerfil": "We couldn't load your profile.",
+    "cargarEstePerfil": "We couldn't load this profile.",
+    "jugadorNoExiste": "This player doesn't exist.",
+    "sinPerfil": "Oops... It looks like you don't have a profile"
+  },
+  "verificarEmail": {
+    "aviso": "You need to verify your email address",
+    "enlace": "Verify email"
+  },
+  "perfil": {
+    "editarPerfil": "Edit profile",
+    "salir": "Log out",
+    "misFutbolines": "Tables added",
+    "sinFutbolines": "No tables added yet",
+    "imagenAlt": "Profile picture"
+  },
+  "editar": {
+    "miPerfil": "My profile",
+    "titulo": "Edit profile",
+    "guardar": "Save",
+    "nombreUsuario": "Username",
+    "nombre": "Name",
+    "ciudad": "City",
+    "posicion": "Favorite position",
+    "cambiarEmail": "Change email",
+    "cambiarContrasena": "Change password",
+    "eliminarCuenta": "Delete my account",
+    "actualizado": "Profile updated",
+    "errorActualizar": "Couldn't update your profile",
+    "errorDesconocido": "Unknown error while updating"
+  },
+  "imagen": {
+    "alt": "Profile picture",
+    "avatarAlt": "Avatar",
+    "cambiar": "Change picture",
+    "recortarAlt": "Crop",
+    "cancelar": "Cancel",
+    "confirmarRecorte": "Confirm crop",
+    "actualizada": "Picture updated",
+    "eliminada": "Picture removed",
+    "error": "Couldn't update the picture ({status})"
+  },
+  "email": {
+    "titulo": "Change email",
+    "aviso": "You'll need to confirm the new email with a code we'll send to your new address.",
+    "actual": "Current email",
+    "nuevo": "New email",
+    "confirmar": "Confirm new email",
+    "contrasena": "Password",
+    "cancelar": "Cancel",
+    "enviar": "Change email",
+    "actualizado": "Email updated. Check your inbox to confirm the change.",
+    "error": "Couldn't change the email"
+  },
+  "pass": {
+    "titulo": "Change password",
+    "actual": "Current password",
+    "nueva": "New password",
+    "confirmar": "Confirm new password",
+    "cancelar": "Cancel",
+    "enviar": "Change password",
+    "cambiada": "Password changed",
+    "error": "Couldn't change the password",
+    "errorInesperado": "Unexpected error"
+  },
+  "eliminar": {
+    "titulo": "Oh no...",
+    "aviso": "You're about to delete your account. All your personal data will be deleted; the tables you've added will stay in the app.",
+    "instruccion": "Type \"{frase}\" to continue.",
+    "frase": "Delete my account",
+    "cancelar": "Cancel",
+    "confirmar": "Delete account",
+    "eliminada": "Your data has been deleted.",
+    "error": "Couldn't delete the account",
+    "errorCuenta": "Couldn't delete the account"
+  },
+  "medallas": {
+    "explorador": "Explorer",
+    "exploradorTooltip": "Has added tables in {count, plural, one {# province} other {# different provinces}}",
+    "pionero": "Pioneer",
+    "pioneroTooltip": "Added the first foosball table in {provincias}",
+    "fundador": "Founder",
+    "fundadorTooltip": "Member since {fecha, date, ::yMd}",
+    "perfilCompleto": "Profile 100%",
+    "perfilCompletoTooltip": "Profile 100% complete"
+  }
+}

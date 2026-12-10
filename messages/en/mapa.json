@@ -1,1 +1,24 @@
-{}
+{
+  "errorCargarFutbolines": "We couldn't load the foosball tables.",
+  "errorCargarMapa": "We couldn't load the map. Check your connection.",
+  "filtros": {
+    "titulo": "Filters",
+    "abrir": "Open filters",
+    "cambiarVista": "Switch view",
+    "expandir": "Toggle map filters",
+    "marca": "Brand",
+    "todas": "All",
+    "ciudad": "City: {ciudad}"
+  },
+  "lista": {
+    "vacia": "No foosball tables found."
+  },
+  "overlay": {
+    "logoAlt": "Logo",
+    "viajando": "Travelling..."
+  },
+  "marcador": {
+    "logoAlt": "{marca} logo",
+    "incidenciasAbiertas": "Has open issues"
+  }
+}

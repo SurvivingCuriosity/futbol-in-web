@@ -11,6 +11,9 @@ import { EditarUserBody } from "futbol-in-core/schemas";
 import { UserDTO } from "futbol-in-core/types";
 import { Button, TextInput } from "futbol-in-ui";
 import { useRouter } from "@/src/i18n/navigation";
+import { etiquetaEnum } from "@/src/i18n/enums";
+import { SelectorIdioma } from "@/src/shared/components/SelectorIdioma";
+import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { CambiarImagenPerfil } from "./CambiarImagenPerfil";
 
@@ -25,6 +28,9 @@ export const EditarPerfilPage = ({ fullUser }: { fullUser: FullUser }) => {
   const [updatedUser, setUpdatedUser] = useState<UserDTO>(user);
   const [hayCambios, setHayCambios] = useState(false);
   const router = useRouter();
+  const t = useTranslations("user.editar");
+  const tIdioma = useTranslations("common.idioma");
+  const locale = useLocale();
 
   const { mutate: actualizarUsuario, isPending } = useEditarUsuario();
 
@@ -46,13 +52,13 @@ export const EditarPerfilPage = ({ fullUser }: { fullUser: FullUser }) => {
   if (user === undefined || updatedUser === undefined) return null;
 
   return (
-    <GoBackWrapper heading="Mi perfil">
+    <GoBackWrapper heading={t("miPerfil")}>
       <div className="h-full p-3 flex flex-col gap-1 max-w-2xl mx-auto bg-neutral-950/50 backdrop-blur-xs md:rounded-xl md:mt-12 md:border border-neutral-600 md:p-5 overflow-y-auto relative w-full">
-        <h2 className="text-primary font-bold text-2xl">Editar perfil</h2>
+        <h2 className="text-primary font-bold text-2xl">{t("titulo")}</h2>
         {hayCambios && (
           <div className="fixed top-2 right-2">
             <Button
-              label="Guardar"
+              label={t("guardar")}
               icon={faFloppyDisk}
               onClick={handleSubmit}
               size="sm"
@@ -68,7 +74,7 @@ export const EditarPerfilPage = ({ fullUser }: { fullUser: FullUser }) => {
           />
           <div className="w-full">
             <FormField>
-              <FormLabel>Nombre de usuario</FormLabel>
+              <FormLabel>{t("nombreUsuario")}</FormLabel>
               <TextInput
                 value={updatedUser?.name}
                 onChangeText={(text) =>
@@ -80,7 +86,7 @@ export const EditarPerfilPage = ({ fullUser }: { fullUser: FullUser }) => {
               />
             </FormField>
             <FormField>
-              <FormLabel>Nombre</FormLabel>
+              <FormLabel>{t("nombre")}</FormLabel>
               <TextInput
                 value={updatedUser?.nombre || ""}
                 onChangeText={(text) =>
@@ -94,7 +100,7 @@ export const EditarPerfilPage = ({ fullUser }: { fullUser: FullUser }) => {
           </div>
         </div>
         <FormField>
-          <FormLabel>Ciudad</FormLabel>
+          <FormLabel>{t("ciudad")}</FormLabel>
           <SelectorMunicipio
             value={{
               label: updatedUser.ciudad?.split(",")[0] || "",
@@ -111,7 +117,7 @@ export const EditarPerfilPage = ({ fullUser }: { fullUser: FullUser }) => {
           />
         </FormField>
         <FormField>
-          <FormLabel>Posición favorita</FormLabel>
+          <FormLabel>{t("posicion")}</FormLabel>
           <div className="flex items-center gap-2 text-sm mb-2">
             {opciones.map((opcion) => (
               <span
@@ -129,23 +135,27 @@ export const EditarPerfilPage = ({ fullUser }: { fullUser: FullUser }) => {
                     ✓
                   </div>
                 )}
-                {opcion.value}
+                {etiquetaEnum(opcion.value, locale)}
               </span>
             ))}
           </div>
+        </FormField>
+        <FormField>
+          <FormLabel>{tIdioma("etiqueta")}</FormLabel>
+          <SelectorIdioma />
         </FormField>
 
         <div className="w-full flex justify-between text-sm gap-2 flex-wrap md:flex-nowrap">
           {user.provider !== AuthProvider.GOOGLE && (
             <>
               <Button
-                label="Cambiar email"
+                label={t("cambiarEmail")}
                 onClick={() => router.push("/app/perfil/editar/email")}
                 size="sm"
                 variant="neutral-outline"
               />
               <Button
-                label="Cambiar contraseña"
+                label={t("cambiarContrasena")}
                 onClick={() => router.push("/app/perfil/editar/pass")}
                 size="sm"
                 variant="neutral-outline"
@@ -153,7 +163,7 @@ export const EditarPerfilPage = ({ fullUser }: { fullUser: FullUser }) => {
             </>
           )}
           <Button
-            label="Eliminar mi cuenta"
+            label={t("eliminarCuenta")}
             onClick={() => router.push("/app/perfil/eliminar")}
             size="sm"
             variant="danger-outline"

@@ -12,5 +12,55 @@
     "etiqueta": "Idioma",
     "es": "Español",
     "en": "English"
+  },
+  "bottomNav": {
+    "inicio": "Inicio",
+    "mapa": "Mapa",
+    "agregar": "Agregar",
+    "ranking": "Ranking",
+    "perfil": "Perfil"
+  },
+  "estados": {
+    "cargando": "Cargando",
+    "algoHaIdoMal": "Algo ha ido mal",
+    "errorPantalla": "No hemos podido cargar esta pantalla.",
+    "reintentar": "Reintentar"
+  },
+  "acciones": {
+    "volver": "Volver",
+    "verMapa": "Ver mapa"
+  },
+  "confirmDialog": {
+    "titulo": "¿Estás seguro?",
+    "descripcion": "Esta acción no se puede deshacer.",
+    "confirmar": "Confirmar",
+    "cancelar": "Cancelar"
+  },
+  "select": {
+    "placeholder": "Escribe para buscar",
+    "escribeParaBuscar": "Escribe para buscar...",
+    "seleccionaOpcion": "Selecciona una opción",
+    "sinResultados": "Sin resultados",
+    "noHayResultados": "No hay resultados",
+    "cargando": "Cargando...",
+    "buscarMunicipio": "Buscar municipio...",
+    "buscando": "Buscando..."
+  },
+  "futbolin": {
+    "altLogo": "Logo de futbolin {tipo}",
+    "altFondo": "Imagen de fondo de futbolin {tipo}",
+    "distribucion": "Distribución: {distribucion}",
+    "comentarios": "Comentarios:",
+    "editar": "Editar"
+  },
+  "bar": {
+    "errorCarga": "No hemos podido cargar la información del local.",
+    "abierto": "Abierto",
+    "comoLlegar": "Cómo llegar",
+    "llamar": "Llamar",
+    "compartir": "{bar} en {ciudad} futbolines disponibles en Futbol-in"
+  },
+  "ubicacion": {
+    "noSoportada": "La geolocalización no es soportada en este navegador."
   }
 }

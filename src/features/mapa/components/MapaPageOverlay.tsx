@@ -14,6 +14,7 @@ import { BotonAbrirFiltros, BotonCambiarView } from "./FiltrosMapaPage";
 import { ListaFutbolines } from "./ListaFutbolines";
 import { ResumenFiltros } from "./ResumenFiltros";
 import { TarjetaDeslizable } from "./TarjetaDeslizable";
+import { useTranslations } from "next-intl";
 
 export const MapaPageOverlay = () => {
   const filtered = useMapaStore((state) => state.filtered);
@@ -22,6 +23,7 @@ export const MapaPageOverlay = () => {
   const view = useMapaStore((state) => state.view);
   const filters = useMapaStore((state) => state.filters);
 
+  const t = useTranslations("mapa.filtros");
   const hayFiltros = filters.ciudad || filters.marca;
 
   const [isOpen, setIsOpen] = useState(true);
@@ -53,7 +55,7 @@ export const MapaPageOverlay = () => {
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="pointer-events-auto absolute top-2 -right-12 lg:flex hidden border border-neutral-500 bg-neutral-950 size-9.5 rounded-lg text-neutral-300 items-center justify-center hover:text-white transition-colors"
-              aria-label="Expandir filtros mapa"
+              aria-label={t("expandir")}
             >
               <FontAwesomeIcon
                 icon={isOpen ? faChevronLeft : faMagnifyingGlass}
@@ -111,9 +113,12 @@ export const LocateSelfButton = () => {
   );
 };
 
-export const OverlayViajando = () => (
-  <div className="absolute inset-0 bg-neutral-950/70 flex flex-col gap-3 items-center justify-center">
-    <Image src="/futbolin-logo.svg" width={100} height={100} alt="Logo" />
-    <p className="text-lg font-bold text-primary pl-3">Viajando...</p>
-  </div>
-);
+export const OverlayViajando = () => {
+  const t = useTranslations("mapa.overlay");
+  return (
+    <div className="absolute inset-0 bg-neutral-950/70 flex flex-col gap-3 items-center justify-center">
+      <Image src="/futbolin-logo.svg" width={100} height={100} alt={t("logoAlt")} />
+      <p className="text-lg font-bold text-primary pl-3">{t("viajando")}</p>
+    </div>
+  );
+};
