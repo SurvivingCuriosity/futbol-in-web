@@ -11,7 +11,7 @@ export default function CiudadNotFound() {
           La ciudad que buscas no está disponible en Futbol-in.
         </p>
         <Link
-          href="/#cities"
+          href="/#provincias"
           className="inline-flex items-center gap-2 bg-accent text-accent-foreground px-6 py-3 rounded-lg font-semibold hover:opacity-90"
         >
           Ver todas las ciudades

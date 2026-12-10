@@ -2,7 +2,10 @@ import { Footer } from "@/src/features/landing/components/footer";
 
 const UPDATED_AT = "3 de noviembre de 2025";
 
-export const metadata = { title: "Privacidad y Cookies" };
+export const metadata = {
+  title: "Privacidad y Cookies",
+  alternates: { canonical: "https://futbolin.app/privacidad" },
+};
 
 export default function PrivacidadYCookies() {
   return (

@@ -1,4 +1,4 @@
-import { Ciudad } from "@/src/shared/assets/ciudades/ciudades";
+import { Localidad } from "../localidades";
 import { Bar } from "futbol-in-core/types";
 import { MapPin, Star } from "lucide-react";
 
@@ -6,7 +6,7 @@ export function BaresDestacados({
   city,
   bares,
 }: {
-  city: Ciudad;
+  city: Localidad;
   bares: Bar[];
 }) {
   return (

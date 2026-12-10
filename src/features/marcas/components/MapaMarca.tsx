@@ -1,6 +1,8 @@
 import { TarjetaFutbolinStatic } from "@/src/shared/components/TarjetaFutbolin/TarjetaFutbolinStatic";
 import { Marca } from "@/src/shared/db/marcas";
 import { SpotDTO } from "futbol-in-core/types";
+import Link from "next/link";
+import { barPath, buildBares, findBar } from "../../bares/bares";
 import { MapaLandingClient } from "../../landing/components/MapaLanding";
 
 interface CityFoosballMapProps {
@@ -36,10 +38,9 @@ export function MapaMarca({ marca, futbolines }: CityFoosballMapProps) {
               </h3>
               <div className="space-y-2 max-h-96 overflow-y-auto pr-2 w-full">
                 {futbolines?.map((f) => (
-                  <TarjetaFutbolinStatic
-                    key={f.id}
-                    futbolin={f}
-                  />
+                  <Link key={f.id} href={barPath(findBar(buildBares(futbolines), f.id)!)} className="block">
+                    <TarjetaFutbolinStatic futbolin={f} />
+                  </Link>
                 ))}
               </div>
             </div>

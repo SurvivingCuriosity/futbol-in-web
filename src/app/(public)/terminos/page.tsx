@@ -1,8 +1,11 @@
 import { Footer } from "@/src/features/landing/components/footer";
 
-const UPDATED_AT = "3 de noviembre de 2025";
+const UPDATED_AT = "10 de diciembre de 2026";
 
-export const metadata = { title: "Términos de Uso y Aviso Legal" };
+export const metadata = {
+  title: "Términos de Uso y Aviso Legal",
+  alternates: { canonical: "https://futbolin.app/terminos" },
+};
 
 export default function TerminosYLegal() {
   return (
@@ -183,6 +186,39 @@ export default function TerminosYLegal() {
                 sus respectivos propietarios. El uso en Futbolin.app es
                 meramente identificativo.
               </p>
+              <p>
+                <strong>Base de datos de futbolines.</strong> El conjunto de
+                ubicaciones, locales, marcas y demás datos del mapa es una base
+                de datos creada, verificada y mantenida por Futbolin.app y su
+                comunidad, protegida por el derecho <em>sui generis</em> del
+                fabricante de bases de datos (arts. 133 y siguientes del Real
+                Decreto Legislativo 1/1996, Ley de Propiedad Intelectual, y
+                Directiva 96/9/CE).
+              </p>
+              <ul>
+                <li>
+                  Puedes consultarla libremente para uso personal a través de
+                  la web y la app.
+                </li>
+                <li>
+                  Queda prohibida, sin autorización previa y por escrito, la
+                  extracción o reutilización de la totalidad o de una parte
+                  sustancial de la base de datos, así como la extracción
+                  repetida de partes no sustanciales, por cualquier medio
+                  (scraping, uso de la API fuera de las aplicaciones oficiales,
+                  copia manual, etc.), y en particular su incorporación a otros
+                  mapas, directorios, aplicaciones o servicios.
+                </li>
+                <li>
+                  La API de Futbolin.app es de uso exclusivo de las aplicaciones
+                  oficiales. Que sea técnicamente accesible no concede licencia
+                  alguna sobre los datos.
+                </li>
+                <li>
+                  ¿Quieres usar los datos o colaborar? Escríbenos (ver
+                  Contacto): estamos abiertos a acuerdos con atribución.
+                </li>
+              </ul>
             </section>
 
             <section id="servicios-terceros" className="scroll-mt-20">

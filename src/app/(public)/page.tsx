@@ -3,14 +3,14 @@ import { getRanking } from "@/src/features/landing/actions/getRanking";
 import { getUserCount } from "@/src/features/landing/actions/getUserCount";
 import { LandingPage } from "@/src/features/landing/components/LandingPage";
 import { Metadata } from "next";
-import { WebSite, WithContext } from "schema-dts";
 
 export const revalidate = 600;
 
 export const metadata: Metadata = {
-  title: "Futbolin.app — Encuentra futbolines cerca de ti",
+  // absolute: evita el "| Futbolin.app" duplicado de la plantilla
+  title: { absolute: "Futbolin.app: mapa de futbolines y bares con futbolín" },
   description:
-    "Descubre los mejores futbolines en tu ciudad, añade nuevos y compite en el ranking con el resto de jugadores.",
+    "El mapa de futbolines de España: encuentra bares con futbolín en tu ciudad, mira la marca de cada mesa, añade los que falten y compite en el ranking de jugadores.",
   keywords: [
     "futbolín",
     "futbolines",
@@ -20,9 +20,9 @@ export const metadata: Metadata = {
     "bares con futbolín",
   ],
   openGraph: {
-    title: "Futbolin.app — Encuentra futbolines cerca de ti",
+    title: "Futbolin.app: mapa de futbolines y bares con futbolín",
     description:
-      "Descubre los mejores futbolines en tu ciudad, añade nuevos y compite en el ranking con el resto de jugadores.",
+      "El mapa de futbolines de España: encuentra bares con futbolín en tu ciudad, mira la marca de cada mesa, añade los que falten y compite en el ranking de jugadores.",
     url: "https://futbolin.app",
     siteName: "Futbolin.app",
     images: [
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Futbolin.app — Encuentra futbolines cerca de ti",
+    title: "Futbolin.app: mapa de futbolines y bares con futbolín",
     description:
       "Descubre los mejores futbolines en tu ciudad, añade nuevos y compite en el ranking con el resto de jugadores.",
     images: ["https://futbolin.app/GraficoDeFunciones.png"],
@@ -55,28 +55,32 @@ export default async function LandingPageRoute() {
     getUserCount(),
   ]);
 
-  const jsonLd:WithContext<WebSite> = {
+  const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: "Futbol-in App",
-    url: "https://futbolin.app",
-    description:
-      "Encuentra futbolines cerca de ti, añade nuevos y compite en el ranking de jugadores.",
-    potentialAction: {
-      "@type": "SearchAction",
-      target: "https://futbolin.app/ciudad/{search_term_string}",
-      query: "required name=search_term_string",
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "Futbol-in App",
-      "description": "Descubre los mejores futbolines en tu ciudad, añade nuevos y compite en el ranking con el resto de jugadores.",
-      logo: {
-        "@type": "ImageObject",
-        "description": "Logo de Futbol-in App",
-        url: "https://futbolin.app/favicon.png",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://futbolin.app/#website",
+        // name + alternateName: es lo que Google usa como "nombre del sitio" en los resultados
+        name: "Futbolin.app",
+        alternateName: ["Futbolin app", "Futbol-in"],
+        url: "https://futbolin.app",
+        inLanguage: "es-ES",
+        description: "El mapa de futbolines de España: encuentra bares con futbolín en tu ciudad, mira la marca de cada mesa, añade los que falten y compite en el ranking de jugadores.",
+        publisher: { "@id": "https://futbolin.app/#organization" },
       },
-    },
+      {
+        "@type": "Organization",
+        "@id": "https://futbolin.app/#organization",
+        name: "Futbolin.app",
+        url: "https://futbolin.app",
+        logo: "https://futbolin.app/favicon/icon-512x512.png",
+        sameAs: [
+          "https://www.instagram.com/futbolinapp/",
+          "https://www.linkedin.com/company/futbolinapp",
+        ],
+      },
+    ],
   };
 
   return (

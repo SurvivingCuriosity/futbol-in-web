@@ -8,6 +8,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
+        // /app es la aplicación (requiere sesión): sin valor para buscadores
+        disallow: ["/api/", "/app/"],
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,

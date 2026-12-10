@@ -7,6 +7,8 @@ import { HowItWorks } from "./how-it-works";
 import { Ranking } from "./ranking";
 import { FutbolinesCities } from "./futbolines-cities";
 import { FutbolinesMarcas } from "./futbolines-marcas";
+import { EnlacesLocalidades } from "../../ciudades/components/EnlacesLocalidades";
+import { buildLocalidades } from "../../ciudades/localidades";
 
 export const LandingPage = ({
   spots,
@@ -24,6 +26,7 @@ export const LandingPage = ({
       <HowItWorks />
       <Ranking ranking={ranking} />
       <FutbolinesCities />
+      <EnlacesLocalidades localidades={buildLocalidades(spots)} />
       <FutbolinesMarcas />
       <CTA />
       <Footer />

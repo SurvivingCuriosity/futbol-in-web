@@ -1,14 +1,17 @@
-import { Ciudad } from "@/src/shared/assets/ciudades/ciudades";
+import Link from "next/link";
+import { barPath, buildBares, findBar } from "../../bares/bares";
+import { Localidad } from "../localidades";
 import { TarjetaFutbolinStatic } from "@/src/shared/components/TarjetaFutbolin/TarjetaFutbolinStatic";
 import { SpotDTO } from "futbol-in-core/types";
 import { MapaLandingClient } from "../../landing/components/MapaLanding";
 
 interface CityFoosballMapProps {
-  ciudad: Ciudad;
+  ciudad: Localidad;
   futbolines?: SpotDTO[];
 }
 
 export function MapaCiudad({ ciudad, futbolines }: CityFoosballMapProps) {
+  const bares = buildBares(futbolines ?? []);
   return (
     <section id="mapa-ciudad" className="py-16 bg-background/50 backdrop-blur-sm border-y border-border">
       <div className="container mx-auto px-4">
@@ -28,11 +31,9 @@ export function MapaCiudad({ ciudad, futbolines }: CityFoosballMapProps) {
               <div className="relative w-full rounded-2xl overflow-hidden shadow-2xl h-full">
                 <MapaLandingClient
                   markers={futbolines || []}
-                  focusCoords={{
-                    lat: ciudad.coords[1],
-                    lng: ciudad.coords[0],
-                  }}
-                  zoom={13}
+                  {...(ciudad.tipo === "provincia"
+                    ? { initialCenter: { lat: ciudad.coords[1], lng: ciudad.coords[0] }, zoom: 9 }
+                    : { focusCoords: { lat: ciudad.coords[1], lng: ciudad.coords[0] } })}
                 />
 
                 {/* Location Badge */}
@@ -50,10 +51,9 @@ export function MapaCiudad({ ciudad, futbolines }: CityFoosballMapProps) {
               </h3>
               <div className="space-y-2 max-h-96 overflow-y-auto pr-2">
                 {futbolines?.map((f) => (
-                  <TarjetaFutbolinStatic
-                    key={f.id}
-                    futbolin={f}
-                  />
+                  <Link key={f.id} href={barPath(findBar(bares, f.id)!)} className="block">
+                    <TarjetaFutbolinStatic futbolin={f} />
+                  </Link>
                 ))}
               </div>
             </div>

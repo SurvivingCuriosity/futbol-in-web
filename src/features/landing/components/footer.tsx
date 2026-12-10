@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer className="border-t border-border bg-card/50">
       <div className="container mx-auto px-4 py-12">
-        <div className="grid md:grid-cols-4 gap-8 mb-8">
+        <div className="grid sm:grid-cols-2 md:grid-cols-5 gap-8 mb-8">
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">
@@ -56,7 +56,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#descargar"
+                  href="/descargar"
                   className="hover:text-accent transition-colors"
                 >
                   Descargar App
@@ -66,6 +66,30 @@ export function Footer() {
           </div>
 
           {/* Company */}
+          <div>
+            <h3 className="font-semibold mb-4">Futbolines</h3>
+            <ul className="space-y-3 text-sm text-muted-foreground">
+              {[
+                ["Madrid", "madrid"],
+                ["Barcelona", "barcelona"],
+                ["Sevilla", "sevilla"],
+                ["Salamanca", "salamanca"],
+                ["A Coruña", "a-coruna"],
+              ].map(([nombre, slug]) => (
+                <li key={slug}>
+                  <Link href={`/ciudad/${slug}`} className="hover:text-accent transition-colors">
+                    Futbolines en {nombre}
+                  </Link>
+                </li>
+              ))}
+              <li>
+                <Link href="/#provincias" className="hover:text-accent transition-colors">
+                  Todas las provincias
+                </Link>
+              </li>
+            </ul>
+          </div>
+
           <div>
             <h3 className="font-semibold mb-4">Empresa</h3>
             <ul className="space-y-3 text-sm text-muted-foreground">
