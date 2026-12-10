@@ -5,6 +5,7 @@ export const replaceMock = vi.fn();
 export const backMock = vi.fn();
 export const refreshMock = vi.fn();
 export const prefetchMock = vi.fn();
+export const pathnameMock = vi.fn(() => "/");
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({
@@ -14,6 +15,6 @@ vi.mock("next/navigation", () => ({
     refresh: refreshMock,
     prefetch: prefetchMock,
   }),
-  usePathname: () => "/",
+  usePathname: () => pathnameMock(),
   useSearchParams: () => new URLSearchParams(),
 }));

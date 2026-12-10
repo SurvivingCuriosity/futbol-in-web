@@ -1,5 +1,6 @@
 "use client";
 import { useAuth } from "@/src/features/auth/context/AuthContext";
+import { PantallaCarga } from "@/src/shared/components/PantallaCarga";
 import { BottomNav } from "@/src/shared/components/BottomNav/BottomNav";
 import { UserStatus } from "futbol-in-core/enum";
 import Image from "next/image";
@@ -25,6 +26,9 @@ export default function TabsLayout({
     if (shouldRedirectConfirmEmail) router.replace("/app/confirmar-email");
     if (shouldRedirectCreateUsername) router.replace("/app/set-username");
   }, [shouldRedirectConfirmEmail, router, pathname, shouldRedirectCreateUsername]);
+
+  // Onboarding pendiente: no se pinta la pantalla mientras se redirige
+  if (shouldRedirectConfirmEmail || shouldRedirectCreateUsername) return <PantallaCarga />;
 
   return (
     <div className="flex h-svh flex-col md:flex-row-reverse bg-neutral-950 text-white">

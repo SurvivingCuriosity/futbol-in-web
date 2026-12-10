@@ -36,17 +36,19 @@ const COLD_ENTRY = {
 };
 
 function makeRequest({
+  url = URL_RAIZ,
   cookie,
   headers = COLD_ENTRY,
   method = "GET",
 }: {
+  url?: string;
   cookie?: string;
   headers?: Record<string, string>;
   method?: string;
 }) {
   return {
     method,
-    url: URL_RAIZ,
+    url,
     headers: new Headers(headers),
     nextUrl: { host: HOST },
     cookies: {
@@ -119,13 +121,40 @@ describe("proxy", () => {
   });
 });
 
+describe("proxy en /app sin sesión", () => {
+  const app = (path: string) => proxy(makeRequest({ url: `https://${HOST}${path}` }));
+
+  it("manda al login guardando el destino", () => {
+    const res = app("/app/perfil/editar?x=1");
+    expect(res!.status).toBe(307);
+    expect(res!.headers.get("Location")).toBe(
+      `https://${HOST}/app/login?next=%2Fapp%2Fperfil%2Feditar%3Fx%3D1`
+    );
+    expect(res!.headers.get("Cache-Control")).toBe("private, no-store");
+  });
+
+  it("deja pasar login, registro y confirmar email", () => {
+    expect(app("/app/login")).toBeUndefined();
+    expect(app("/app/register")).toBeUndefined();
+    expect(app("/app/confirmar-email?token=abc")).toBeUndefined();
+  });
+
+  it("no toca /app si hay cookie", () => {
+    expect(
+      proxy(makeRequest({ url: `https://${HOST}/app/perfil`, cookie: AUTH_COOKIE_VALUE }))
+    ).toBeUndefined();
+  });
+});
+
 describe("config.matcher", () => {
   // Next lee el matcher por AST, así que la cookie va como literal y no puede
   // importar constantes. Este test evita que se desincronice.
-  it("solo se activa en / y con la cookie de sesión", () => {
-    expect(config.matcher).toHaveLength(1);
+  it("se activa en / con la cookie de sesión y en /app/** sin ella", () => {
+    expect(config.matcher).toHaveLength(2);
 
-    const [matcher] = config.matcher;
+    const [matcher, app] = config.matcher;
+    expect(app.source).toBe("/app/:path*");
+    expect(app.missing).toEqual([{ type: "cookie", key: AUTH_COOKIE_NAME }]);
     expect(matcher.source).toBe("/");
     expect(matcher.has).toEqual([
       { type: "cookie", key: AUTH_COOKIE_NAME },

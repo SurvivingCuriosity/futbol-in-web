@@ -4,6 +4,7 @@ import { loginRequest } from "@/src/features/auth/api/loginRequest";
 import { GoogleSignInButton } from "@/src/features/auth/components/SignInGoogleButton";
 import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { mapTokenToUser } from "@/src/features/auth/utils/mapTokenToUser";
+import { destinoTrasLogin, nextDeLaUrl } from "@/src/shared/auth/rutasPublicas";
 import { FormField, FormLabel } from "@/src/shared/components/FormField";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { UserStatus } from "futbol-in-core/enum";
@@ -40,7 +41,7 @@ export default function LoginPage() {
       router.replace(
         user.status === UserStatus.MUST_CONFIRM_EMAIL
           ? "/app/confirmar-email"
-          : "/app/home"
+          : destinoTrasLogin(nextDeLaUrl())
       );
     } catch (e) {
       toast.error("Ups... Algo salió mal " + String(e));

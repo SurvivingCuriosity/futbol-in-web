@@ -2,6 +2,7 @@
 
 import { JwtPayload, useAuth } from "@/src/features/auth/context/AuthContext";
 import { API_URL } from "@/src/config";
+import { destinoTrasLogin, nextDeLaUrl } from "@/src/shared/auth/rutasPublicas";
 import {
   Context,
   GoogleCredentialResponse,
@@ -54,7 +55,7 @@ export const GoogleSignInButton = ({ context }: { context?: Context }) => {
       router.replace(
         payload.status === UserStatus.MUST_CREATE_USERNAME
           ? "/app/set-username"
-          : "/app/home"
+          : destinoTrasLogin(nextDeLaUrl())
       );
     } catch (error) {
       toast.error("Error al autenticar con Google");

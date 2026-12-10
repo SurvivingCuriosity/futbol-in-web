@@ -25,6 +25,11 @@ export const adminMock: AuthUser | null = {
   imagen: "",
 };
 
+// Por defecto: usuario con sesión. Un test puede simular anónimo o cargando con setAuthMock().
+let override: Partial<{ user: AuthUser | null; token: string | null; loading: boolean }> = {};
+export const setAuthMock = (o: typeof override) => { override = o; };
+export const resetAuthMock = () => { override = {}; };
+
 vi.mock("@/src/features/auth/context/AuthContext", () => ({
   useAuth: () => ({
     user: userMock,
@@ -32,5 +37,6 @@ vi.mock("@/src/features/auth/context/AuthContext", () => ({
     loading: false,
     login: loginMock,
     logout: logoutMock,
+    ...override,
   }),
 }));

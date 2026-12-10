@@ -3,6 +3,7 @@ import { jwtDecode } from "jwt-decode";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { isColdDocumentEntry } from "@/src/shared/auth/coldEntry";
+import { esRutaPublicaApp, loginConRetorno } from "@/src/shared/auth/rutasPublicas";
 
 /** Mantener en sync con src/app/api/auth/set-token/route.ts */
 const COOKIE_NAME = "auth_token";
@@ -13,9 +14,15 @@ const COOKIE_NAME = "auth_token";
  *
  * El `has` de cookie hace que el proxy ni siquiera se invoque para usuarios
  * anónimos ni para crawlers: se descartan en la capa de routing.
+ *
+ * La segunda entrada es la inversa: /app/** SIN cookie, para mandar al login
+ * antes de pintar nada. Con sesión, el proxy no se invoca en /app.
  */
 export const config = {
-  matcher: [{ source: "/", has: [{ type: "cookie", key: "auth_token" }] }],
+  matcher: [
+    { source: "/", has: [{ type: "cookie", key: "auth_token" }] },
+    { source: "/app/:path*", missing: [{ type: "cookie", key: "auth_token" }] },
+  ],
 };
 
 /**
@@ -46,6 +53,16 @@ function hasCompleteSession(token: string | undefined): boolean {
  * (logo, enlaces desde /nosotros...) sí ve la landing.
  */
 export function proxy(request: NextRequest) {
+  const { pathname, search } = new URL(request.url);
+
+  if (pathname === "/app" || pathname.startsWith("/app/")) {
+    if (request.cookies.get(COOKIE_NAME) || esRutaPublicaApp(pathname)) return;
+    return NextResponse.redirect(new URL(loginConRetorno(pathname, search), request.url), {
+      status: 307,
+      headers: { "Cache-Control": "private, no-store" },
+    });
+  }
+
   if (!hasCompleteSession(request.cookies.get(COOKIE_NAME)?.value)) return;
 
   const isColdEntry = isColdDocumentEntry({
