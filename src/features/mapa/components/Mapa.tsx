@@ -1,5 +1,7 @@
 "use client";
 
+import { EstadoError } from "@/src/shared/components/EstadoError";
+import { MapaSkeleton } from "@/src/shared/components/Skeleton";
 import { Libraries, useLoadScript } from "@react-google-maps/api";
 import { SpotDTO } from "futbol-in-core/types";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -99,15 +101,13 @@ export function Mapa({
 
   if (loadError) {
     return (
-      <div className="text-center pt-20 text-red-500">
-        Error cargando mapa {String(loadError)}
-      </div>
+      <EstadoError mensaje="No hemos podido cargar el mapa. Revisa tu conexión." onRetry={() => window.location.reload()} />
     );
   }
 
   if (!isLoaded || !initialCenter) {
     return (
-      <div className="text-center pt-20 text-neutral-500">Cargando mapa…</div>
+      <MapaSkeleton />
     );
   }
 

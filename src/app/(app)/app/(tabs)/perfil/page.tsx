@@ -7,21 +7,18 @@ import { faExclamationCircle } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { UserStatus } from "futbol-in-core/enum";
 import Link from "next/link";
+import { EstadoError } from "@/src/shared/components/EstadoError";
+import { PerfilSkeleton } from "@/src/shared/components/Skeleton";
 
 export default function Perfil() {
   const { user, loading: loadingAuth } = useAuth();
 
-  const { data: fullUser, isLoading, error } = useGetFullUser(user?.id || "");
+  const { data: fullUser, isLoading, error, refetch } = useGetFullUser(user?.id || "");
 
-  if (loadingAuth || isLoading)
-    return (
-      <p className="text-center p-10 text-neutral-500">Cargando perfil...</p>
-    );
+  if (loadingAuth || isLoading) return <PerfilSkeleton conBotones />;
 
-  if (error)
-    return (
-      <p className="text-center p-10 text-red-500">Ups...{String(error)}</p>
-    );
+  if (error || !fullUser)
+    return <EstadoError mensaje="No hemos podido cargar tu perfil." onRetry={() => refetch()} />;
 
   return (
     <>

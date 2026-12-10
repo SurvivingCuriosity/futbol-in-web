@@ -17,7 +17,7 @@ export const MainInfo = ({
         {imagen ? (
           <Image
             src={imagen || "/default_user.svg"}
-            className="size-22 rounded-full md:size-32 object-cover object-top"
+            className="size-22 rounded-full md:size-32 object-cover object-top bg-neutral-800"
             alt="Imagen de usuario"
             width={100}
             height={100}
@@ -25,7 +25,7 @@ export const MainInfo = ({
         ) : (
           <Image
             src={"/default_user.svg"}
-            className="size-22 rounded-full md:size-32"
+            className="size-22 rounded-full md:size-32 bg-neutral-800"
             alt="Imagen de usuario"
             width={100}
             height={100}

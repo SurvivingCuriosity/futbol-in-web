@@ -7,6 +7,5 @@ export function useAllFutbolines() {
   return useQuery({
     queryKey: ['futbolines', 'all'],
     queryFn: getAllFutbolines,
-    placeholderData: [],
   });
 }

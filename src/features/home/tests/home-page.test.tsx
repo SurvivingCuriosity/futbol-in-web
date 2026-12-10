@@ -32,14 +32,14 @@ describe("HomePage (usuario logeado)", () => {
     mockHooks({ loadingUltimos: true });
     render(<HomePage />);
 
-    expect(screen.getByText(/cargando/i)).toBeInTheDocument();
+    expect(screen.getAllByRole("status").length).toBeGreaterThan(0);
   });
 
   it("muestra loading en futbolines cercanos", () => {
     mockHooks({ loadingCercanos: true });
     render(<HomePage />);
 
-    expect(screen.getByText(/obteniendo tu ubicación/i)).toBeInTheDocument();
+    expect(screen.getAllByRole("status").length).toBeGreaterThan(0);
   });
 
   it("renderiza la lista de últimos futbolines", () => {

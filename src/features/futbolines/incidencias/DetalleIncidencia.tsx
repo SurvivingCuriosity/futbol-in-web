@@ -1,5 +1,6 @@
 "use client";
 
+import { Skeleton } from "@/src/shared/components/Skeleton";
 import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { useConfirmDialog } from "@/src/shared/context/UIProvider/hooks/useUI";
 import { useEliminarFutbolin } from "@/src/features/futbolines/editar/hooks/useEliminarFutbolin";
@@ -109,7 +110,7 @@ export const DetalleIncidencia = ({
       )}
       <div className="flex items-center justify-between text-sm">
         {loadingUser ? (
-          <p>Cargando usuario...</p>
+          <Skeleton className="h-4 w-32" />
         ) : (
           <div className="flex items-center gap-2">
             <FontAwesomeIcon icon={faUser} />

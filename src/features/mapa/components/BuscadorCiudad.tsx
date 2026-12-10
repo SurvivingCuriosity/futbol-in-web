@@ -1,3 +1,4 @@
+import { CampoSkeleton } from "@/src/shared/components/Skeleton";
 import dynamic from "next/dynamic";
 import { useMapaStore } from "../store/useMapaStore";
 
@@ -8,6 +9,7 @@ const SearchInputMapa = dynamic(
     ),
   {
     ssr: false,
+    loading: () => <CampoSkeleton />,
   }
 );
 

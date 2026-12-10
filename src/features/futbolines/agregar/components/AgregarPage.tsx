@@ -1,5 +1,6 @@
 "use client";
 
+import { CampoSkeleton } from "@/src/shared/components/Skeleton";
 import { FormField, FormLabel } from "@/src/shared/components/FormField";
 import { useModal } from "@/src/shared/context/UIProvider/hooks/useUI";
 import { faMap, faPlus } from "@fortawesome/free-solid-svg-icons";
@@ -24,35 +25,35 @@ const SelectorMunicipio = dynamic(
     import("@/src/shared/components/SelectorMunicipio/SelectorMunicipio").then(
       (mod) => mod.SelectorMunicipio
     ),
-  { ssr: false }
+  { ssr: false, loading: () => <CampoSkeleton /> }
 );
 const SelectorTipoFutbolin = dynamic(
   () =>
     import(
       "@/src/shared/components/SelectorTipoFutbolin/SelectorTipoFutbolin"
     ).then((mod) => mod.default),
-  { ssr: false }
+  { ssr: false, loading: () => <CampoSkeleton /> }
 );
 const SelectorDistribucion = dynamic(
   () =>
     import(
       "@/src/shared/components/SelectorDistribucion/SelectorDistribucion"
     ).then((mod) => mod.default),
-  { ssr: false }
+  { ssr: false, loading: () => <CampoSkeleton /> }
 );
 const SelectorBar = dynamic(
   () =>
     import("@/src/shared/components/SelectorBar/SelectorBar").then(
       (mod) => mod.default
     ),
-  { ssr: false }
+  { ssr: false, loading: () => <CampoSkeleton /> }
 );
 const SelectorDireccion = dynamic(
   () =>
     import("@/src/shared/components/SelectorDireccion/SelectorDireccion").then(
       (mod) => mod.default
     ),
-  { ssr: false }
+  { ssr: false, loading: () => <CampoSkeleton /> }
 );
 
 export const AgregarPage = () => {

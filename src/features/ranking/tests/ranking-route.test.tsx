@@ -25,11 +25,11 @@ describe("RankingRoute", () => {
 
     render(<RankingRoute />);
 
-    expect(screen.getByText(textoCargando)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toBeInTheDocument();
   });
 
   it("muestra el estado de error", () => {
-    const textoError = /ups/i;
+    const textoError = /algo ha ido mal/i;
     (useGetRanking as Mock).mockReturnValue({
       data: null,
       isLoading: false,

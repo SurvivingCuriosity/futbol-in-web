@@ -1,5 +1,6 @@
 "use client";
 
+import { CampoSkeleton } from "@/src/shared/components/Skeleton";
 import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { FormField, FormLabel } from "@/src/shared/components/FormField";
 import { GoBackWrapper } from "@/src/shared/components/GoBackWrapper";
@@ -24,28 +25,28 @@ const SelectorMunicipio = dynamic(
     import("@/src/shared/components/SelectorMunicipio/SelectorMunicipio").then(
       (mod) => mod.SelectorMunicipio
     ),
-  { ssr: false }
+  { ssr: false, loading: () => <CampoSkeleton /> }
 );
 const SelectorTipoFutbolin = dynamic(
   () =>
     import(
       "@/src/shared/components/SelectorTipoFutbolin/SelectorTipoFutbolin"
     ).then((mod) => mod.default),
-  { ssr: false }
+  { ssr: false, loading: () => <CampoSkeleton /> }
 );
 const SelectorDistribucion = dynamic(
   () =>
     import(
       "@/src/shared/components/SelectorDistribucion/SelectorDistribucion"
     ).then((mod) => mod.default),
-  { ssr: false }
+  { ssr: false, loading: () => <CampoSkeleton /> }
 );
 const SelectorBar = dynamic(
   () =>
     import("@/src/shared/components/SelectorBar/SelectorBar").then(
       (mod) => mod.default
     ),
-  { ssr: false }
+  { ssr: false, loading: () => <CampoSkeleton /> }
 );
 
 type Props = {

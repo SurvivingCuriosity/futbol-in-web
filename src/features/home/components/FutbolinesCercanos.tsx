@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { TarjetaFutbolin } from "@/src/shared/components/TarjetaFutbolin/TarjetaFutbolin";
 import { useGetNearestFutbolines } from "@/src/features/home/hooks/useNearestFutbolines";
+import { CarruselFutbolinesSkeleton } from "@/src/shared/components/Skeleton";
 import { formatDistance } from "@/src/features/home/utils/formatDistance";
 
 export const FutbolinesCercanos = ({ cantidad = 5 }: { cantidad?: number }) => {
@@ -45,10 +46,7 @@ export const FutbolinesCercanos = ({ cantidad = 5 }: { cantidad?: number }) => {
 
     if (isLoading || permissionStatus === "unknown") {
       return (
-        <div className="flex items-center justify-center gap-2 p-6 text-neutral-500">
-          <span className="h-4 w-4 rounded-full border-2 border-neutral-500 border-t-transparent animate-spin" />
-          <span className="text-sm">Obteniendo tu ubicación…</span>
-        </div>
+        <CarruselFutbolinesSkeleton />
       );
     }
 

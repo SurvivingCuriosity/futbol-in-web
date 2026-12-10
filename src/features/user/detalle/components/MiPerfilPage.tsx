@@ -3,6 +3,7 @@
 import { FullUser } from "@/src/features/user/detalle/hooks/useGetFullUser";
 import { Button } from "futbol-in-ui";
 import { useRouter } from "next/navigation";
+import { EstadoError } from "@/src/shared/components/EstadoError";
 import { MainInfo } from "./MainInfo";
 import { MisFutbolines } from "./MisFutbolines";
 import { useAuth } from "@/src/features/auth/context/AuthContext";
@@ -11,7 +12,7 @@ import { MedallasUsuario } from "@/src/features/user/detalle/components/Medallas
 export const MiPerfilPage = ({ user }: { user: FullUser }) => {
   const router = useRouter();
   const { logout } = useAuth();
-  if (!user) return <p>Ups...</p>;
+  if (!user) return <EstadoError mensaje="No hemos podido cargar tu perfil." />;
 
   return (
     <div className="p-3 flex flex-col gap-2 h-full max-w-4xl mx-auto">

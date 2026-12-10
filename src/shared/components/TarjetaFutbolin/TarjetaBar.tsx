@@ -1,5 +1,7 @@
 "use client";
 
+import { EstadoError } from "@/src/shared/components/EstadoError";
+import { TarjetaBarSkeleton } from "@/src/shared/components/Skeleton";
 import { useAllFutbolines } from "@/src/shared/hooks/useGetAllFutbolines";
 import {
   faEye,
@@ -30,8 +32,8 @@ export function TarjetaBar({
 
   const { data: allFutbolines } = useAllFutbolines();
   
-  if (isLoading) return <p>Cargando...</p>;
-  if (error || !bar) return <p className="p-3">Error al obtener info del bar</p>;
+  if (isLoading) return <TarjetaBarSkeleton />;
+  if (error || !bar) return <EstadoError mensaje="No hemos podido cargar la información del local." />;
 
   const futbolines = allFutbolines?.filter(
     (f) => f.googlePlaceId === bar.placeId

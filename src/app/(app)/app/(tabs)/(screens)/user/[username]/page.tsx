@@ -1,7 +1,10 @@
 "use client";
 
-import { PerfilPublicoPage } from "@/src/features/user/publico/PerfilPublicoPage";
 import { useGetFullUserByUsername } from "@/src/features/user/detalle/hooks/useGetFullUser";
+import { PerfilPublicoPage } from "@/src/features/user/publico/PerfilPublicoPage";
+import { EstadoError } from "@/src/shared/components/EstadoError";
+import { GoBackWrapper } from "@/src/shared/components/GoBackWrapper";
+import { PerfilSkeleton } from "@/src/shared/components/Skeleton";
 import { useParams } from "next/navigation";
 
 export default function Perfil() {
@@ -11,23 +14,17 @@ export default function Perfil() {
     data: fullUser,
     isLoading,
     error,
+    refetch,
   } = useGetFullUserByUsername(params?.username as string);
-
-  if (params === null || !params.username)
-    return (
-      <p className="text-center p-10 text-neutral-500">
-        Ups... missing param username
-      </p>
-    );
 
   if (isLoading)
     return (
-      <p className="text-center p-10 text-neutral-500">Cargando perfil...</p>
+      <GoBackWrapper>
+        <PerfilSkeleton />
+      </GoBackWrapper>
     );
-  if (error)
-    return (
-      <p className="text-center p-10 text-red-500">Ups...{String(error)}</p>
-    );
+  if (error) return <EstadoError mensaje="No hemos podido cargar este perfil." onRetry={() => refetch()} />;
+  if (!fullUser) return <EstadoError mensaje="Este jugador no existe." />;
 
   return <PerfilPublicoPage user={fullUser} />;
 }

@@ -2,18 +2,15 @@
 
 import { RankingPage } from "@/src/features/ranking/components/RankingPage";
 import { useGetRanking } from "@/src/features/ranking/hooks/useRanking";
+import { EstadoError } from "@/src/shared/components/EstadoError";
+import { RankingSkeleton } from "@/src/shared/components/Skeleton";
 
 export default function RankingRoute() {
-  const { data: usuarios, isLoading, error } = useGetRanking();
+  const { data: usuarios, isLoading, error, refetch } = useGetRanking();
 
-  if (isLoading)
-    return (
-      <p className="text-center p-10 text-neutral-500">Cargando ranking...</p>
-    );
+  if (isLoading) return <RankingSkeleton />;
   if (error)
-    return (
-      <p className="text-center p-10 text-red-500">Ups...{String(error)}</p>
-    );
+    return <EstadoError mensaje="No hemos podido cargar el ranking." onRetry={() => refetch()} />;
 
   return (
     <div className="overflow-y-auto h-svh pb-16 md:pb-0">
