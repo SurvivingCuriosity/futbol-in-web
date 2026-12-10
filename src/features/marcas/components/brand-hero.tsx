@@ -2,7 +2,7 @@ import ButtonClient from "@/src/shared/components/ButtonClient";
 import { Marca } from "@/src/shared/db/marcas";
 import { faMap } from "@fortawesome/free-solid-svg-icons";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/src/i18n/navigation";
 
 export function MarcaHero({ marca }: { marca: Marca }) {
   return (

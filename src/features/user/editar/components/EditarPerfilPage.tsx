@@ -10,7 +10,7 @@ import { AuthProvider, Posicion } from "futbol-in-core/enum";
 import { EditarUserBody } from "futbol-in-core/schemas";
 import { UserDTO } from "futbol-in-core/types";
 import { Button, TextInput } from "futbol-in-ui";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/i18n/navigation";
 import { useEffect, useState } from "react";
 import { CambiarImagenPerfil } from "./CambiarImagenPerfil";
 

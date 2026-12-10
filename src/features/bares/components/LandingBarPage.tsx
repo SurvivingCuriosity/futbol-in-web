@@ -4,7 +4,7 @@ import { Footer } from "@/src/features/landing/components/footer";
 import { MapaLandingClient } from "@/src/features/landing/components/MapaLanding";
 import { ImagenFondoFutbolin } from "@/src/shared/components/ImagenFondoFutbolin";
 import { LogoFutbolin } from "@/src/shared/components/LogoFutbolin";
-import Link from "next/link";
+import { Link } from "@/src/i18n/navigation";
 import { BarLanding, barPath } from "../bares";
 
 export function LandingBarPage({

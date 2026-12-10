@@ -5,7 +5,8 @@ import { API_URL } from "@/src/config";
 import { FormField, FormLabel } from "@/src/shared/components/FormField";
 import { Button, TextInput } from "futbol-in-ui";
 import { jwtDecode } from "jwt-decode";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "@/src/i18n/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 

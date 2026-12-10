@@ -1,6 +1,6 @@
 import { TarjetaFutbolin } from "@/src/shared/components/TarjetaFutbolin/TarjetaFutbolin";
 import { SpotDTO } from "futbol-in-core/types";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/i18n/navigation";
 import { Virtuoso } from "react-virtuoso";
 
 export const MisFutbolines = ({ futbolines }: { futbolines: SpotDTO[] }) => {

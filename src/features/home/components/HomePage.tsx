@@ -1,7 +1,7 @@
 import { TarjetaFutbolin } from "@/src/shared/components/TarjetaFutbolin/TarjetaFutbolin";
 import { useGetUltimosFutbolines } from "@/src/features/home/hooks/useLatestFutbolines";
 import { timeAgo } from "@/src/shared/utils/timeAgo";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/i18n/navigation";
 import { CarruselFutbolinesSkeleton } from "@/src/shared/components/Skeleton";
 import { FutbolinesCercanos } from "./FutbolinesCercanos";
 

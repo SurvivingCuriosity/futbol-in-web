@@ -17,7 +17,7 @@ import { UserRole } from "futbol-in-core/enum";
 import { SpotDTO, UserDTO } from "futbol-in-core/types";
 import { Button, TextInput } from "futbol-in-ui";
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/i18n/navigation";
 import { useEffect, useState } from "react";
 
 const SelectorMunicipio = dynamic(

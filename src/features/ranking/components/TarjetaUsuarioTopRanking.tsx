@@ -4,7 +4,7 @@ import { MedallasUsuario } from "@/src/features/user/detalle/components/Medallas
 import { UsuarioEnRanking } from "futbol-in-core/types";
 import { Award, Medal, Trophy } from "lucide-react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/i18n/navigation";
 
 export default function TarjetaUsuarioTopRanking({
   usuario,

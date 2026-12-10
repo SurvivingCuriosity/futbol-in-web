@@ -12,7 +12,7 @@ import {
 import { SpotDTO } from "futbol-in-core/types";
 import { Button } from "futbol-in-ui";
 import { Star } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/i18n/navigation";
 import { useGetBarInfo } from "../../../features/futbolines/detalle/hooks/useGetBarInfo";
 import { TarjetaFutbolinEnBar } from "./TarjetaFutbolinEnBar";
 

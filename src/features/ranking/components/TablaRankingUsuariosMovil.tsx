@@ -3,7 +3,7 @@
 import { MedallasUsuario } from "@/src/features/user/detalle/components/MedallasUsuario";
 import { UsuarioEnRanking } from "futbol-in-core/types";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/src/i18n/navigation";
 
 export default function TablaRankingUsuariosMovil({
   users,

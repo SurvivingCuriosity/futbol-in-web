@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import RankingRoute from "@/src/app/(app)/app/(tabs)/ranking/page";
+import RankingRoute from "@/src/app/[locale]/(app)/app/(tabs)/ranking/page";
 import { Mock, vi } from "vitest";
 import { useGetRanking } from "../hooks/useRanking";
 

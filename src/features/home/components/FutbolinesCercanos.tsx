@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/i18n/navigation";
 import { TarjetaFutbolin } from "@/src/shared/components/TarjetaFutbolin/TarjetaFutbolin";
 import { useGetNearestFutbolines } from "@/src/features/home/hooks/useNearestFutbolines";
 import { CarruselFutbolinesSkeleton } from "@/src/shared/components/Skeleton";

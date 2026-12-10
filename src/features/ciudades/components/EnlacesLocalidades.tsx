@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Link } from "@/src/i18n/navigation";
 import { Localidad } from "../localidades";
 
 // Enlaces de texto a todas las páginas de provincia/municipio: es lo que permite a Google descubrirlas.

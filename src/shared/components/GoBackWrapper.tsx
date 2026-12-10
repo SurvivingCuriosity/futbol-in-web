@@ -2,7 +2,7 @@
 
 import { faArrowLeft } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/i18n/navigation";
 import { AppLogo } from "./NavLayout/AppLogo";
 
 export const GoBackWrapper = ({

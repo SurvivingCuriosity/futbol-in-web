@@ -14,6 +14,10 @@ vi.mock("next/server", () => ({
   },
 }));
 
+// El reparto por idioma es de next-intl; aquí solo se prueban las reglas de sesión.
+// undefined = "sigue su curso".
+vi.mock("next-intl/middleware", () => ({ default: () => () => undefined }));
+
 import { config, proxy } from "@/src/proxy";
 import { UserStatus } from "futbol-in-core/enum";
 
@@ -146,18 +150,28 @@ describe("proxy en /app sin sesión", () => {
   });
 });
 
-describe("config.matcher", () => {
-  // Next lee el matcher por AST, así que la cookie va como literal y no puede
-  // importar constantes. Este test evita que se desincronice.
-  it("se activa en / con la cookie de sesión y en /app/** sin ella", () => {
-    expect(config.matcher).toHaveLength(2);
+describe("proxy con prefijo de idioma", () => {
+  it("/en/app sin sesión manda al login en inglés, con el destino sin prefijo", () => {
+    const res = proxy(makeRequest({ url: `https://${HOST}/en/app/perfil` }));
+    expect(res!.headers.get("Location")).toBe(`https://${HOST}/en/app/login?next=%2Fapp%2Fperfil`);
+  });
 
-    const [matcher, app] = config.matcher;
-    expect(app.source).toBe("/app/:path*");
-    expect(app.missing).toEqual([{ type: "cookie", key: AUTH_COOKIE_NAME }]);
-    expect(matcher.source).toBe("/");
-    expect(matcher.has).toEqual([
-      { type: "cookie", key: AUTH_COOKIE_NAME },
-    ]);
+  it("/en/app/login pasa y /en en frío con sesión va a /en/app/home", () => {
+    expect(proxy(makeRequest({ url: `https://${HOST}/en/app/login` }))).toBeUndefined();
+    const res = proxy(makeRequest({ url: `https://${HOST}/en`, cookie: AUTH_COOKIE_VALUE }));
+    expect(res!.headers.get("Location")).toBe(`https://${HOST}/en/app/home`);
+  });
+
+  it("una ruta que solo empieza por 'en' no es el prefijo", () => {
+    expect(proxy(makeRequest({ url: `https://${HOST}/entrar` }))).toBeUndefined();
+  });
+});
+
+describe("config.matcher", () => {
+  it("cubre las páginas y deja fuera API, /og, internos de Next y ficheros", () => {
+    const re = new RegExp(`^${config.matcher[0]}$`);
+    for (const p of ["/", "/en", "/app/perfil", "/en/ciudad/madrid"]) expect(re.test(p)).toBe(true);
+    for (const p of ["/api/auth/me", "/og/bar/1", "/_next/static/x.js", "/sitemap.xml", "/manifest.json"])
+      expect(re.test(p)).toBe(false);
   });
 });

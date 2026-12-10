@@ -2,7 +2,7 @@
 
 import { GoBackWrapper } from "@/src/shared/components/GoBackWrapper";
 import { Button, TextInput } from "futbol-in-ui";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/i18n/navigation";
 import { useState } from "react";
 import { useEliminarCuenta } from "../hooks/useEliminarCuenta";
 

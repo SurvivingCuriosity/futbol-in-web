@@ -1,6 +1,6 @@
 import { ciudades } from "@/src/shared/assets/ciudades/ciudades";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/src/i18n/navigation";
 import { slugify } from "../../ciudades/localidades";
 
 // Forma de cada tarjeta, por posición. En móvil solo cambian de ancho.

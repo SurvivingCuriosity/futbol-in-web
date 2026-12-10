@@ -17,7 +17,7 @@ vi.mock("@/src/features/user/detalle/hooks/useGetFullUser", () => ({
 }));
 vi.mock("@/src/features/futbolines/detalle/components/DetalleFutbolinScreen", () => ({ default: () => null }));
 
-import Page from "@/src/app/(app)/app/(tabs)/(screens)/bar/[id]/page";
+import Page from "@/src/app/[locale]/(app)/app/(tabs)/(screens)/bar/[id]/page";
 
 describe("ficha de bar", () => {
   it("mientras carga la lista muestra el skeleton y no 'ya no existe'", () => {

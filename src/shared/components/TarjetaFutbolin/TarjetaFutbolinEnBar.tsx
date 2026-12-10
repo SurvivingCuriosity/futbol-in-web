@@ -8,7 +8,7 @@ import { faPen } from "@fortawesome/free-solid-svg-icons";
 import { UserRole } from "futbol-in-core/enum";
 import { SpotDTO } from "futbol-in-core/types";
 import { Button } from "futbol-in-ui";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/i18n/navigation";
 import { cn } from "../../utils/cn";
 import { ImagenFondoFutbolin } from "../ImagenFondoFutbolin";
 import { LogoFutbolin } from "../LogoFutbolin";

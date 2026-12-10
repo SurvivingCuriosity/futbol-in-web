@@ -7,7 +7,7 @@ import { faMapMarkerAlt, faShareNodes } from "@fortawesome/free-solid-svg-icons"
 import { Bar, SpotDTO } from "futbol-in-core/types";
 import { Button } from "futbol-in-ui";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/i18n/navigation";
 
 interface BarDetailPageClientProps {
   bar: Bar;

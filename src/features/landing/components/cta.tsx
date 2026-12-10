@@ -1,5 +1,5 @@
 import { ArrowRight, Smartphone } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/src/i18n/navigation";
 
 interface CTAProps {
   city?: string;

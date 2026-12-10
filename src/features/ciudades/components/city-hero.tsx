@@ -1,5 +1,5 @@
 import { Localidad } from "../localidades";
-import Link from "next/link";
+import { Link } from "@/src/i18n/navigation";
 
 export function CityHero({ city }: { city: Localidad }) {
   return (

@@ -4,7 +4,7 @@ import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { destinoTrasLogin, esRutaPublicaApp, loginConRetorno, nextDeLaUrl } from "@/src/shared/auth/rutasPublicas";
 import { PantallaCarga } from "@/src/shared/components/PantallaCarga";
 import { UserStatus } from "futbol-in-core/enum";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname, useRouter } from "@/src/i18n/navigation";
 import { useEffect } from "react";
 
 // El proxy ya redirige en servidor a quien no trae cookie. Esto cubre el resto

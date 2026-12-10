@@ -2,7 +2,7 @@
 
 import { FullUser } from "@/src/features/user/detalle/hooks/useGetFullUser";
 import { Button } from "futbol-in-ui";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/i18n/navigation";
 import { EstadoError } from "@/src/shared/components/EstadoError";
 import { MainInfo } from "./MainInfo";
 import { MisFutbolines } from "./MisFutbolines";

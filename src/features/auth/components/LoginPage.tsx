@@ -10,8 +10,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { UserStatus } from "futbol-in-core/enum";
 import { LoginBody, loginSchema } from "futbol-in-core/schemas";
 import { Button, PasswordInput, TextInput } from "futbol-in-ui";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link } from "@/src/i18n/navigation";
+import { useRouter } from "@/src/i18n/navigation";
 import { Controller, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 

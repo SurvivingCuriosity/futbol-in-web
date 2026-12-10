@@ -3,7 +3,7 @@
 import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { FormField, FormLabel } from "@/src/shared/components/FormField";
 import { Button, TextInput } from "futbol-in-ui";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/i18n/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { setUsernameRequest } from "../api/setUsernameRequest";

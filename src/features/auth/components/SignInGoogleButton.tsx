@@ -10,7 +10,7 @@ import {
 } from "@react-oauth/google";
 import { UserStatus } from "futbol-in-core/enum";
 import { jwtDecode } from "jwt-decode";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/i18n/navigation";
 import toast from "react-hot-toast";
 
 export const GoogleSignInButton = ({ context }: { context?: Context }) => {

@@ -1,7 +1,7 @@
 import { FormField, FormLabel } from "@/src/shared/components/FormField";
 import { useCambiarEmail } from "@/src/features/user/editar/hooks/useActualizarEmail";
 import { Button, PasswordInput, TextInput } from "futbol-in-ui";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/i18n/navigation";
 import { useState } from "react";
 
 export interface CambiarEmailProps {

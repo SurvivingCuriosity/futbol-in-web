@@ -1,7 +1,7 @@
 import { TarjetaFutbolinStatic } from "@/src/shared/components/TarjetaFutbolin/TarjetaFutbolinStatic";
 import { Marca } from "@/src/shared/db/marcas";
 import { SpotDTO } from "futbol-in-core/types";
-import Link from "next/link";
+import { Link } from "@/src/i18n/navigation";
 import { barPath, buildBares, findBar } from "../../bares/bares";
 import { MapaLandingClient } from "../../landing/components/MapaLanding";
 

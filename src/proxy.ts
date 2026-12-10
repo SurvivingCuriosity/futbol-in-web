@@ -1,8 +1,10 @@
 import { UserStatus } from "futbol-in-core/enum";
 import { jwtDecode } from "jwt-decode";
+import createMiddleware from "next-intl/middleware";
 import { NextResponse, type NextRequest } from "next/server";
 
 import { isColdDocumentEntry } from "@/src/shared/auth/coldEntry";
+import { routing } from "@/src/i18n/routing";
 import { esRutaPublicaApp, loginConRetorno } from "@/src/shared/auth/rutasPublicas";
 
 /** Mantener en sync con src/app/api/auth/set-token/route.ts */
@@ -10,20 +12,14 @@ const COOKIE_NAME = "auth_token";
 
 /**
  * ⚠️ Next lee este `config` con SWC/AST en build: solo admite literales.
- * Mantener "auth_token" en sync con COOKIE_NAME (hay un test que lo verifica).
- *
- * El `has` de cookie hace que el proxy ni siquiera se invoque para usuarios
- * anónimos ni para crawlers: se descartan en la capa de routing.
- *
- * La segunda entrada es la inversa: /app/** SIN cookie, para mandar al login
- * antes de pintar nada. Con sesión, el proxy no se invoca en /app.
+ * Todas las páginas pasan por aquí (el idioma se decide en el proxy); quedan
+ * fuera la API, las imágenes /og, los internos de Next y cualquier fichero.
  */
 export const config = {
-  matcher: [
-    { source: "/", has: [{ type: "cookie", key: "auth_token" }] },
-    { source: "/app/:path*", missing: [{ type: "cookie", key: "auth_token" }] },
-  ],
+  matcher: ["/((?!api|og|_next|_vercel|.*\\..*).*)"],
 };
+
+const idiomas = createMiddleware(routing);
 
 /**
  * Sesión vigente y con el onboarding terminado: a alguien en
@@ -54,29 +50,32 @@ function hasCompleteSession(token: string | undefined): boolean {
  */
 export function proxy(request: NextRequest) {
   const { pathname, search } = new URL(request.url);
-
-  if (pathname === "/app" || pathname.startsWith("/app/")) {
-    if (request.cookies.get(COOKIE_NAME) || esRutaPublicaApp(pathname)) return;
-    return NextResponse.redirect(new URL(loginConRetorno(pathname, search), request.url), {
+  // Las reglas de sesión trabajan con la ruta sin prefijo de idioma y lo conservan al redirigir.
+  const prefijo = /^\/en(\/|$)/.test(pathname) ? "/en" : "";
+  const ruta = pathname.slice(prefijo.length) || "/";
+  const redirigir = (destino: string) =>
+    NextResponse.redirect(new URL(prefijo + destino, request.url), {
+      // Temporal a propósito: un 301/308 lo cachearía el navegador para siempre
+      // y tras logout() la landing sería inalcanzable.
       status: 307,
+      // Evita que un CDN intermedio guarde el redirect.
       headers: { "Cache-Control": "private, no-store" },
     });
+
+  if (ruta === "/app" || ruta.startsWith("/app/")) {
+    if (!request.cookies.get(COOKIE_NAME) && !esRutaPublicaApp(ruta))
+      return redirigir(loginConRetorno(ruta, search));
+  } else if (
+    ruta === "/" &&
+    hasCompleteSession(request.cookies.get(COOKIE_NAME)?.value) &&
+    isColdDocumentEntry({
+      method: request.method,
+      headers: request.headers,
+      host: request.nextUrl.host,
+    })
+  ) {
+    return redirigir("/app/home");
   }
 
-  if (!hasCompleteSession(request.cookies.get(COOKIE_NAME)?.value)) return;
-
-  const isColdEntry = isColdDocumentEntry({
-    method: request.method,
-    headers: request.headers,
-    host: request.nextUrl.host,
-  });
-  if (!isColdEntry) return;
-
-  return NextResponse.redirect(new URL("/app/home", request.url), {
-    // Temporal a propósito: un 301/308 lo cachearía el navegador para siempre
-    // y tras logout() la landing sería inalcanzable.
-    status: 307,
-    // Evita que un CDN intermedio guarde el redirect bajo la clave "/".
-    headers: { "Cache-Control": "private, no-store" },
-  });
+  return idiomas(request);
 }

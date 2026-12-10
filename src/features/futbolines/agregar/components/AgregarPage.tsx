@@ -14,7 +14,7 @@ import { AgregarFutbolin, agregarFutbolinSchema } from "futbol-in-core/schemas";
 import { IMapItem } from "futbol-in-core/types";
 import { Button } from "futbol-in-ui";
 import dynamic from "next/dynamic";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/i18n/navigation";
 import { useState } from "react";
 import Confetti from "react-confetti";
 import { Controller, useForm } from "react-hook-form";

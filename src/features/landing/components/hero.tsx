@@ -8,7 +8,7 @@ import {
 import { SpotDTO } from "futbol-in-core/types";
 import { MapPin, Users } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/src/i18n/navigation";
 import { MapFacade } from "./MapFacade";
 // import { MapaLandingClient } from "./MapaLanding";
 import { TypewriterClient } from "./TypeWriter";

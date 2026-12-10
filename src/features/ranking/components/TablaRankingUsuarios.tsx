@@ -4,7 +4,7 @@ import { MedallasUsuario } from "@/src/features/user/detalle/components/Medallas
 import { DataTable } from "@/src/shared/components/Tabla/Table";
 import { Column } from "@/src/shared/components/Tabla/types";
 import { UsuarioEnRanking } from "futbol-in-core/types";
-import Link from "next/link";
+import { Link } from "@/src/i18n/navigation";
 
 const columns: Column<UsuarioEnRanking>[] = [
   {

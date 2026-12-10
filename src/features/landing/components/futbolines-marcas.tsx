@@ -1,7 +1,7 @@
 
 import { marcas } from "@/src/shared/db/marcas";
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/src/i18n/navigation";
 
 export const FutbolinesMarcas = () => {
   return (

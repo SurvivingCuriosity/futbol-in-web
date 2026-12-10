@@ -16,7 +16,7 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { SpotDTO } from "futbol-in-core/types";
 import { Button } from "futbol-in-ui";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/src/i18n/navigation";
 import toast from "react-hot-toast";
 import { useBorrarIncidencia } from "./hooks";
 import { IncidenciaDTO } from "./types";

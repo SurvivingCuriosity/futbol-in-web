@@ -10,7 +10,7 @@ vi.mock("@/src/features/user/detalle/components/MedallasUsuario", () => ({
 
 const pushMock = vi.fn();
 
-vi.mock("next/navigation", () => ({
+vi.mock("@/src/i18n/navigation", () => ({
   useRouter: () => ({
     push: pushMock,
   }),
