@@ -2,7 +2,7 @@ import { loginRequest } from "@/src/features/auth/api/loginRequest";
 import { mapTokenToUser } from "@/src/features/auth/utils/mapTokenToUser";
 import { loginMock } from "@/src/tests/mocks/authContext.mock";
 import { replaceMock } from "@/src/tests/mocks/router.mock";
-import { screen, waitFor } from "@testing-library/react";
+import { fireEvent, screen, waitFor } from "@testing-library/react";
 import toast from "react-hot-toast";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { createAuthUser, fillLoginForm, renderLoginPage, submitLogin } from "../tests/utils/login";
@@ -42,6 +42,16 @@ describe("LoginPage", () => {
     await waitFor(() => {
       expect(toast.error).toHaveBeenCalledWith(TEXTO_ERROR);
     });
+  });
+
+  it("envía el formulario al pulsar Enter en un campo", async () => {
+    vi.mocked(loginRequest).mockResolvedValueOnce({ success: false, message: "x", data: null });
+    renderLoginPage();
+    fillLoginForm("test@example.com", "password123");
+
+    fireEvent.keyDown(screen.getByPlaceholderText(/contraseña/i), { key: "Enter" });
+
+    await waitFor(() => expect(loginRequest).toHaveBeenCalled());
   });
 
   it("hace login y redirige a home si user está verificado", async () => {

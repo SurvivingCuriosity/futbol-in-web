@@ -61,6 +61,13 @@ export default function RegisterPage() {
         autoComplete="on"
         autoCapitalize="none"
         spellCheck={false}
+        // Enter en cualquier campo envía el formulario (antes solo funcionaba el clic en el botón)
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && (e.target as HTMLElement).tagName === "INPUT") {
+            e.preventDefault();
+            handleSubmit(onSubmit)();
+          }
+        }}
         className="bg-neutral-950/90 p-2 pt-0 md:p-8 max-w-xl mx-auto rounded-lg flex flex-col items-center"
       >
         <h1 className="text-3xl font-bold mr-auto mb-4 text-accent">
