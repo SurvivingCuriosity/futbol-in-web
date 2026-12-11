@@ -11,14 +11,15 @@
     "title": "Terms of Use and Legal Notice",
     "descripcion": {
       "title": "1. Description of the service",
-      "p1": "<strong>Futbolin.app</strong> is a free platform for discovering foosball tables, adding locations and taking part in a public player ranking. We do not currently display advertising. Additional features may be added in the future, which will be communicated and updated in the relevant policies."
+      "p1": "<strong>Futbolin.app</strong> is a free platform for discovering foosball tables, adding locations and taking part in a public player ranking. In the mobile app (iOS and Android) you can also create <strong>matches</strong> at a bar's foosball table and join other players' matches. We do not currently display advertising. Additional features may be added in the future, which will be communicated and updated in the relevant policies."
     },
     "cuenta": {
       "title": "2. Account and authentication",
       "li1": "Direct registration (email/password) and sign-in with Google.",
       "li2": "You must keep your credentials confidential.",
       "li3": "We may request email verification to activate the account.",
-      "li4": "You may delete your account from the app whenever you wish (this deletes your personal data; see the details in Privacy)."
+      "li4": "You may delete your account from the app whenever you wish (this deletes your personal data; see the details in Privacy).",
+      "li5": "To register you must be at least 14 years old."
     },
     "usoAceptable": {
       "title": "3. Acceptable use",
@@ -30,15 +31,35 @@
     "contenido": {
       "tocTitle": "4. Contributed content",
       "title": "4. User-contributed content",
-      "p1": "Users may contribute functional information (bar, city, type of foosball table) and text comments when creating a spot. By submitting it, you confirm that it is truthful and does not infringe any rights.",
-      "p2": "We may moderate or remove content that breaches these terms or the law."
+      "p1": "Users may contribute functional information (bar, city, type of foosball table) and text comments when creating a spot, as well as match notes and chat messages in the mobile app. By submitting this content, you confirm that it is truthful and does not infringe any rights.",
+      "p2": "Over your match notes and chat messages you grant us only the licence needed to show them to the other participants.",
+      "p3": "We may moderate or remove content that breaches these terms or the law."
+    },
+    "partidas": {
+      "title": "5. Matches and chat",
+      "p1": "In the mobile app, a registered user with a verified email may create a <strong>match</strong> at a bar's foosball table, stating the time, the players wanted and, optionally, a note and a level. Other users may join, and each match has a chat among its participants.",
+      "p2": "<strong>Futbolin.app only puts players in touch.</strong> We do not organise, supervise or take part in the meet-ups, which take place in establishments open to the public. To the extent permitted by law, we are not responsible for what happens at them or for the venues.",
+      "p3": "<strong>Safety advice:</strong>",
+      "li1": "Always meet in public places.",
+      "li2": "Do not share personal or financial data in the chat.",
+      "li3": "If you are a minor, tell a trusted adult before meeting anyone.",
+      "p4": "<strong>Rules of conduct.</strong> In matches and in the chat the following are not allowed:",
+      "li4": "Harassment.",
+      "li5": "Hate messages.",
+      "li6": "Sexual content.",
+      "li7": "Spam and commercial use.",
+      "li8": "Impersonating another person.",
+      "li9": "Creating fake matches.",
+      "p5": "<strong>Tools.</strong> You can report and block other users, and the organiser of a match can expel a participant.",
+      "p6": "We may hide content, limit the use of these features (daily limits apply) or suspend accounts that breach these rules.",
+      "p7": "To report content or a user, do so in the app or write to <mail>contacto@futbolin.app</mail>."
     },
     "ranking": {
-      "title": "5. Ranking and profiles",
+      "title": "6. Ranking and profiles",
       "p1": "The ranking is public and shows your <strong>nickname</strong> and game metrics. Your <strong>email is never public</strong>. Additional visibility settings may be added in the future."
     },
     "propiedad": {
-      "title": "6. Intellectual property",
+      "title": "7. Intellectual property",
       "p1": "The software, design and brand of Futbolin.app belong to their owners. The brands of tables/companies shown belong to their respective owners. Their use on Futbolin.app is purely for identification purposes.",
       "p2": "<strong>Foosball table database.</strong> The set of locations, venues, brands and other map data is a database created, verified and maintained by Futbolin.app and its community, protected by the <em>sui generis</em> right of the maker of a database (arts. 133 et seq. of Real Decreto Legislativo 1/1996, Ley de Propiedad Intelectual (Spanish Intellectual Property Act), and Directive 96/9/EC).",
       "li1": "You may consult it freely for personal use through the website and the app.",
@@ -47,27 +68,28 @@
       "li4": "Would you like to use the data or collaborate? Write to us (see Contact): we are open to agreements with attribution."
     },
     "serviciosTerceros": {
-      "title": "7. Third-party services",
-      "p1": "We use providers for infrastructure and analytics (e.g., MongoDB Atlas on AWS, Google Cloud Storage, Umami). Their use is governed by their own terms; we select them for their reliability and compliance."
+      "title": "8. Third-party services",
+      "p1": "We use providers for infrastructure, sign-in, notifications and analytics: MongoDB Atlas on AWS (database), Google Cloud Storage (images), Vercel (web hosting), Google Cloud Run (API), Amazon SES (verification emails), Google Sign-In (sign-in with Google), Firebase Cloud Messaging and Apple Push Notification service (push notifications) and Umami (analytics). Their use is governed by their own terms; we select them for their reliability and compliance."
     },
     "disponibilidad": {
-      "title": "8. Availability and changes",
+      "title": "9. Availability and changes",
       "p1": "The service is provided “as is”. We may modify, suspend or discontinue features without prior notice in order to maintain or improve the platform."
     },
     "responsabilidad": {
-      "title": "9. Limitation of liability",
-      "p1": "To the extent permitted by law, we are not liable for indirect damages, loss of data or loss of profits arising from the use of the service. We will make reasonable efforts regarding security and continuity."
+      "title": "10. Limitation of liability",
+      "p1": "To the extent permitted by law, we are not liable for indirect damages, loss of data or loss of profits arising from the use of the service. We will make reasonable efforts regarding security and continuity.",
+      "p2": "Interactions between users, including meet-ups to play, are the responsibility of the users themselves. Nothing in the above excludes any liability that cannot be excluded by law."
     },
     "terminacion": {
-      "title": "10. Termination",
+      "title": "11. Termination",
       "p1": "You may close your account whenever you wish. We may suspend or cancel accounts that breach these terms or the law."
     },
     "jurisdiccion": {
-      "title": "11. Governing law and jurisdiction",
+      "title": "12. Governing law and jurisdiction",
       "p1": "These terms are governed by Spanish law. Any dispute shall be submitted to the competent courts of Salamanca (Spain), unless consumer protection regulations provide otherwise."
     },
     "contacto": {
-      "title": "12. Contact",
+      "title": "13. Contact",
       "p1": "Legal inquiries: <mail>contacto@futbolin.app</mail>"
     }
   },
@@ -83,9 +105,13 @@
       "title": "2. Data we process",
       "li1": "<strong>Account</strong>: email, name and nickname.",
       "li2": "<strong>Profile photo</strong> (if you upload one).",
-      "li3": "<strong>Location</strong>: we may access your location to show nearby foosball tables, but <strong>it is not stored</strong>.",
+      "li3": "<strong>Location</strong>: your device's precise, real-time location is used only on the device itself to show you nearby foosball tables and <strong>is not stored on our servers</strong>. If you set up a <strong>play zone</strong> in the mobile app, we do store the point you choose rounded to two decimal places (accurate to about 1 km), the radius, a place label and the date of the last change.",
       "li4": "<strong>Functional content</strong>: city, bar and type of foosball table when creating a spot, and associated comments.",
-      "li5": "<strong>Analytics</strong>: aggregated statistics with Umami (without cookies or personal identification)."
+      "li5": "<strong>Analytics</strong>: aggregated statistics with Umami (without cookies or personal identification).",
+      "li6": "<strong>Device and notifications</strong> (mobile app): to send you notifications we store your device's notification identifier (push token), the platform (iOS or Android), the app version and the date of last use.",
+      "li7": "<strong>Matches</strong> (mobile app): who organises each match, who takes part and when they joined, and the note and level if given. The other participants see your nickname and profile photo.",
+      "li8": "<strong>Chat messages</strong> (mobile app): each match has a chat visible to its participants. Messages are not end-to-end encrypted and we only review them when someone reports them.",
+      "li9": "<strong>Reports and blocks</strong> (mobile app): for each report we store who reports, who is reported, the reason and a copy of the reported content. We also store which users you have blocked."
     },
     "fines": {
       "title": "3. Purposes and legal basis",
@@ -93,33 +119,51 @@
       "li2": "<strong>Verifying your email</strong> (emails are sent for verification only) (basis: legitimate interest / performance of a contract).",
       "li3": "<strong>Displaying public profile and ranking</strong> (nickname and game data only, never your email) (basis: performance of a contract / legitimate interest of the community).",
       "li4": "<strong>Improving the service</strong> with aggregated metrics (basis: legitimate interest).",
+      "li5": "<strong>Matches and chat</strong>: allowing you to create matches, join them and talk to the other participants (legal basis: performance of a contract).",
+      "li6": "<strong>Push notifications</strong>, such as alerts about new matches in your play zone (legal basis: your consent, which you may withdraw at any time). Zone alerts are limited to 3 per day and are never sent between 23:00 and 09:00.",
+      "li7": "<strong>Moderation and safety</strong>: handling reports and blocks, hiding reported content and suspending accounts (legal basis: legitimate interest in keeping the community safe).",
       "p1": "We do not disclose data to third parties for commercial purposes."
     },
     "donde": {
-      "title": "4. Where data is stored",
-      "li1": "<strong>Users</strong>: MongoDB Atlas (AWS infrastructure).",
-      "li2": "<strong>Images</strong>: Google Cloud Storage."
+      "title": "4. Where data is stored and processors",
+      "li1": "<strong>Database</strong> (accounts, foosball tables, matches and chat): MongoDB Atlas (AWS infrastructure).",
+      "li2": "<strong>Images</strong>: Google Cloud Storage.",
+      "li3": "<strong>Website</strong>: Vercel (web hosting).",
+      "li4": "<strong>API</strong>: Google Cloud Run.",
+      "li5": "<strong>Verification emails</strong>: Amazon SES.",
+      "li6": "<strong>Sign-in with Google</strong>: Google Sign-In, if you choose to sign in with your Google account.",
+      "li7": "<strong>Push notifications</strong>: Firebase Cloud Messaging (Google) on Android and Apple Push Notification service on iOS.",
+      "li8": "<strong>Analytics</strong>: Umami (see section 11).",
+      "p1": "These providers act as data processors: they process the data only to provide their service to us."
     },
     "transferencias": {
       "title": "5. International transfers",
-      "p1": "Data may be hosted outside the EEA (due to the AWS/GCP infrastructure). We work with providers that apply contractual (standard clauses) and security measures equivalent to the RGPD (GDPR)."
+      "p1": "Some of the providers in the previous section (including Amazon Web Services, Google, Vercel and Apple) may host or process data outside the European Economic Area (EEA). We work with providers that apply contractual (standard clauses) and security measures equivalent to the RGPD (GDPR)."
     },
     "plazos": {
       "title": "6. Retention periods",
       "li1": "Account and profile: for as long as you keep your account active.",
       "li2": "Profile photo: it is deleted when you change it or delete the account.",
-      "li3": "Aggregated logs/analytics: without personal identification."
+      "li3": "Aggregated logs/analytics: without personal identification.",
+      "li4": "Chat messages: they are deleted automatically 30 days after the match ends.",
+      "li5": "Device data for notifications: it is deleted when you log out, when you delete the account or after 180 days without use.",
+      "li6": "Past matches: they are kept; if you delete your account, they remain without your identity (you appear as “deleted user”).",
+      "li7": "Reports: for as long as they are needed for moderation and for possible legal claims. Blocks are deleted when the account is deleted."
     },
     "derechos": {
       "title": "7. Your rights",
       "p1": "You may exercise access, rectification, erasure, objection, restriction and portability:",
       "li1": "<strong>Deleting your account and data</strong> directly from the app (preferred).",
       "li2": "Or by writing to <mail>contacto@futbolin.app</mail>.",
-      "p2": "If you need to, you may also lodge a complaint with the AEPD (Spanish Data Protection Agency, Spain)."
+      "li3": "<strong>Withdrawing your consent to notifications</strong> at any time, from the app's settings or from your phone's system settings.",
+      "p2": "If you need to, you may also lodge a complaint with the AEPD (Spanish Data Protection Agency, Spain).",
+      "p3": "Please note what remains after you delete your account: past matches are kept without your identity (you appear as “deleted user”), chat messages remain until 30 days have passed since the end of their match, and reports are kept for as long as they are needed for moderation and for possible legal claims."
     },
     "menores": {
       "title": "8. Minors",
-      "p1": "The service may be used by minors <strong>with the consent</strong> of their parents or guardians. We do not process data for commercial or profiling purposes."
+      "p1": "To register you must be <strong>at least 14 years old</strong> (art. 7 of Ley Orgánica 3/2018, LOPDGDD, the Spanish Data Protection Act). Children under 14 may not create an account and, if we learn that an account belongs to someone under 14, we delete it. We do not process data for commercial or profiling purposes.",
+      "p2": "If you are a parent or guardian and believe that a child under 14 has registered, write to us at <mail>contacto@futbolin.app</mail>.",
+      "p3": "If you are aged 14 to 17, we recommend telling a trusted adult before meeting people you have met through the app."
     },
     "seguridad": {
       "title": "9. Security",
@@ -127,7 +171,8 @@
     },
     "cookies": {
       "title": "10. Cookies and local storage",
-      "p1": "We do not use tracking cookies. We use <strong>local storage (localStorage)</strong> to keep you signed in; it is strictly necessary for the operation of the service."
+      "p1": "We do not use tracking cookies. We use <strong>local storage (localStorage)</strong> to keep you signed in; it is strictly necessary for the operation of the service.",
+      "p2": "We use the <strong>NEXT_LOCALE</strong> cookie to remember the language you have chosen. It lasts 1 year, is a technical, strictly necessary cookie and is not used to track you."
     },
     "analitica": {
       "title": "11. Analytics (Umami)",

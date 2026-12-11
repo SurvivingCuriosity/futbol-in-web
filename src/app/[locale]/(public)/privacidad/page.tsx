@@ -7,7 +7,7 @@ import { Link } from "@/src/i18n/navigation";
 import type { Locale } from "@/src/i18n/routing";
 
 // Mediodía UTC: el día no cambia al formatear en Europe/Madrid.
-const UPDATED_AT = new Date("2025-11-03T12:00:00Z");
+const UPDATED_AT = new Date("2026-12-11T12:00:00Z");
 
 const URL_ES = "https://futbolin.app/privacidad";
 const URL_EN = "https://futbolin.app/en/privacidad";
@@ -113,6 +113,10 @@ export default async function PrivacidadYCookies({ params }: Props) {
               <li>{t.rich("datos.li3", rich)}</li>
               <li>{t.rich("datos.li4", rich)}</li>
               <li>{t.rich("datos.li5", rich)}</li>
+              <li>{t.rich("datos.li6", rich)}</li>
+              <li>{t.rich("datos.li7", rich)}</li>
+              <li>{t.rich("datos.li8", rich)}</li>
+              <li>{t.rich("datos.li9", rich)}</li>
             </ul>
           </section>
 
@@ -123,6 +127,9 @@ export default async function PrivacidadYCookies({ params }: Props) {
               <li>{t.rich("fines.li2", rich)}</li>
               <li>{t.rich("fines.li3", rich)}</li>
               <li>{t.rich("fines.li4", rich)}</li>
+              <li>{t.rich("fines.li5", rich)}</li>
+              <li>{t.rich("fines.li6", rich)}</li>
+              <li>{t.rich("fines.li7", rich)}</li>
             </ul>
             <p>{t("fines.p1")}</p>
           </section>
@@ -132,7 +139,14 @@ export default async function PrivacidadYCookies({ params }: Props) {
             <ul>
               <li>{t.rich("donde.li1", rich)}</li>
               <li>{t.rich("donde.li2", rich)}</li>
+              <li>{t.rich("donde.li3", rich)}</li>
+              <li>{t.rich("donde.li4", rich)}</li>
+              <li>{t.rich("donde.li5", rich)}</li>
+              <li>{t.rich("donde.li6", rich)}</li>
+              <li>{t.rich("donde.li7", rich)}</li>
+              <li>{t.rich("donde.li8", rich)}</li>
             </ul>
+            <p>{t("donde.p1")}</p>
           </section>
 
           <section id="transferencias" className="scroll-mt-20">
@@ -146,6 +160,10 @@ export default async function PrivacidadYCookies({ params }: Props) {
               <li>{t("plazos.li1")}</li>
               <li>{t("plazos.li2")}</li>
               <li>{t("plazos.li3")}</li>
+              <li>{t("plazos.li4")}</li>
+              <li>{t("plazos.li5")}</li>
+              <li>{t("plazos.li6")}</li>
+              <li>{t("plazos.li7")}</li>
             </ul>
           </section>
 
@@ -155,13 +173,17 @@ export default async function PrivacidadYCookies({ params }: Props) {
             <ul>
               <li>{t.rich("derechos.li1", rich)}</li>
               <li>{t.rich("derechos.li2", rich)}</li>
+              <li>{t.rich("derechos.li3", rich)}</li>
             </ul>
+            <p>{t("derechos.p3")}</p>
             <p>{t("derechos.p2")}</p>
           </section>
 
           <section id="menores" className="scroll-mt-20">
             <h2 className="text-lg mt-3 text-primary">{t("menores.title")}</h2>
             <p>{t.rich("menores.p1", rich)}</p>
+            <p>{t.rich("menores.p2", rich)}</p>
+            <p>{t("menores.p3")}</p>
           </section>
 
           <section id="seguridad" className="scroll-mt-20">
@@ -172,6 +194,7 @@ export default async function PrivacidadYCookies({ params }: Props) {
           <section id="cookies" className="scroll-mt-20">
             <h2 className="text-lg mt-3 text-primary">{t("cookies.title")}</h2>
             <p>{t.rich("cookies.p1", rich)}</p>
+            <p>{t.rich("cookies.p2", rich)}</p>
           </section>
 
           <section id="analitica" className="scroll-mt-20">

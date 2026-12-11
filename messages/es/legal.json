@@ -11,14 +11,15 @@
     "title": "Términos de Uso y Aviso Legal",
     "descripcion": {
       "title": "1. Descripción del servicio",
-      "p1": "<strong>Futbolin.app</strong> es una plataforma gratuita para descubrir futbolines, añadir ubicaciones y participar en un ranking público de jugadores. No mostramos publicidad actualmente. En el futuro podrían incorporarse funciones adicionales, lo que se comunicará y actualizará en las políticas correspondientes."
+      "p1": "<strong>Futbolin.app</strong> es una plataforma gratuita para descubrir futbolines, añadir ubicaciones y participar en un ranking público de jugadores. En la app móvil (iOS y Android) también puedes crear <strong>partidas</strong> en el futbolín de un bar y apuntarte a las de otros jugadores. No mostramos publicidad actualmente. En el futuro podrían incorporarse funciones adicionales, lo que se comunicará y actualizará en las políticas correspondientes."
     },
     "cuenta": {
       "title": "2. Cuenta y autenticación",
       "li1": "Registro propio (email/contraseña) y acceso con Google.",
       "li2": "Debes mantener la confidencialidad de tus credenciales.",
       "li3": "Podemos solicitar verificación de email para activar la cuenta.",
-      "li4": "Puedes eliminar tu cuenta desde la app cuando quieras (esto elimina tus datos personales; consulta los detalles en Privacidad)."
+      "li4": "Puedes eliminar tu cuenta desde la app cuando quieras (esto elimina tus datos personales; consulta los detalles en Privacidad).",
+      "li5": "Para registrarte debes tener al menos 14 años."
     },
     "usoAceptable": {
       "title": "3. Uso aceptable",
@@ -30,15 +31,35 @@
     "contenido": {
       "tocTitle": "4. Contenido aportado",
       "title": "4. Contenido aportado por usuarios",
-      "p1": "Los usuarios pueden aportar información funcional (bar, ciudad, tipo de futbolín) y comentarios de texto al crear un spot. Al enviarla, confirmas que es veraz y no vulnera derechos.",
-      "p2": "Podemos moderar o retirar contenido que incumpla estos términos o la ley."
+      "p1": "Los usuarios pueden aportar información funcional (bar, ciudad, tipo de futbolín) y comentarios de texto al crear un spot, así como notas de partida y mensajes de chat en la app móvil. Al enviar este contenido, confirmas que es veraz y no vulnera derechos.",
+      "p2": "Sobre tus notas de partida y mensajes de chat solo nos concedes la licencia necesaria para mostrarlos a los demás participantes.",
+      "p3": "Podemos moderar o retirar contenido que incumpla estos términos o la ley."
+    },
+    "partidas": {
+      "title": "5. Partidas y chat",
+      "p1": "En la app móvil, un usuario registrado y con el email verificado puede crear una <strong>partida</strong> en el futbolín de un bar, indicando la hora, los jugadores que busca y, si quiere, una nota y un nivel. Otros usuarios pueden apuntarse, y cada partida tiene un chat entre sus participantes.",
+      "p2": "<strong>Futbolin.app solo pone en contacto a los jugadores.</strong> No organizamos, supervisamos ni participamos en los encuentros, que tienen lugar en establecimientos abiertos al público. Dentro de lo permitido por la ley, no somos responsables de lo que ocurra en ellos ni de los locales.",
+      "p3": "<strong>Consejos de seguridad:</strong>",
+      "li1": "Queda siempre en lugares públicos.",
+      "li2": "No compartas datos personales ni financieros en el chat.",
+      "li3": "Si eres menor de edad, avisa a un adulto de confianza antes de quedar con alguien.",
+      "p4": "<strong>Normas de conducta.</strong> En las partidas y en el chat no está permitido:",
+      "li4": "El acoso.",
+      "li5": "Los mensajes de odio.",
+      "li6": "El contenido sexual.",
+      "li7": "El spam y el uso comercial.",
+      "li8": "Suplantar la identidad de otra persona.",
+      "li9": "Crear partidas falsas.",
+      "p5": "<strong>Herramientas.</strong> Puedes denunciar y bloquear a otros usuarios, y quien organiza una partida puede expulsar a un participante.",
+      "p6": "Podemos ocultar contenido, limitar el uso de estas funciones (existen límites diarios) o suspender cuentas que incumplan estas normas.",
+      "p7": "Para denunciar un contenido o a un usuario, hazlo desde la app o escribe a <mail>contacto@futbolin.app</mail>."
     },
     "ranking": {
-      "title": "5. Ranking y perfiles",
+      "title": "6. Ranking y perfiles",
       "p1": "El ranking es público y muestra tu <strong>nickname</strong> y métricas de juego. El <strong>email nunca es público</strong>. Ajustes adicionales de visibilidad podrán añadirse en el futuro."
     },
     "propiedad": {
-      "title": "6. Propiedad intelectual",
+      "title": "7. Propiedad intelectual",
       "p1": "El software, diseño y marca de Futbolin.app son de sus titulares. Las marcas de mesas/empresas mostradas pertenecen a sus respectivos propietarios. El uso en Futbolin.app es meramente identificativo.",
       "p2": "<strong>Base de datos de futbolines.</strong> El conjunto de ubicaciones, locales, marcas y demás datos del mapa es una base de datos creada, verificada y mantenida por Futbolin.app y su comunidad, protegida por el derecho <em>sui generis</em> del fabricante de bases de datos (arts. 133 y siguientes del Real Decreto Legislativo 1/1996, Ley de Propiedad Intelectual, y Directiva 96/9/CE).",
       "li1": "Puedes consultarla libremente para uso personal a través de la web y la app.",
@@ -47,27 +68,28 @@
       "li4": "¿Quieres usar los datos o colaborar? Escríbenos (ver Contacto): estamos abiertos a acuerdos con atribución."
     },
     "serviciosTerceros": {
-      "title": "7. Servicios de terceros",
-      "p1": "Utilizamos proveedores para infraestructura y analítica (p. ej., MongoDB Atlas en AWS, Google Cloud Storage, Umami). Su uso se rige por sus propios términos; los seleccionamos por su seriedad y cumplimiento."
+      "title": "8. Servicios de terceros",
+      "p1": "Utilizamos proveedores para infraestructura, acceso, notificaciones y analítica: MongoDB Atlas en AWS (base de datos), Google Cloud Storage (imágenes), Vercel (alojamiento de la web), Google Cloud Run (API), Amazon SES (correos de verificación), Google Sign-In (acceso con Google), Firebase Cloud Messaging y Apple Push Notification service (notificaciones push) y Umami (analítica). Su uso se rige por sus propios términos; los seleccionamos por su seriedad y cumplimiento."
     },
     "disponibilidad": {
-      "title": "8. Disponibilidad y cambios",
+      "title": "9. Disponibilidad y cambios",
       "p1": "El servicio se ofrece “tal cual”. Podemos modificar, suspender o interrumpir funciones sin previo aviso para mantener o mejorar la plataforma."
     },
     "responsabilidad": {
-      "title": "9. Limitación de responsabilidad",
-      "p1": "Dentro de lo permitido por la ley, no somos responsables de daños indirectos, pérdida de datos o lucro cesante derivados del uso del servicio. Haremos esfuerzos razonables de seguridad y continuidad."
+      "title": "10. Limitación de responsabilidad",
+      "p1": "Dentro de lo permitido por la ley, no somos responsables de daños indirectos, pérdida de datos o lucro cesante derivados del uso del servicio. Haremos esfuerzos razonables de seguridad y continuidad.",
+      "p2": "Las interacciones entre usuarios, incluidos los encuentros para jugar, son responsabilidad de los propios usuarios. Nada de lo anterior excluye la responsabilidad que no pueda excluirse por ley."
     },
     "terminacion": {
-      "title": "10. Terminación",
+      "title": "11. Terminación",
       "p1": "Puedes cerrar tu cuenta cuando quieras. Podemos suspender o cancelar cuentas que incumplan estos términos o la ley."
     },
     "jurisdiccion": {
-      "title": "11. Ley aplicable y jurisdicción",
+      "title": "12. Ley aplicable y jurisdicción",
       "p1": "Estos términos se rigen por la legislación española. Cualquier disputa se someterá a los juzgados competentes de Salamanca (España), salvo que la normativa de consumo disponga otra cosa."
     },
     "contacto": {
-      "title": "12. Contacto",
+      "title": "13. Contacto",
       "p1": "Dudas legales: <mail>contacto@futbolin.app</mail>"
     }
   },
@@ -83,9 +105,13 @@
       "title": "2. Datos que tratamos",
       "li1": "<strong>Cuenta</strong>: email, nombre y nickname.",
       "li2": "<strong>Foto de perfil</strong> (si la subes).",
-      "li3": "<strong>Ubicación</strong>: podemos acceder a tu ubicación para mostrar futbolines cercanos, pero <strong>no se almacena</strong>.",
+      "li3": "<strong>Ubicación</strong>: la ubicación precisa y en tiempo real de tu dispositivo se usa solo en el propio dispositivo para mostrarte futbolines cercanos y <strong>no se guarda en nuestros servidores</strong>. Si configuras una <strong>zona de juego</strong> en la app móvil, sí guardamos el punto que eliges redondeado a dos decimales (una precisión aproximada de 1 km), el radio, una etiqueta del lugar y la fecha del último cambio.",
       "li4": "<strong>Contenido funcional</strong>: ciudad, bar y tipo de futbolín al crear un spot, y comentarios asociados.",
-      "li5": "<strong>Analítica</strong>: estadísticas agregadas con Umami (sin cookies ni identificación personal)."
+      "li5": "<strong>Analítica</strong>: estadísticas agregadas con Umami (sin cookies ni identificación personal).",
+      "li6": "<strong>Dispositivo y notificaciones</strong> (app móvil): para enviarte notificaciones guardamos el identificador de notificaciones de tu dispositivo (token push), la plataforma (iOS o Android), la versión de la app y la fecha de último uso.",
+      "li7": "<strong>Partidas</strong> (app móvil): quién organiza cada partida, quién participa y cuándo se apuntó, y la nota y el nivel si se indican. Los demás participantes ven tu nickname y tu foto de perfil.",
+      "li8": "<strong>Mensajes del chat</strong> (app móvil): cada partida tiene un chat visible para sus participantes. Los mensajes no están cifrados de extremo a extremo y solo los revisamos nosotros cuando alguien los denuncia.",
+      "li9": "<strong>Denuncias y bloqueos</strong> (app móvil): de cada denuncia guardamos quién denuncia, a quién se denuncia, el motivo y una copia del contenido denunciado. También guardamos a qué usuarios has bloqueado."
     },
     "fines": {
       "title": "3. Fines y base legal",
@@ -93,33 +119,51 @@
       "li2": "<strong>Verificar tu email</strong> (envío de correos solo para verificación) (base: interés legítimo / ejecución de contrato).",
       "li3": "<strong>Mostrar perfil y ranking públicos</strong> (solo nickname y datos de juego, nunca tu email) (base: ejecución de contrato / interés legítimo de la comunidad).",
       "li4": "<strong>Mejorar el servicio</strong> con métricas agregadas (base: interés legítimo).",
+      "li5": "<strong>Partidas y chat</strong>: permitirte crear partidas, apuntarte a ellas y hablar con los demás participantes (base legal: ejecución de contrato).",
+      "li6": "<strong>Notificaciones push</strong>, como los avisos de partidas nuevas en tu zona de juego (base legal: tu consentimiento, que puedes retirar en cualquier momento). Los avisos de zona son como máximo 3 al día y nunca se envían entre las 23:00 y las 09:00.",
+      "li7": "<strong>Moderación y seguridad</strong>: gestionar denuncias y bloqueos, ocultar contenido denunciado y suspender cuentas (base legal: interés legítimo en mantener la comunidad segura).",
       "p1": "No cedemos datos a terceros con fines comerciales."
     },
     "donde": {
-      "title": "4. Dónde se guardan",
-      "li1": "<strong>Usuarios</strong>: MongoDB Atlas (infraestructura AWS).",
-      "li2": "<strong>Imágenes</strong>: Google Cloud Storage."
+      "title": "4. Dónde se guardan y encargados",
+      "li1": "<strong>Base de datos</strong> (cuentas, futbolines, partidas y chat): MongoDB Atlas (infraestructura AWS).",
+      "li2": "<strong>Imágenes</strong>: Google Cloud Storage.",
+      "li3": "<strong>Web</strong>: Vercel (alojamiento de la web).",
+      "li4": "<strong>API</strong>: Google Cloud Run.",
+      "li5": "<strong>Correos de verificación</strong>: Amazon SES.",
+      "li6": "<strong>Acceso con Google</strong>: Google Sign-In, si eliges entrar con tu cuenta de Google.",
+      "li7": "<strong>Notificaciones push</strong>: Firebase Cloud Messaging (Google) en Android y Apple Push Notification service en iOS.",
+      "li8": "<strong>Analítica</strong>: Umami (ver apartado 11).",
+      "p1": "Estos proveedores actúan como encargados del tratamiento: tratan los datos solo para prestarnos su servicio."
     },
     "transferencias": {
       "title": "5. Transferencias internacionales",
-      "p1": "Los datos pueden alojarse fuera del EEE (por la infraestructura de AWS/GCP). Trabajamos con proveedores que aplican medidas contractuales (cláusulas tipo) y de seguridad equivalentes a RGPD."
+      "p1": "Algunos de los proveedores del apartado anterior (entre ellos Amazon Web Services, Google, Vercel y Apple) pueden alojar o tratar datos fuera del Espacio Económico Europeo (EEE). Trabajamos con proveedores que aplican medidas contractuales (cláusulas tipo) y de seguridad equivalentes a RGPD."
     },
     "plazos": {
       "title": "6. Plazos de conservación",
       "li1": "Cuenta y perfil: mientras mantengas tu cuenta activa.",
       "li2": "Foto de perfil: se elimina al cambiarla o borrar la cuenta.",
-      "li3": "Log/analítica agregada: sin identificación personal."
+      "li3": "Log/analítica agregada: sin identificación personal.",
+      "li4": "Mensajes del chat: se eliminan automáticamente 30 días después de que termine la partida.",
+      "li5": "Datos del dispositivo para notificaciones: se eliminan al cerrar sesión, al borrar la cuenta o tras 180 días sin uso.",
+      "li6": "Partidas pasadas: se conservan; si borras tu cuenta, permanecen sin tu identidad (apareces como «usuario eliminado»).",
+      "li7": "Denuncias: mientras sean necesarias para la moderación y para posibles reclamaciones legales. Los bloqueos se eliminan al borrar la cuenta."
     },
     "derechos": {
       "title": "7. Tus derechos",
       "p1": "Puedes ejercer acceso, rectificación, supresión, oposición, limitación y portabilidad:",
       "li1": "<strong>Eliminar tu cuenta y datos</strong> directamente desde la app (preferido).",
       "li2": "O escribiendo a <mail>contacto@futbolin.app</mail>.",
-      "p2": "Si lo necesitas, también puedes reclamar ante la AEPD (España)."
+      "li3": "<strong>Retirar tu consentimiento a las notificaciones</strong> en cualquier momento, desde los ajustes de la app o desde los ajustes del sistema de tu teléfono.",
+      "p2": "Si lo necesitas, también puedes reclamar ante la AEPD (España).",
+      "p3": "Ten en cuenta qué queda después de eliminar tu cuenta: las partidas pasadas se conservan sin tu identidad (apareces como «usuario eliminado»), los mensajes de chat permanecen hasta que se cumplen 30 días desde el final de su partida y las denuncias se conservan mientras sean necesarias para la moderación y para posibles reclamaciones legales."
     },
     "menores": {
       "title": "8. Menores",
-      "p1": "El servicio puede ser utilizado por menores <strong>con el consentimiento</strong> de sus padres o tutores. No tratamos datos con fines comerciales ni de perfilado."
+      "p1": "Para registrarte debes tener <strong>al menos 14 años</strong> (art. 7 de la Ley Orgánica 3/2018, LOPDGDD). Los menores de 14 años no pueden crear una cuenta y, si sabemos que una cuenta pertenece a un menor de 14 años, la eliminamos. No tratamos datos con fines comerciales ni de perfilado.",
+      "p2": "Si eres padre, madre o tutor y crees que un menor de 14 años se ha registrado, escríbenos a <mail>contacto@futbolin.app</mail>.",
+      "p3": "Si tienes entre 14 y 17 años, te recomendamos avisar a un adulto de confianza antes de quedar con personas que hayas conocido a través de la app."
     },
     "seguridad": {
       "title": "9. Seguridad",
@@ -127,7 +171,8 @@
     },
     "cookies": {
       "title": "10. Cookies y almacenamiento local",
-      "p1": "No usamos cookies de seguimiento. Utilizamos <strong>almacenamiento local (localStorage)</strong> para mantener tu sesión iniciada; es estrictamente necesario para el funcionamiento del servicio."
+      "p1": "No usamos cookies de seguimiento. Utilizamos <strong>almacenamiento local (localStorage)</strong> para mantener tu sesión iniciada; es estrictamente necesario para el funcionamiento del servicio.",
+      "p2": "Utilizamos la cookie <strong>NEXT_LOCALE</strong> para recordar el idioma que has elegido. Dura 1 año, es una cookie técnica y estrictamente necesaria, y no se usa para rastrearte."
     },
     "analitica": {
       "title": "11. Analítica (Umami)",

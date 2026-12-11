@@ -7,7 +7,7 @@ import { Link } from "@/src/i18n/navigation";
 import type { Locale } from "@/src/i18n/routing";
 
 // Mediodía UTC: el día no cambia al formatear en Europe/Madrid.
-const UPDATED_AT = new Date("2026-12-10T12:00:00Z");
+const UPDATED_AT = new Date("2026-12-11T12:00:00Z");
 
 const URL_ES = "https://futbolin.app/terminos";
 const URL_EN = "https://futbolin.app/en/terminos";
@@ -18,6 +18,7 @@ const SECCIONES = [
   ["cuenta", "cuenta"],
   ["uso-aceptable", "usoAceptable"],
   ["contenido", "contenido"],
+  ["partidas", "partidas"],
   ["ranking", "ranking"],
   ["propiedad", "propiedad"],
   ["servicios-terceros", "serviciosTerceros"],
@@ -118,6 +119,7 @@ export default async function TerminosYLegal({ params }: Props) {
                 <li>{t("cuenta.li2")}</li>
                 <li>{t("cuenta.li3")}</li>
                 <li>{t("cuenta.li4")}</li>
+                <li>{t("cuenta.li5")}</li>
               </ul>
             </section>
 
@@ -135,6 +137,31 @@ export default async function TerminosYLegal({ params }: Props) {
               <h2 className="text-lg text-primary mt-3">{t("contenido.title")}</h2>
               <p>{t("contenido.p1")}</p>
               <p>{t("contenido.p2")}</p>
+              <p>{t("contenido.p3")}</p>
+            </section>
+
+            <section id="partidas" className="scroll-mt-20">
+              <h2 className="text-lg text-primary mt-3">{t("partidas.title")}</h2>
+              <p>{t.rich("partidas.p1", rich)}</p>
+              <p>{t.rich("partidas.p2", rich)}</p>
+              <p>{t.rich("partidas.p3", rich)}</p>
+              <ul>
+                <li>{t("partidas.li1")}</li>
+                <li>{t("partidas.li2")}</li>
+                <li>{t("partidas.li3")}</li>
+              </ul>
+              <p>{t.rich("partidas.p4", rich)}</p>
+              <ul>
+                <li>{t("partidas.li4")}</li>
+                <li>{t("partidas.li5")}</li>
+                <li>{t("partidas.li6")}</li>
+                <li>{t("partidas.li7")}</li>
+                <li>{t("partidas.li8")}</li>
+                <li>{t("partidas.li9")}</li>
+              </ul>
+              <p>{t.rich("partidas.p5", rich)}</p>
+              <p>{t("partidas.p6")}</p>
+              <p>{t.rich("partidas.p7", rich)}</p>
             </section>
 
             <section id="ranking" className="scroll-mt-20">
@@ -167,6 +194,7 @@ export default async function TerminosYLegal({ params }: Props) {
             <section id="responsabilidad" className="scroll-mt-20">
               <h2 className="text-lg text-primary mt-3">{t("responsabilidad.title")}</h2>
               <p>{t("responsabilidad.p1")}</p>
+              <p>{t("responsabilidad.p2")}</p>
             </section>
 
             <section id="terminacion" className="scroll-mt-20">
