@@ -1,7 +1,7 @@
 "use client";
 
 import { useAuth } from "@/src/features/auth/context/AuthContext";
-import { destinoTrasLogin, esRutaPublicaApp, loginConRetorno, nextDeLaUrl } from "@/src/shared/auth/rutasPublicas";
+import { entrarTrasLogin, esRutaPublicaApp, loginConRetorno } from "@/src/shared/auth/rutasPublicas";
 import { PantallaCarga } from "@/src/shared/components/PantallaCarga";
 import { UserStatus } from "futbol-in-core/enum";
 import { usePathname, useRouter } from "@/src/i18n/navigation";
@@ -22,7 +22,7 @@ export function Protected({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (sinSesion && !publica) router.replace(loginConRetorno(pathname, window.location.search));
-    else if (yaDentro) router.replace(destinoTrasLogin(nextDeLaUrl()));
+    else if (yaDentro) entrarTrasLogin();
   }, [sinSesion, publica, yaDentro, pathname, router]);
 
   if (publica) return <>{children}</>;

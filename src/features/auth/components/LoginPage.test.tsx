@@ -20,7 +20,7 @@ describe("LoginPage", () => {
     renderLoginPage();
 
     expect(screen.getByText(/email/i)).toBeInTheDocument();
-    expect(screen.getByText(/contraseña/i)).toBeInTheDocument();
+    expect(screen.getByText(/^contraseña$/i)).toBeInTheDocument();
     expect(screen.getByText(/entrar/i)).toBeInTheDocument();
   });
 
@@ -68,6 +68,9 @@ describe("LoginPage", () => {
       user: createAuthUser(),
     });
 
+    const cargar = vi.fn();
+    vi.stubGlobal("location", { pathname: "/app/login", search: "", replace: cargar });
+
     renderLoginPage();
 
     fillLoginForm("a@a.com", "123456");
@@ -76,8 +79,9 @@ describe("LoginPage", () => {
 
     await waitFor(() => {
       expect(loginMock).toHaveBeenCalled();
-      expect(replaceMock).toHaveBeenCalledWith("/app/home");
+      expect(cargar).toHaveBeenCalledWith("/app/home");
     });
+    vi.unstubAllGlobals();
   });
 
   it("redirige a confirmar-email si el usuario no ha verificado", async () => {

@@ -49,7 +49,10 @@ describe("Protected", () => {
   it("con sesión, el login redirige dentro de la app", () => {
     pathnameMock.mockReturnValue("/app/login");
     setAuthMock({ user: { ...userMock!, status: UserStatus.DONE } });
+    const cargar = vi.fn();
+    vi.stubGlobal("location", { pathname: "/app/login", search: "", replace: cargar });
     pinta();
-    expect(replaceMock).toHaveBeenCalledWith("/app/home");
+    expect(cargar).toHaveBeenCalledWith("/app/home");
+    vi.unstubAllGlobals();
   });
 });

@@ -4,7 +4,7 @@ import { loginRequest } from "@/src/features/auth/api/loginRequest";
 import { GoogleSignInButton } from "@/src/features/auth/components/SignInGoogleButton";
 import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { mapTokenToUser } from "@/src/features/auth/utils/mapTokenToUser";
-import { destinoTrasLogin, nextDeLaUrl } from "@/src/shared/auth/rutasPublicas";
+import { entrarTrasLogin } from "@/src/shared/auth/rutasPublicas";
 import { FormField, FormLabel } from "@/src/shared/components/FormField";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { UserStatus } from "futbol-in-core/enum";
@@ -40,11 +40,8 @@ export default function LoginPage() {
       const { user } = mapTokenToUser(json.data.token);
       await login(json.data.token, user);
 
-      router.replace(
-        user.status === UserStatus.MUST_CONFIRM_EMAIL
-          ? "/app/confirmar-email"
-          : destinoTrasLogin(nextDeLaUrl())
-      );
+      if (user.status === UserStatus.MUST_CONFIRM_EMAIL) router.replace("/app/confirmar-email");
+      else entrarTrasLogin();
     } catch (e) {
       toast.error(t("comun.algoSalioMal") + " " + String(e));
     }
@@ -108,6 +105,10 @@ export default function LoginPage() {
       </FormField>
 
       <Button label={t("login.entrar")} onClick={handleSubmit(onSubmit)} loading={isSubmitting} />
+
+      <Link href="/app/recuperar-password" className="underline mt-5">
+        {t("login.olvidada")}
+      </Link>
 
       <Link href="/app/register" className="underline my-5">
         {t("login.sinCuenta")}

@@ -2,7 +2,7 @@
 
 import { JwtPayload, useAuth } from "@/src/features/auth/context/AuthContext";
 import { API_URL } from "@/src/config";
-import { destinoTrasLogin, nextDeLaUrl } from "@/src/shared/auth/rutasPublicas";
+import { entrarTrasLogin } from "@/src/shared/auth/rutasPublicas";
 import {
   Context,
   GoogleCredentialResponse,
@@ -55,11 +55,8 @@ export const GoogleSignInButton = ({ context }: { context?: Context }) => {
         imagen: payload.imagen,
       });
 
-      router.replace(
-        payload.status === UserStatus.MUST_CREATE_USERNAME
-          ? "/app/set-username"
-          : destinoTrasLogin(nextDeLaUrl())
-      );
+      if (payload.status === UserStatus.MUST_CREATE_USERNAME) router.replace("/app/set-username");
+      else entrarTrasLogin();
     } catch (error) {
       toast.error(t("errorAutenticar"));
       console.error(error);
