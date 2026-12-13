@@ -15,6 +15,14 @@ vi.mock("@/src/features/home/hooks/useNearestFutbolines", () => ({
   useGetNearestFutbolines: vi.fn(),
 }));
 
+// La entrada a torneos pide sus datos por su cuenta; aquí se prueba el resto de inicio
+vi.mock("@/src/features/torneos/components/TarjetaTorneos", () => ({ EntradaTorneos: () => null }));
+
+// Las invitaciones a equipos tienen sus propias pruebas
+vi.mock("@/src/features/equipos/InvitacionesEquipo", () => ({ AvisoInvitaciones: () => null }));
+vi.mock("@/src/features/torneos/partido/AvisosTorneo", () => ({ AvisosTorneo: () => null }));
+vi.mock("@/src/features/ranking/components/RankingInicio", () => ({ RankingInicio: () => null }));
+
 describe("HomePage (usuario logeado)", () => {
   beforeEach(() => {
     pushMock.mockClear();

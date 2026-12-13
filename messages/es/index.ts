@@ -8,7 +8,9 @@ import ranking from "./ranking.json";
 import futbolines from "./futbolines.json";
 import user from "./user.json";
 import legal from "./legal.json";
+import torneos from "./torneos.json";
+import equipos from "./equipos.json";
 
-const messages = { common, landing, seo, auth, home, mapa, ranking, futbolines, user, legal };
+const messages = { common, landing, seo, auth, home, mapa, ranking, futbolines, user, legal, torneos, equipos };
 
 export default messages;

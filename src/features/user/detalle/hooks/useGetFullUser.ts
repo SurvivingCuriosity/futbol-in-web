@@ -9,7 +9,7 @@ export interface FullUser {
 }
 
 export const fetchFullUser = async (userId: string) =>
-  (await fetch(process.env.NEXT_PUBLIC_API_URL + "/user/full?userId=" + userId)).json()
+  (await fetch(`${API_URL}/user/full?userId=${userId}`)).json()
 
 export function useGetFullUser(idUser: string) {
   return useQuery({

@@ -6,7 +6,13 @@
     "ranking": "Ranking",
     "ciudades": "Cities",
     "marcas": "Brands",
-    "descargar": "Download"
+    "descargar": "Download",
+    "torneos": "Tournaments",
+    "nuevo": "New",
+    "avisoNombre": "What's new",
+    "avisoTexto": "New: foosball tournaments are now on Futbolin.app.",
+    "avisoEnlace": "See tournaments",
+    "avisoCerrar": "Dismiss notice"
   },
   "idioma": {
     "etiqueta": "Language",
@@ -18,7 +24,9 @@
     "mapa": "Map",
     "agregar": "Add",
     "ranking": "Ranking",
-    "perfil": "Profile"
+    "perfil": "Profile",
+    "torneos": "Tournaments",
+    "nuevo": "New"
   },
   "estados": {
     "cargando": "Loading",
@@ -62,5 +70,8 @@
   },
   "ubicacion": {
     "noSoportada": "Geolocation is not supported in this browser."
+  },
+  "stepper": {
+    "paso": "Step {n} of {total}"
   }
 }

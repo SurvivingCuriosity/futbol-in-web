@@ -1,0 +1,78 @@
+"use client";
+
+import { Link } from "@/src/i18n/navigation";
+import { ChevronRight } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { TorneoResumen } from "../types";
+
+type Props = {
+  torneos: TorneoResumen[];
+  /** Dónde abre cada torneo: la página pública o la de dentro de la app */
+  base?: "/torneo" | "/app/torneos";
+  /** Enseñar también los terminados (al final), para la lista de los míos */
+  terminados?: boolean;
+};
+
+const ORDEN = { en_curso: 0, inscripcion: 1, finalizado: 2 };
+
+/** Lista de torneos: primero los que se están jugando */
+export function ListaTorneos({ torneos, base = "/torneo", terminados = false }: Props) {
+  const t = useTranslations("torneos");
+  const locale = useLocale();
+  const abiertos = torneos
+    .filter((x) => terminados || x.estado !== "finalizado")
+    .sort((a, b) => ORDEN[a.estado] - ORDEN[b.estado] || a.fecha.localeCompare(b.fecha));
+
+  if (!abiertos.length) {
+    return (
+      <div className="rounded-2xl border border-border bg-card p-8 text-center">
+        <p className="text-lg font-semibold">{t("explorar.vacio")}</p>
+        <p className="mt-2 text-muted-foreground">
+          {t.rich("explorar.organizar", {
+            ig: (c) => (
+              <a href="https://www.instagram.com/futbolinapp/" target="_blank" rel="noreferrer" className="font-semibold text-accent underline">
+                {c}
+              </a>
+            ),
+          })}
+        </p>
+      </div>
+    );
+  }
+
+  const fecha = new Intl.DateTimeFormat(locale, { weekday: "short", day: "numeric", month: "short", timeZone: "Europe/Madrid" });
+  return (
+    <ul className="grid gap-3 md:grid-cols-2">
+      {abiertos.map((x) => (
+        <li key={x.id}>
+          <Link
+            href={`${base}/${x.id}`}
+            className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 hover:border-accent/60"
+          >
+            {/* Decorativo: el nombre ya dice qué torneo es */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- dirección firmada y temporal del almacenamiento */}
+            {x.cartelUrl && <img src={x.cartelUrl} alt="" className="h-16 w-12 shrink-0 rounded-lg object-cover" />}
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-lg font-semibold">{x.nombre}</p>
+              <p className="truncate text-sm text-muted-foreground">
+                {[fecha.format(new Date(x.fecha)), [x.spot?.nombre ?? x.lugar?.nombre, x.spot?.ciudad].filter(Boolean).join(" · ")]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
+            </div>
+            <span
+              className={
+                x.estado === "en_curso"
+                  ? "shrink-0 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground"
+                  : "shrink-0 rounded-full bg-neutral-800 px-3 py-1 text-xs font-semibold text-neutral-200"
+              }
+            >
+              {t(`estado.${x.estado}`)}
+            </span>
+            <ChevronRight aria-hidden="true" className="h-5 w-5 shrink-0 text-muted-foreground" />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}

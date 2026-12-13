@@ -6,7 +6,13 @@
     "ranking": "Ranking",
     "ciudades": "Ciudades",
     "marcas": "Marcas",
-    "descargar": "Descargar"
+    "descargar": "Descargar",
+    "torneos": "Torneos",
+    "nuevo": "Nuevo",
+    "avisoNombre": "Novedad",
+    "avisoTexto": "Nuevo: ya hay torneos de futbolín en Futbolin.app.",
+    "avisoEnlace": "Ver torneos",
+    "avisoCerrar": "Cerrar aviso"
   },
   "idioma": {
     "etiqueta": "Idioma",
@@ -18,7 +24,9 @@
     "mapa": "Mapa",
     "agregar": "Agregar",
     "ranking": "Ranking",
-    "perfil": "Perfil"
+    "perfil": "Perfil",
+    "torneos": "Torneos",
+    "nuevo": "Nuevo"
   },
   "estados": {
     "cargando": "Cargando",
@@ -62,5 +70,8 @@
   },
   "ubicacion": {
     "noSoportada": "La geolocalización no es soportada en este navegador."
+  },
+  "stepper": {
+    "paso": "Paso {n} de {total}"
   }
 }

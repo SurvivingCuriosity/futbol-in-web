@@ -5,6 +5,7 @@ import { Footer } from "./footer";
 import { Hero } from "./hero";
 import { HowItWorks } from "./how-it-works";
 import { Ranking } from "./ranking";
+import { TorneosSeccion } from "./torneos";
 import { FutbolinesCities } from "./futbolines-cities";
 import { FutbolinesMarcas } from "./futbolines-marcas";
 import { EnlacesLocalidades } from "../../ciudades/components/EnlacesLocalidades";
@@ -24,6 +25,7 @@ export const LandingPage = ({
       <Hero spots={spots} users={nUsuarios}/>
       <Features />
       <HowItWorks />
+      <TorneosSeccion />
       <Ranking ranking={ranking} />
       <FutbolinesCities />
       <EnlacesLocalidades localidades={buildLocalidades(spots)} />
