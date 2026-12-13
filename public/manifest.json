@@ -1,6 +1,6 @@
 {
-  "short_name": "Futbol-In",
-  "name": "Futbol-In",
+  "short_name": "Futbol-in",
+  "name": "Futbol-in",
   "icons": [
     {
       "src": "/favicon/icon-512x512.png",
@@ -9,10 +9,10 @@
     }
   ],
   "start_url": "/",
-  "background_color": "#0E172B",
+  "background_color": "#0a0a0a",
   "display": "standalone",
   "scope": "/",
-  "theme_color": "#0E172B",
+  "theme_color": "#0a0a0a",
   "shortcuts": [
     {
       "name": "Lista de futbolines",
