@@ -2,7 +2,8 @@ import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Solo en desarrollo: para abrir la web desde otro dispositivo de la red (el móvil), `DEV_ORIGINS=192.168.1.20 pnpm dev`
+  allowedDevOrigins: process.env.DEV_ORIGINS?.split(","),
   images: {
     remotePatterns: [
       // Avatares de Google (p. ej. OAuth)
