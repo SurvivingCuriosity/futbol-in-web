@@ -1,7 +1,13 @@
 {
+  "saludo": "Hi, {nombre}",
+  "saludoSinNombre": "Hi",
+  "entrada": "Find somewhere to play near you, or add the table that is missing from the map.",
+  "abrirMapa": "Open the map",
+  "agregar": "Add a table",
   "ultimos": {
     "titulo": "Latest tables",
-    "agregadoHace": "Added {tiempo} ago"
+    "agregadoHace": "Added {tiempo} ago",
+    "vacio": "No tables yet. Add the first one."
   },
   "cercanos": {
     "titulo": "Tables near you",
@@ -15,7 +21,8 @@
     "pedirUbicacion": "We need your location to show you the nearest foosball tables.",
     "activarUbicacion": "Enable location",
     "vacio": "We couldn't find any foosball tables near you.",
-    "estaA": "{distancia} away"
+    "estaA": "{distancia} away",
+    "verMapa": "See on the map"
   },
   "layout": {
     "fondoAlt": "Background"

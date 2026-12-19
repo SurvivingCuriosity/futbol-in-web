@@ -14,7 +14,17 @@
     "salir": "Log out",
     "misFutbolines": "Tables added",
     "sinFutbolines": "No tables added yet",
-    "imagenAlt": "Profile picture"
+    "imagenAlt": "Profile picture",
+    "cerrarSesion": "Log out",
+    "agregarPrimero": "Add a table",
+    "sinFutbolinesOtro": "No tables added yet.",
+    "futbolines": "Tables added",
+    "medallas": "Medals",
+    "datos": {
+      "futbolines": "{n, plural, one {Table} other {Tables}}",
+      "ciudades": "{n, plural, one {City} other {Cities}}",
+      "desde": "Since"
+    }
   },
   "editar": {
     "miPerfil": "My profile",

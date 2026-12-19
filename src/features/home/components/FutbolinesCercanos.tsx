@@ -1,118 +1,82 @@
 "use client";
 
-import { useRouter } from "@/src/i18n/navigation";
-import { TarjetaFutbolin } from "@/src/shared/components/TarjetaFutbolin/TarjetaFutbolin";
 import { useGetNearestFutbolines } from "@/src/features/home/hooks/useNearestFutbolines";
-import { CarruselFutbolinesSkeleton } from "@/src/shared/components/Skeleton";
 import { formatDistance } from "@/src/features/home/utils/formatDistance";
+import { Link, useRouter } from "@/src/i18n/navigation";
+import { CarruselFutbolinesSkeleton } from "@/src/shared/components/Skeleton";
+import { CELDA, REJILLA } from "@/src/shared/components/TarjetaFutbolin/rejilla";
+import { TarjetaFutbolin } from "@/src/shared/components/TarjetaFutbolin/TarjetaFutbolin";
 import { useLocale, useTranslations } from "next-intl";
+import { Aviso, Seccion } from "./Seccion";
 
-export const FutbolinesCercanos = ({ cantidad = 5 }: { cantidad?: number }) => {
+const boton = "inline-flex h-10 items-center rounded-full px-5 text-sm font-semibold outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98]";
+
+export const FutbolinesCercanos = ({ cantidad = 6 }: { cantidad?: number }) => {
   const router = useRouter();
   const t = useTranslations("home.cercanos");
   const locale = useLocale();
-  const {
-    nearestFutbolines,
-    distancesInMeters,
-    isLoading,
-    error,
-    permissionStatus,
-    requestLocation,
-  } = useGetNearestFutbolines(cantidad);
+  const { nearestFutbolines, distancesInMeters, isLoading, error, permissionStatus, requestLocation } =
+    useGetNearestFutbolines(cantidad);
 
-  const content = (() => {
-    if (permissionStatus === "denied") {
-      return (
-        <div className="flex flex-col items-center p-6 text-center gap-1">
-          <p className="text-neutral-300 font-medium">{t("ubicacionBloqueada")}</p>
-          <p className="text-sm text-neutral-500">
-            {t("ubicacionBloqueadaAyuda")}
-          </p>
-        </div>
-      );
-    }
-
-    if (permissionStatus === "unavailable") {
-      return (
-        <div className="flex flex-col items-center p-6 text-center gap-1">
-          <p className="text-neutral-300 font-medium">
-            {t("sinGeolocalizacion")}
-          </p>
-          <p className="text-sm text-neutral-500">
-            {t("sinGeolocalizacionAyuda")}
-          </p>
-        </div>
-      );
-    }
-
-    if (isLoading || permissionStatus === "unknown") {
-      return (
-        <CarruselFutbolinesSkeleton />
-      );
-    }
+  const contenido = (() => {
+    if (permissionStatus === "denied") return <Aviso titulo={t("ubicacionBloqueada")} texto={t("ubicacionBloqueadaAyuda")} />;
+    if (permissionStatus === "unavailable") return <Aviso titulo={t("sinGeolocalizacion")} texto={t("sinGeolocalizacionAyuda")} />;
+    if (isLoading || permissionStatus === "unknown") return <CarruselFutbolinesSkeleton />;
 
     if (error) {
       return (
-        <div className="flex flex-col items-center p-6 text-center gap-1">
-          <p className="text-neutral-300 font-medium">{t("errorTitulo")}</p>
-          <p className="text-sm text-neutral-500">
-            {t("errorUbicacion")}
-          </p>
-          <button
-            onClick={() => requestLocation?.()}
-            className="mt-3 px-4 py-2 text-sm bg-neutral-800 text-neutral-200 font-medium rounded-lg hover:bg-neutral-700 transition-colors"
-          >
-            {t("reintentar")}
-          </button>
-        </div>
+        <Aviso
+          titulo={t("errorTitulo")}
+          texto={t("errorUbicacion")}
+          accion={
+            <button onClick={() => requestLocation?.()} className={`${boton} bg-neutral-800 text-neutral-100 hover:bg-neutral-700`}>
+              {t("reintentar")}
+            </button>
+          }
+        />
       );
     }
 
     if (permissionStatus === "prompt") {
       return (
-        <div className="flex flex-col items-center p-6 text-center gap-2">
-          <p className="text-neutral-400">
-            {t("pedirUbicacion")}
-          </p>
-          <button
-            onClick={() => requestLocation?.()}
-            className="px-4 py-2 bg-primary text-black font-bold rounded-lg hover:bg-primary/90 active:scale-95 transition-all"
-          >
-            {t("activarUbicacion")}
-          </button>
-        </div>
+        <Aviso
+          texto={t("pedirUbicacion")}
+          accion={
+            <button onClick={() => requestLocation?.()} className={`${boton} bg-primary text-neutral-950 hover:bg-primary/90`}>
+              {t("activarUbicacion")}
+            </button>
+          }
+        />
       );
     }
 
-    if (!nearestFutbolines.length) {
-      return (
-        <p className="text-center p-6 text-neutral-500 text-sm">
-          {t("vacio")}
-        </p>
-      );
-    }
+    if (!nearestFutbolines.length) return <Aviso texto={t("vacio")} />;
 
     return (
-      <ul className="flex gap-2 items-center overflow-x-auto snap-x snap-mandatory pb-2">
+      <ul className={REJILLA}>
         {nearestFutbolines.map((f, index) => (
-          <div key={f.id} className="shrink-0 md:w-4/12 w-11/12 snap-center">
+          <li key={f.id} className={CELDA}>
             <TarjetaFutbolin
               futbolin={f}
               onClick={() => router.push(`/app/bar/${f.id}`)}
               bottomText={t("estaA", { distancia: formatDistance(distancesInMeters[index], locale) })}
             />
-          </div>
+          </li>
         ))}
       </ul>
     );
   })();
 
   return (
-    <div className="mb-4 md:mb-8 flex flex-col md:p-6 md:bg-neutral-900 md:rounded-2xl">
-      <h2 className="text-primary text-2xl font-bold mb-2">
-        {t("titulo")}
-      </h2>
-      {content}
-    </div>
+    <Seccion
+      titulo={t("titulo")}
+      enlace={
+        <Link href="/app/mapa" className="shrink-0 rounded text-sm font-semibold text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-primary">
+          {t("verMapa")}
+        </Link>
+      }
+    >
+      {contenido}
+    </Seccion>
   );
 };

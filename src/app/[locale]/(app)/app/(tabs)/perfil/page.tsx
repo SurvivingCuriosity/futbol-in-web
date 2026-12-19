@@ -18,29 +18,25 @@ export default function Perfil() {
 
   const { data: fullUser, isLoading, error, refetch } = useGetFullUser(user?.id || "");
 
-  if (loadingAuth || isLoading) return <PerfilSkeleton conBotones />;
+  if (loadingAuth || isLoading) return <PerfilSkeleton />;
 
   if (error || !fullUser)
     return <EstadoError mensaje={t("cargarTuPerfil")} onRetry={() => refetch()} />;
 
   return (
-    <>
-      {fullUser && fullUser?.user.status === UserStatus.MUST_CONFIRM_EMAIL && (
-        <div className="h-12 bg-red-500/20 w-full flex items-center px-4 border-b border-red-500">
-          <FontAwesomeIcon
-            icon={faExclamationCircle}
-            className="mr-2 text-red-500"
-          />
-          <p className="text-red-500">{tVerificar("aviso")}</p>
-          <Link
-            href={"/app/confirmar-email"}
-            className="ml-4 underline underline-offset-2"
-          >
+    <div className="flex h-full flex-col">
+      {fullUser.user.status === UserStatus.MUST_CONFIRM_EMAIL && (
+        <div role="alert" className="flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1 border-b border-red-500 bg-red-500/15 px-4 py-3 text-sm">
+          <p className="flex items-center gap-2 text-red-400">
+            <FontAwesomeIcon icon={faExclamationCircle} />
+            {tVerificar("aviso")}
+          </p>
+          <Link href="/app/confirmar-email" className="font-semibold underline underline-offset-4">
             {tVerificar("enlace")}
           </Link>
         </div>
       )}
       <MiPerfilPage user={fullUser as FullUser} />
-    </>
+    </div>
   );
 }

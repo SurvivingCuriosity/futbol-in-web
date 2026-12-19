@@ -1,3 +1,4 @@
+import { CELDA, REJILLA } from "./TarjetaFutbolin/rejilla";
 import { useTranslations } from "next-intl";
 import { cn } from "../utils/cn";
 
@@ -35,9 +36,9 @@ export function TarjetaFutbolinSkeleton({ conPie = false }: { conPie?: boolean }
 
 export function CarruselFutbolinesSkeleton() {
   return (
-    <Cargando className="flex gap-2 items-center overflow-hidden pb-2">
+    <Cargando className={cn(REJILLA, "overflow-hidden")}>
       {veces(3).map((i) => (
-        <div key={i} className="shrink-0 w-11/12 md:w-4/12">
+        <div key={i} className={CELDA}>
           <TarjetaFutbolinSkeleton conPie />
         </div>
       ))}
@@ -81,28 +82,31 @@ export function RankingSkeleton() {
   );
 }
 
-export function PerfilSkeleton({ conBotones = false }: { conBotones?: boolean }) {
+/** Misma forma que el perfil: la ficha y, al lado o debajo según el sitio, sus futbolines */
+export function PerfilSkeleton() {
   return (
-    <Cargando className="p-3 flex flex-col gap-2 h-full max-w-4xl mx-auto w-full">
-      <div className="flex items-center gap-4">
-        <Skeleton className="size-22 md:size-32 rounded-full shrink-0" />
-        <div className="space-y-2">
-          <Skeleton className="h-6 md:h-9 w-40" />
-          <Skeleton className="h-4 w-28" />
+    <Cargando className="@container h-full w-full overflow-hidden">
+      <div className="mx-auto grid max-w-6xl gap-8 px-4 pb-10 pt-6 @3xl:px-10 @3xl:pt-12 @4xl:grid-cols-[19rem_minmax(0,1fr)] @4xl:gap-14">
+        <div className="flex flex-col gap-6">
+          <div className="flex items-center gap-4 @4xl:flex-col @4xl:items-start @4xl:gap-5">
+            <Skeleton className="size-20 shrink-0 rounded-full @xl:size-24 @4xl:size-28" />
+            <div className="space-y-2">
+              <Skeleton className="h-7 w-40" />
+              <Skeleton className="h-4 w-28" />
+            </div>
+          </div>
+          <Skeleton className="h-[74px] rounded-2xl" />
+          <div className="flex gap-2">
+            {veces(3).map((i) => (
+              <Skeleton key={i} className="size-[50px] rounded-full" />
+            ))}
+          </div>
+        </div>
+        <div className="flex flex-col gap-4">
+          <Skeleton className="h-7 w-48" />
+          <ListaFutbolinesSkeleton n={3} />
         </div>
       </div>
-      <div className="flex gap-2 my-1">
-        {veces(3).map((i) => (
-          <Skeleton key={i} className="size-[50px] rounded-full" />
-        ))}
-      </div>
-      {conBotones && (
-        <div className="flex items-center gap-2 my-3">
-          <Skeleton className="h-9 w-32 rounded-xl" />
-          <Skeleton className="h-9 w-20 rounded-xl" />
-        </div>
-      )}
-      <ListaFutbolinesSkeleton n={3} />
     </Cargando>
   );
 }

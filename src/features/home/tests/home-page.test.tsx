@@ -36,6 +36,22 @@ describe("HomePage (usuario logeado)", () => {
     expect(screen.getByText(/futbolines cercanos/i)).toBeInTheDocument();
   });
 
+  it("saluda por el nombre y ofrece ir al mapa o añadir un futbolín", () => {
+    mockHooks();
+    render(<HomePage />);
+
+    expect(screen.getByRole("heading", { level: 1, name: "Hola, Johny Doe" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Abrir el mapa" })).toHaveAttribute("href", "/app/mapa");
+    expect(screen.getByRole("link", { name: "Añadir futbolín" })).toHaveAttribute("href", "/app/agregar");
+  });
+
+  it("sin futbolines recientes lo dice en vez de dejar un hueco", () => {
+    mockHooks();
+    render(<HomePage />);
+
+    expect(screen.getByText("Todavía no hay futbolines. Añade el primero.")).toBeInTheDocument();
+  });
+
   it("muestra loading en últimos futbolines", () => {
     mockHooks({ loadingUltimos: true });
     render(<HomePage />);

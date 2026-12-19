@@ -1,56 +1,88 @@
-import { TarjetaFutbolin } from "@/src/shared/components/TarjetaFutbolin/TarjetaFutbolin";
+import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { useGetUltimosFutbolines } from "@/src/features/home/hooks/useLatestFutbolines";
-import { timeAgo } from "@/src/shared/utils/timeAgo";
-import { useRouter } from "@/src/i18n/navigation";
+import { Link, useRouter } from "@/src/i18n/navigation";
 import { CarruselFutbolinesSkeleton } from "@/src/shared/components/Skeleton";
+import { CELDA, REJILLA } from "@/src/shared/components/TarjetaFutbolin/rejilla";
+import { TarjetaFutbolin } from "@/src/shared/components/TarjetaFutbolin/TarjetaFutbolin";
+import { timeAgo } from "@/src/shared/utils/timeAgo";
+import { faMap, faPlus } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useLocale, useTranslations } from "next-intl";
 import { EntradaTorneos } from "@/src/features/torneos/components/TarjetaTorneos";
 import { AvisoInvitaciones } from "@/src/features/equipos/InvitacionesEquipo";
 import { AvisosTorneo } from "@/src/features/torneos/partido/AvisosTorneo";
 import { RankingInicio } from "@/src/features/ranking/components/RankingInicio";
 import { FutbolinesCercanos } from "./FutbolinesCercanos";
-import { useLocale, useTranslations } from "next-intl";
+import { Aviso, Seccion } from "./Seccion";
+
+/** Seis llenan la rejilla tanto a dos como a tres columnas */
+const CUANTOS = 6;
+
+const boton =
+  "inline-flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-5 text-[15px] font-semibold outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 active:scale-[0.98] @xl:flex-none";
 
 export const HomePage = () => {
   const router = useRouter();
-  const t = useTranslations("home.ultimos");
+  const t = useTranslations("home");
   const locale = useLocale();
-
-  const {
-    ultimosFutbolines,
-    isLoading: isLoadingUltimos,
-  } = useGetUltimosFutbolines(5);
+  const { user } = useAuth();
+  const { ultimosFutbolines, isLoading } = useGetUltimosFutbolines(CUANTOS);
 
   return (
-    <div className="p-3 md:p-6 max-w-4xl mx-auto">
-      <AvisosTorneo />
-      <AvisoInvitaciones />
-      <EntradaTorneos />
-      <div className="mb-4 md:mb-8 flex flex-col md:p-6 md:bg-neutral-900 md:rounded-2xl">
-        <h2 className="text-primary text-2xl font-bold mb-2">
-          {t("titulo")}
-        </h2>
-        {isLoadingUltimos ? (
-          <CarruselFutbolinesSkeleton />
-        ) : (
-          <ul className="flex gap-2 items-center overflow-x-auto snap-x snap-mandatory pb-2">
-            {ultimosFutbolines.map((f) => (
-              <div
-                key={f.id}
-                className="shrink-0 w-11/12 md:w-4/12 snap-center"
-              >
-                <TarjetaFutbolin
-                  futbolin={f}
-                  onClick={() => router.push(`/app/bar/${f.id}`)}
-                  bottomText={t("agregadoHace", { tiempo: timeAgo(new Date(f.createdAt), locale) })}
-                />
-              </div>
-            ))}
-          </ul>
-        )}
-      </div>
+    // El contenido se mide contra este hueco, no contra la ventana: el menú lateral se pliega
+    <div className="@container h-full overflow-y-auto">
+      <div className="mx-auto flex max-w-6xl flex-col gap-10 px-4 pb-10 pt-6 @3xl:gap-14 @3xl:px-10 @3xl:pt-12">
+        <header className="flex flex-col gap-6 @3xl:flex-row @3xl:items-end @3xl:justify-between">
+          <div className="min-w-0">
+            <h1 className="text-balance text-3xl font-black leading-tight tracking-tight text-white @3xl:text-5xl">
+              {user?.name ? t("saludo", { nombre: user.name }) : t("saludoSinNombre")}
+            </h1>
+            <p className="mt-2 max-w-prose text-neutral-400 @3xl:text-lg">{t("entrada")}</p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Link href="/app/mapa" className={`${boton} bg-primary text-neutral-950 hover:bg-primary/90`}>
+              <FontAwesomeIcon icon={faMap} />
+              {t("abrirMapa")}
+            </Link>
+            <Link href="/app/agregar" className={`${boton} border border-neutral-700 text-white hover:border-neutral-500 hover:bg-neutral-900`}>
+              <FontAwesomeIcon icon={faPlus} />
+              {t("agregar")}
+            </Link>
+          </div>
+        </header>
 
-      <FutbolinesCercanos cantidad={5} />
-      <RankingInicio />
+        {/* Lo que pide atención ahora mismo (un partido, una invitación, un torneo en juego); vacío no ocupa sitio */}
+        <div className="flex flex-col gap-3 empty:hidden *:mb-0!">
+          <AvisosTorneo />
+          <AvisoInvitaciones />
+          <EntradaTorneos />
+        </div>
+
+        {/* Primero lo que sirve para ir a jugar ya; después, lo nuevo */}
+        <FutbolinesCercanos cantidad={CUANTOS} />
+
+        <Seccion titulo={t("ultimos.titulo")}>
+          {isLoading ? (
+            <CarruselFutbolinesSkeleton />
+          ) : ultimosFutbolines.length ? (
+            <ul className={REJILLA}>
+              {ultimosFutbolines.map((f) => (
+                <li key={f.id} className={CELDA}>
+                  <TarjetaFutbolin
+                    futbolin={f}
+                    onClick={() => router.push(`/app/bar/${f.id}`)}
+                    bottomText={t("ultimos.agregadoHace", { tiempo: timeAgo(new Date(f.createdAt), locale) })}
+                  />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <Aviso texto={t("ultimos.vacio")} />
+          )}
+        </Seccion>
+
+        <RankingInicio />
+      </div>
     </div>
   );
 };
