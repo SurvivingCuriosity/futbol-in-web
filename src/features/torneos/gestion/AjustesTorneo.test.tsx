@@ -29,6 +29,46 @@ describe("AjustesTorneo", () => {
   });
   afterEach(() => vi.unstubAllGlobals());
 
+  describe("zona de peligro", () => {
+    it("eliminar pide confirmación; al decir que no, no borra nada", async () => {
+      render(<AjustesTorneo torneo={torneo()} />);
+      await userEvent.click(seccion("Zona de peligro").getByRole("button", { name: "Eliminar torneo" }));
+      const dialogo = within(screen.getByRole("dialog", { name: "¿Eliminar «Torneo del Bar Pepe»?" }));
+      await userEvent.click(dialogo.getByRole("button", { name: "No" }));
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it("al confirmar borra el torneo", async () => {
+      render(<AjustesTorneo torneo={torneo()} />);
+      await userEvent.click(seccion("Zona de peligro").getByRole("button", { name: "Eliminar torneo" }));
+      await userEvent.click(screen.getByRole("button", { name: "Sí, eliminar" }));
+      const [url, o] = fetchMock.mock.calls[0];
+      expect(url).toMatch(/\/torneos\/t1$/);
+      expect(o.method).toBe("DELETE");
+    });
+
+    it("si la API se niega, el motivo sale en el diálogo y sigue abierto", async () => {
+      fetchMock.mockImplementation(async () => new Response(JSON.stringify({ message: "Un torneo ya sorteado no se puede borrar" }), { status: 409 }));
+      render(<AjustesTorneo torneo={torneo()} />);
+      await userEvent.click(seccion("Zona de peligro").getByRole("button", { name: "Eliminar torneo" }));
+      await userEvent.click(screen.getByRole("button", { name: "Sí, eliminar" }));
+      expect(await screen.findByRole("alert")).toBeInTheDocument();
+      expect(screen.getByRole("dialog")).toBeInTheDocument();
+    });
+
+    it("ya sorteado, el botón sale apagado y se explica por qué", () => {
+      render(<AjustesTorneo torneo={torneo({ estado: "en_curso" })} />);
+      expect(seccion("Zona de peligro").getByRole("button", { name: "Eliminar torneo" })).toBeDisabled();
+      expect(seccion("Zona de peligro").getByText(/ya sorteado no se puede eliminar/)).toBeInTheDocument();
+    });
+
+    it("solo la ve quien creó el torneo", () => {
+      render(<AjustesTorneo torneo={torneo({ miRol: "organizador" })} />);
+      expect(screen.queryByRole("region", { name: "Zona de peligro" })).not.toBeInTheDocument();
+    });
+  });
+
   describe("cómo se apunta la gente", () => {
     const formas = () => within(seccion("Inscripción").getByRole("group", { name: "¿Cómo se apunta la gente?" }));
 

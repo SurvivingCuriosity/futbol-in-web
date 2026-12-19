@@ -479,6 +479,14 @@
     }
   },
   "ajustes": {
+    "peligro": "Danger zone",
+    "eliminar": "Delete tournament",
+    "eliminarAyuda": "Deletes the tournament and all its sign-ups. This can't be undone.",
+    "eliminarSorteado": "A tournament that has been drawn can't be deleted. If nothing has been played yet, undo the draw first.",
+    "eliminarTitulo": "Delete “{nombre}”?",
+    "eliminarTexto": "The tournament and all its signed-up pairs are deleted. This can't be undone.",
+    "siEliminar": "Yes, delete",
+    "noEliminar": "No",
     "cartel": "Poster",
     "cartelAyuda": "The tournament's cover photo. Anyone who opens the tournament sees it.",
     "subirCartel": "Upload poster",

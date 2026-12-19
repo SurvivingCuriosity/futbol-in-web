@@ -479,6 +479,14 @@
     }
   },
   "ajustes": {
+    "peligro": "Zona de peligro",
+    "eliminar": "Eliminar torneo",
+    "eliminarAyuda": "Borra el torneo y todas sus inscripciones. No se puede deshacer.",
+    "eliminarSorteado": "Un torneo ya sorteado no se puede eliminar. Si aún no se ha jugado nada, deshaz antes el sorteo.",
+    "eliminarTitulo": "¿Eliminar «{nombre}»?",
+    "eliminarTexto": "Se borra el torneo con todas sus parejas apuntadas. No se puede deshacer.",
+    "siEliminar": "Sí, eliminar",
+    "noEliminar": "No",
     "cartel": "Cartel",
     "cartelAyuda": "La foto de portada del torneo. La ve cualquiera que abra el torneo.",
     "subirCartel": "Subir cartel",

@@ -4,13 +4,14 @@ import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { API_URL } from "@/src/config";
 import { queryClient } from "@/src/shared/client/queryClient";
 import { cn } from "@/src/shared/utils/cn";
+import { useRouter } from "@/src/i18n/navigation";
 import { BuscadorJugador, Jugador } from "@/src/features/equipos/BuscadorJugador";
 import { Check, Copy, ImagePlus, Trash2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { QRCodeSVG } from "qrcode.react";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/src/shared/components/ui/dialog";
-import { CLASE_DIALOGO } from "../components/DialogoConfirmar";
+import { CLASE_DIALOGO, DialogoConfirmar } from "../components/DialogoConfirmar";
 import { CamposFormato, CamposParejas } from "../crear/CamposFormato";
 import { CamposInscripcion } from "../crear/CamposInscripcion";
 import { ajustar, Borrador, BORRADOR_INICIAL, borradorDeCategoria, categoriaDe, LIMITES } from "../crear/formulario";
@@ -18,7 +19,7 @@ import { TorneoDTO } from "../types";
 import { DeshacerSorteo } from "./DeshacerSorteo";
 import { enlaceTorneo } from "./enlaces";
 import { QrInscripcion } from "./QrInscripcion";
-import { useAccion } from "./useAccion";
+import { useAccion, useCambios } from "./useAccion";
 
 const bloque = "rounded-2xl border border-neutral-800 bg-neutral-900/50 p-4";
 const campo = "h-12 w-full rounded-xl border border-neutral-700 bg-neutral-900 px-4 text-base text-neutral-50 placeholder:text-neutral-500 focus:border-accent focus:outline-none";
@@ -249,6 +250,8 @@ export function AjustesTorneo({ torneo }: { torneo: TorneoDTO }) {
           )}
         </section>
       )}
+
+      {torneo.miRol === "creador" && <Eliminar torneo={torneo} />}
     </div>
   );
 }
@@ -306,6 +309,41 @@ function Colaboradores({ torneo }: { torneo: TorneoDTO }) {
         </form>
       )}
       {fallo && <p role="alert" className="mt-2 text-sm text-red-400">{fallo}</p>}
+    </section>
+  );
+}
+
+/** Zona de peligro: borrar el torneo entero. La API solo lo permite a quien lo creó y antes del sorteo. */
+function Eliminar({ torneo }: { torneo: TorneoDTO }) {
+  const t = useTranslations("torneos.ajustes");
+  const router = useRouter();
+  const { hacer, ocupado, fallo, limpiarFallo } = useCambios(`/torneos/${torneo.id}`, [["torneos-mios"], ["torneos-publicos"]], useTranslations("torneos.gestion")("errorGenerico"));
+  const [preguntando, setPreguntando] = useState(false);
+  const sePuede = torneo.estado === "inscripcion";
+  return (
+    <section aria-labelledby="ajustes-peligro" className="rounded-2xl border border-red-500/40 bg-red-500/5 p-4">
+      <h2 id="ajustes-peligro" className="font-bold text-red-300">{t("peligro")}</h2>
+      <p className="mt-1 text-sm text-neutral-400">{t(sePuede ? "eliminarAyuda" : "eliminarSorteado")}</p>
+      <button type="button" disabled={!sePuede} onClick={() => setPreguntando(true)} className="mt-3 flex h-11 cursor-pointer items-center gap-2 rounded-xl bg-red-600 px-5 font-semibold text-white hover:bg-red-500 disabled:cursor-not-allowed disabled:opacity-40">
+        <Trash2 aria-hidden="true" className="size-5" />
+        {t("eliminar")}
+      </button>
+      {preguntando && (
+        <DialogoConfirmar
+          titulo={t("eliminarTitulo", { nombre: torneo.nombre })}
+          texto={t("eliminarTexto")}
+          confirmar={t("siEliminar")}
+          cancelar={t("noEliminar")}
+          ocupado={ocupado}
+          fallo={fallo}
+          // Primero se sale: la pantalla del torneo dejaría de encontrarlo al refrescarse
+          onConfirmar={async () => (await hacer("", { method: "DELETE" })) && router.replace("/app/torneos")}
+          onCerrar={() => {
+            limpiarFallo();
+            setPreguntando(false);
+          }}
+        />
+      )}
     </section>
   );
 }
