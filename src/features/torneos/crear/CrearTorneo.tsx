@@ -30,9 +30,9 @@ const campo =
   "h-12 w-full rounded-xl border border-neutral-700 bg-neutral-900 px-4 text-base text-neutral-50 placeholder:text-neutral-500 focus:border-accent focus:outline-none";
 const etiqueta = "mb-1.5 block text-sm font-medium text-neutral-300";
 const titulo = "mb-3 text-lg font-bold";
-// Los botones van siempre abajo (mt-auto) y no se mueven al bajar por un paso largo (sticky). En el móvil quedan por encima del
-// menú inferior, que tapa los últimos 5rem de la página (el pb-20 de la ruta).
-const pie = "sticky bottom-20 z-10 -mx-3 -mb-3 mt-auto flex gap-3 border-t border-neutral-800 bg-neutral-950 p-3 md:bottom-0 md:-mx-6 md:-mb-6 md:px-6";
+// Los botones van siempre abajo (mt-auto) y no se mueven al bajar por un paso largo (sticky). El menú inferior del móvil
+// va fuera de la pantalla que se desplaza, así que "abajo" ya es justo encima de él.
+const pie = "sticky bottom-0 z-10 -mx-3 -mb-3 mt-auto flex gap-3 border-t border-neutral-800 bg-neutral-950 p-3 md:-mx-6 md:-mb-6 md:px-6";
 
 /**
  * Crear un torneo, paso a paso: un bloque de decisiones cada vez y un resumen
