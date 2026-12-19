@@ -413,6 +413,7 @@
     "enviar": "Send result",
     "guardar": "Save result",
     "corregir": "Correct result",
+    "gruposCerrados": "The bracket is already open: group results can no longer be changed.",
     "cerrar": "Close",
     "enviarAyuda": "Your opponent will have to confirm it.",
     "errorGoles": "Each game is won by whoever reaches {goles} goals.",

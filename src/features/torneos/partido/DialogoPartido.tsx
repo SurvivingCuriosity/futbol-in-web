@@ -36,6 +36,8 @@ export function DialogoPartido({ torneo, partido, onCerrar }: Props) {
   const juega = !!torneo.miParejaId && [partido.parejaA, partido.parejaB].includes(torneo.miParejaId);
   const completo = !!A && !!B;
   const terminado = partido.estado === "finalizado";
+  // Con el cuadro abierto los grupos ya no se tocan: el cuadro salió de su clasificación
+  const gruposCerrados = partido.fase === "grupos" && categoria.fase !== "grupos";
   const [corrigiendo, setCorrigiendo] = useState(false);
   const [ausente, setAusente] = useState<ParejaDTO | null>(null);
   const [aviso, setAviso] = useState<"goles" | "faltan" | null>(null);
@@ -150,6 +152,7 @@ export function DialogoPartido({ torneo, partido, onCerrar }: Props) {
               </table>
             )}
             {fallo && <p role="alert" className="text-sm text-red-400">{fallo}</p>}
+            {arbitra && terminado && gruposCerrados && <p className="text-sm text-neutral-400">{t("gruposCerrados")}</p>}
             <div className="flex gap-3">
               {rival ? (
                 <>
@@ -159,7 +162,7 @@ export function DialogoPartido({ torneo, partido, onCerrar }: Props) {
               ) : (
                 <>
                   <button type="button" onClick={onCerrar} className={secundario}>{t("cerrar")}</button>
-                  {arbitra && terminado && completo && (
+                  {arbitra && terminado && completo && !gruposCerrados && (
                     <button type="button" onClick={() => setCorrigiendo(true)} className={cn(secundario, "border-accent text-accent hover:bg-accent/10")}>{t("corregir")}</button>
                   )}
                 </>

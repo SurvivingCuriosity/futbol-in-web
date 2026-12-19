@@ -164,6 +164,13 @@ describe("DialogoPartido", () => {
       expect(goles(d, 1, "Doble Pared")).toHaveValue(3);
     });
 
+    it("un partido de grupos ya no se corrige con el cuadro abierto, y se dice por qué", () => {
+      const jugado = { estado: "finalizado" as const, juegos: [{ a: 7, b: 3 }], ganador: "p1", fase: "grupos" as const };
+      const d = pintar(partido(jugado), ORGA);
+      expect(d.queryByRole("button", { name: "Corregir resultado" })).not.toBeInTheDocument();
+      expect(d.getByText("El cuadro ya está abierto: los resultados de grupos no se pueden cambiar.")).toBeInTheDocument();
+    });
+
     it("si la API no acepta el resultado, enseña el motivo y no cierra", async () => {
       fetchMock.mockResolvedValue(new Response(JSON.stringify({ message: "El partido siguiente ya ha empezado: no se puede corregir" }), { status: 409 }));
       const d = pintar(partido(), ORGA);

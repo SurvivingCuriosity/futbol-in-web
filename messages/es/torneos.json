@@ -413,6 +413,7 @@
     "enviar": "Enviar resultado",
     "guardar": "Guardar resultado",
     "corregir": "Corregir resultado",
+    "gruposCerrados": "El cuadro ya está abierto: los resultados de grupos no se pueden cambiar.",
     "cerrar": "Cerrar",
     "enviarAyuda": "Tu rival tendrá que confirmarlo.",
     "errorGoles": "Cada juego lo gana quien llega a {goles} goles.",
