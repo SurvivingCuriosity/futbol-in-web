@@ -18,13 +18,7 @@
     "cerrarSesion": "Cerrar sesión",
     "agregarPrimero": "Añadir un futbolín",
     "sinFutbolinesOtro": "Aún no ha añadido ningún futbolín.",
-    "futbolines": "Futbolines añadidos",
-    "medallas": "Medallas",
-    "datos": {
-      "futbolines": "{n, plural, one {Futbolín} other {Futbolines}}",
-      "ciudades": "{n, plural, one {Ciudad} other {Ciudades}}",
-      "desde": "Desde"
-    }
+    "futbolines": "Futbolines añadidos"
   },
   "editar": {
     "miPerfil": "Mi perfil",

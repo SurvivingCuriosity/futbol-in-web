@@ -27,21 +27,19 @@ export const MiPerfilPage = ({ user }: { user: FullUser }) => {
         </>
       }
       acciones={
-        <div className="flex flex-col gap-3">
-          <Button asChild variant="outline" className="h-11 rounded-full px-8 @xl:self-start @4xl:self-stretch border-neutral-700 bg-transparent text-[15px] font-semibold text-white hover:border-neutral-500 hover:bg-neutral-900 hover:text-white dark:border-neutral-700 dark:bg-transparent dark:hover:bg-neutral-900">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
+          <Button asChild variant="outline" className="h-11 flex-1 rounded-full border-neutral-700 bg-transparent px-8 text-[15px] font-semibold text-white hover:border-neutral-500 hover:bg-neutral-900 hover:text-white @xl:flex-none dark:border-neutral-700 dark:bg-transparent dark:hover:bg-neutral-900">
             <Link href="/app/perfil/editar">{t("perfil.editarPerfil")}</Link>
           </Button>
-          <div className="flex items-center justify-between">
-            <SelectorIdioma />
-            {/* En pantallas anchas cerrar sesión está en el menú lateral */}
-            <button
-              type="button"
-              onClick={() => setSaliendo(true)}
-              className="rounded-full px-3 py-2 text-sm font-semibold text-red-400 outline-none hover:bg-red-500/10 focus-visible:ring-2 focus-visible:ring-red-400 md:hidden"
-            >
-              {t("perfil.cerrarSesion")}
-            </button>
-          </div>
+          <SelectorIdioma />
+          {/* En pantallas anchas cerrar sesión está en el menú lateral */}
+          <button
+            type="button"
+            onClick={() => setSaliendo(true)}
+            className="ml-auto rounded-full px-3 py-2 text-sm font-semibold text-red-400 outline-none hover:bg-red-500/10 focus-visible:ring-2 focus-visible:ring-red-400 md:hidden"
+          >
+            {t("perfil.cerrarSesion")}
+          </button>
           {saliendo && <ConfirmarSalir onCerrar={() => setSaliendo(false)} />}
         </div>
       }
