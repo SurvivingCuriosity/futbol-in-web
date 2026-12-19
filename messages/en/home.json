@@ -1,9 +1,6 @@
 {
   "saludo": "Hi, {nombre}",
   "saludoSinNombre": "Hi",
-  "entrada": "Find somewhere to play near you, or add the table that is missing from the map.",
-  "abrirMapa": "Open the map",
-  "agregar": "Add a table",
   "ultimos": {
     "titulo": "Latest tables",
     "agregadoHace": "Added {tiempo} ago",

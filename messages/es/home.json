@@ -1,9 +1,6 @@
 {
   "saludo": "Hola, {nombre}",
   "saludoSinNombre": "Hola",
-  "entrada": "Busca dónde jugar cerca de ti o añade al mapa el futbolín que falta.",
-  "abrirMapa": "Abrir el mapa",
-  "agregar": "Añadir futbolín",
   "ultimos": {
     "titulo": "Últimos futbolines",
     "agregadoHace": "Agregado hace {tiempo}",
