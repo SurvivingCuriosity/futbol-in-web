@@ -532,6 +532,7 @@
     "atencion": "Necesita tu atención",
     "tarde": "Mesa {mesa}: {partido} lleva {min} min llamado",
     "disputa": "{partido}: resultado en disputa",
+    "yaJuegan": "Ya juegan",
     "resolver": "Resolver",
     "ver": "Ver",
     "cola": "En cola ({n})",

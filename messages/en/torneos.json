@@ -532,6 +532,7 @@
     "atencion": "Needs your attention",
     "tarde": "Table {mesa}: {partido} was called {min} min ago",
     "disputa": "{partido}: result in dispute",
+    "yaJuegan": "They are playing",
     "resolver": "Settle",
     "ver": "See",
     "cola": "In the queue ({n})",

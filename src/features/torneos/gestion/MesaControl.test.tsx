@@ -71,6 +71,19 @@ describe("MesaControl", () => {
       expect(avisos.getByText("Mesa 1: Los Zurdos contra Doble Pared lleva 6 min llamado")).toBeInTheDocument();
     });
 
+    it("si ya están jugando se marca desde el aviso, y un partido en juego no avisa por mucho que dure", async () => {
+      pintar(torneo([partido("m1", "p1", "p2", { estado: "llamado", mesa: 1, llamadoEn: hace(8) })]));
+      await userEvent.click(screen.getByRole("button", { name: "Ya juegan" }));
+      expect(fetchMock.mock.calls[0][0]).toMatch(/\/torneos\/t1\/partidos\/m1\/empezar$/);
+      expect(fetchMock.mock.calls[0][1]).toMatchObject({ method: "POST" });
+    });
+
+    it("un partido en juego no pide atención y su mesa dice que se está jugando", () => {
+      pintar(torneo([partido("m1", "p1", "p2", { estado: "en_juego", mesa: 1, llamadoEn: hace(25) })]));
+      expect(screen.queryByRole("region", { name: "Necesita tu atención" })).not.toBeInTheDocument();
+      expect(mesa(1).getByText("Jugando")).toBeInTheDocument();
+    });
+
     it("avisa de los resultados en disputa y lleva a resolverlos", async () => {
       const disputa = partido("m1", "p1", "p2", { estado: "disputa", juegos: [{ a: 7, b: 3 }] });
       pintar(torneo([disputa]));

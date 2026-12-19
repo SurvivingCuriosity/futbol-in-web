@@ -72,6 +72,12 @@ export function MesaControl({ torneo, onPartido, ahora: fija }: Props) {
                 <span className="min-w-0 flex-1 basis-48 text-sm">
                   {p.estado === "disputa" ? t("disputa", { partido: titulo(p) }) : t("tarde", { mesa: p.mesa ?? 0, partido: titulo(p), min: minutos(p) })}
                 </span>
+                {/* Si ya están jugando se dice aquí y deja de avisar: quedan solo las llamadas a las que nadie ha acudido */}
+                {p.estado === "llamado" && (
+                  <button type="button" disabled={ocupado} onClick={() => hacer(`/partidos/${p.id}/empezar`, { method: "POST" })} className={cn(boton, "disabled:opacity-60")}>
+                    {t("yaJuegan")}
+                  </button>
+                )}
                 <button type="button" onClick={() => onPartido(p)} className={boton}>{t(p.estado === "disputa" ? "resolver" : "ver")}</button>
               </li>
             ))}
