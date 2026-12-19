@@ -20,6 +20,10 @@
     "en": "English"
   },
   "bottomNav": {
+    "menu": "Menú principal",
+    "plegar": "Plegar menú",
+    "abrir": "Abrir menú",
+    "salir": "Cerrar sesión",
     "inicio": "Inicio",
     "mapa": "Mapa",
     "agregar": "Agregar",
