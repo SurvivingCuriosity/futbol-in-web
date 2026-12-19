@@ -60,12 +60,23 @@ describe("MisTorneos", () => {
       expect(screen.queryByRole("button", { name: "Cerca de ti" })).not.toBeInTheDocument();
     });
 
+    it("sin zona puesta lo dice y lleva a elegirla; con zona, la lista se titula «cerca de ti»", () => {
+      const { unmount } = render(<MisTorneos mios={[]} zona={null} />);
+      expect(screen.getByText("No tienes configurada tu zona de juego")).toBeInTheDocument();
+      expect(screen.getByRole("link", { name: "Elegir zona de juego" })).toHaveAttribute("href", "/app/perfil/zona");
+      unmount();
+
+      render(<MisTorneos mios={[]} zona={ZONA} />);
+      expect(screen.getByRole("heading", { name: "Torneos abiertos cerca de ti" })).toBeInTheDocument();
+      expect(screen.queryByText("No tienes configurada tu zona de juego")).not.toBeInTheDocument();
+    });
+
     it("con zona enseña solo los de cerca, dice cuál es y deja cambiarla", () => {
       api.cerca = [torneo("t1", "Charro")];
       api.todos = [torneo("t1", "Charro"), torneo("t2", "Lucense")];
       render(<MisTorneos mios={[]} zona={ZONA} />);
       expect(api.pedido).toHaveBeenLastCalledWith({ zona: ZONA });
-      expect(seccion("Torneos abiertos").queryByRole("link", { name: /Lucense/ })).not.toBeInTheDocument();
+      expect(seccion("Torneos abiertos cerca de ti").queryByRole("link", { name: /Lucense/ })).not.toBeInTheDocument();
       expect(screen.getByText(/A menos de 15 km de Salamanca\./)).toBeInTheDocument();
       expect(screen.getByRole("link", { name: "Cambiar zona" })).toHaveAttribute("href", "/app/perfil/zona");
     });
@@ -75,7 +86,7 @@ describe("MisTorneos", () => {
       api.todos = [torneo("t1", "Charro"), torneo("t2", "Lucense")];
       render(<MisTorneos mios={[]} zona={ZONA} />);
       await userEvent.click(screen.getByRole("button", { name: "Toda España" }));
-      expect(seccion("Torneos abiertos").getByRole("link", { name: /Lucense/ })).toBeInTheDocument();
+      expect(seccion("Torneos abiertos cerca de ti").getByRole("link", { name: /Lucense/ })).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Toda España" })).toHaveAttribute("aria-pressed", "true");
     });
 
@@ -84,7 +95,7 @@ describe("MisTorneos", () => {
       render(<MisTorneos mios={[]} zona={ZONA} />);
       expect(screen.getByText("Ahora mismo no hay torneos abiertos en tu zona.")).toBeInTheDocument();
       await userEvent.click(screen.getByRole("button", { name: "Ver los de toda España" }));
-      expect(seccion("Torneos abiertos").getByRole("link", { name: /Lucense/ })).toBeInTheDocument();
+      expect(seccion("Torneos abiertos cerca de ti").getByRole("link", { name: /Lucense/ })).toBeInTheDocument();
     });
 
     it("buscar es siempre en toda España, aunque tenga zona", async () => {

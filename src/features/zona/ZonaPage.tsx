@@ -1,7 +1,7 @@
 "use client";
 
 import { useAuth } from "@/src/features/auth/context/AuthContext";
-import { Link } from "@/src/i18n/navigation";
+import { useRouter } from "@/src/i18n/navigation";
 import { EstadoError } from "@/src/shared/components/EstadoError";
 import { SelectorMunicipio } from "@/src/shared/components/SelectorMunicipio/SelectorMunicipio";
 import { cn } from "@/src/shared/utils/cn";
@@ -138,14 +138,20 @@ export function FormularioZona({ me, token }: { me: Me; token: string }) {
 export function ZonaPage() {
   const t = useTranslations("zona");
   const { token, loading } = useAuth();
+  const router = useRouter();
   const { data: me, error, refetch } = useMe(token);
   return (
     <div className="h-svh overflow-y-auto pb-20 md:pb-0">
       <div className="mx-auto w-full max-w-3xl px-3 md:px-6">
-        <Link href="/app/perfil" className="flex h-11 items-center gap-2 text-sm font-semibold text-accent">
+        {/* Se llega desde el perfil, torneos o el aviso de arriba: se vuelve a donde se estaba. Abierta directamente, al perfil. */}
+        <button
+          type="button"
+          onClick={() => (window.history.length > 1 ? router.back() : router.replace("/app/perfil"))}
+          className="flex h-11 cursor-pointer items-center gap-2 rounded text-sm font-semibold text-accent outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        >
           <ArrowLeft aria-hidden="true" className="size-5" />
           {t("volver")}
-        </Link>
+        </button>
         {error ? (
           <EstadoError mensaje={t("errorCargar")} onRetry={() => refetch()} />
         ) : loading || !me || !token ? (

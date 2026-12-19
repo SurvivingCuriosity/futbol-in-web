@@ -141,6 +141,10 @@
     "tuyos": "Your tournaments",
     "sinTuyos": "You're not in any yet. When you sign up for one or run one, it will show up here.",
     "abiertos": "Open tournaments",
+    "abiertosCerca": "Open tournaments near you",
+    "sinZonaTitulo": "You haven't set your play zone",
+    "sinZonaTexto": "Set it to see the tournaments played near you. Until then we show those from all of Spain.",
+    "sinZonaBoton": "Set play zone",
     "cargando": "Looking for tournaments…",
     "error": "We couldn't load the tournaments.",
     "crear": "Create tournament"

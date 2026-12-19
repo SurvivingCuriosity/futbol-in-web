@@ -3,7 +3,7 @@
 import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { EstadoError } from "@/src/shared/components/EstadoError";
 import { Link } from "@/src/i18n/navigation";
-import { Plus } from "lucide-react";
+import { MapPin, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMe, Zona } from "@/src/features/zona/hooks";
 import { useMisTorneos } from "../hooks/useTorneo";
@@ -40,7 +40,25 @@ export function MisTorneos({ mios, zona }: Props) {
       </section>
 
       <section aria-labelledby="torneos-abiertos">
-        <h2 id="torneos-abiertos" className={titulo}>{t("abiertos")}</h2>
+        <h2 id="torneos-abiertos" className={titulo}>{t(zona ? "abiertosCerca" : "abiertos")}</h2>
+        {/* null = sabemos que no la ha puesto; sin dato (undefined) no se le pide nada */}
+        {zona === null && (
+          <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-accent bg-black p-4 md:flex-row md:items-center md:justify-between md:p-5">
+            <div className="flex items-start gap-3">
+              <MapPin aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-accent" />
+              <div>
+                <p className="font-semibold text-white">{t("sinZonaTitulo")}</p>
+                <p className="text-sm text-neutral-400">{t("sinZonaTexto")}</p>
+              </div>
+            </div>
+            <Link
+              href="/app/perfil/zona"
+              className="flex h-11 shrink-0 items-center justify-center rounded-xl bg-accent px-5 font-semibold text-accent-foreground hover:bg-accent/90"
+            >
+              {t("sinZonaBoton")}
+            </Link>
+          </div>
+        )}
         <TorneosAbiertos base="/app/torneos" zona={zona} ocultar={mios.map((m) => m.id)} />
       </section>
     </div>
@@ -57,5 +75,5 @@ export function MisTorneosRuta() {
   }
   if (!mios.data) return <EstadoError mensaje={t("error")} onRetry={() => mios.refetch()} />;
   // Si no llegan mis datos se enseñan todos los torneos: la zona solo afina la lista
-  return <MisTorneos mios={mios.data} zona={me.data?.zona} />;
+  return <MisTorneos mios={mios.data} zona={me.data ? (me.data.zona ?? null) : undefined} />;
 }

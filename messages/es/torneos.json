@@ -141,6 +141,10 @@
     "tuyos": "Tus torneos",
     "sinTuyos": "Todavía no estás en ninguno. Cuando te apuntes a uno o lo organices, saldrá aquí.",
     "abiertos": "Torneos abiertos",
+    "abiertosCerca": "Torneos abiertos cerca de ti",
+    "sinZonaTitulo": "No tienes configurada tu zona de juego",
+    "sinZonaTexto": "Elígela para ver los torneos que se juegan cerca de ti. Mientras tanto te enseñamos los de toda España.",
+    "sinZonaBoton": "Elegir zona de juego",
     "cargando": "Buscando torneos…",
     "error": "No hemos podido cargar los torneos.",
     "crear": "Crear torneo"

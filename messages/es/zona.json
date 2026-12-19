@@ -1,7 +1,7 @@
 {
   "titulo": "Tu zona de juego",
   "explicacion": "Te enseñamos los torneos que se juegan dentro de tu zona. Los demás siguen a un toque, en «Toda España».",
-  "volver": "Volver al perfil",
+  "volver": "Volver",
   "cargando": "Cargando tu zona",
   "errorCargar": "No hemos podido cargar tu zona.",
   "donde": "¿Dónde juegas?",

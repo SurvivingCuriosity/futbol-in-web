@@ -1,7 +1,7 @@
 {
   "titulo": "Your play zone",
   "explicacion": "We show you the tournaments played inside your zone. The rest are one tap away, under “All of Spain”.",
-  "volver": "Back to profile",
+  "volver": "Back",
   "cargando": "Loading your zone",
   "errorCargar": "We couldn't load your zone.",
   "donde": "Where do you play?",
