@@ -12,9 +12,12 @@ import { useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/src/shared/components/ui/dialog";
 import { CLASE_DIALOGO } from "../components/DialogoConfirmar";
 import { CamposFormato, CamposParejas } from "../crear/CamposFormato";
+import { CamposInscripcion } from "../crear/CamposInscripcion";
 import { ajustar, Borrador, BORRADOR_INICIAL, borradorDeCategoria, categoriaDe, LIMITES } from "../crear/formulario";
 import { TorneoDTO } from "../types";
 import { DeshacerSorteo } from "./DeshacerSorteo";
+import { enlaceTorneo } from "./enlaces";
+import { QrInscripcion } from "./QrInscripcion";
 import { useAccion } from "./useAccion";
 
 const bloque = "rounded-2xl border border-neutral-800 bg-neutral-900/50 p-4";
@@ -24,9 +27,6 @@ const principal = "h-11 cursor-pointer rounded-xl bg-accent px-5 font-semibold t
 const secundario = "flex h-11 cursor-pointer items-center gap-2 rounded-xl border border-accent px-4 text-sm font-semibold text-accent hover:bg-accent/10 disabled:opacity-60";
 const PASSWORD_MIN = 4;
 
-/** Dirección pública del torneo; uno privado solo se abre con su código */
-export const enlaceTorneo = (torneo: Pick<TorneoDTO, "id" | "visibilidad" | "tokenSeguimiento">) =>
-  `${window.location.origin}/torneo/${torneo.id}${torneo.visibilidad === "privado" && torneo.tokenSeguimiento ? `?t=${encodeURIComponent(torneo.tokenSeguimiento)}` : ""}`;
 
 /** Lo que quien organiza toca pocas veces: datos, inscripción, compartir, cartel y deshacer el sorteo */
 export function AjustesTorneo({ torneo }: { torneo: TorneoDTO }) {
@@ -70,6 +70,18 @@ export function AjustesTorneo({ torneo }: { torneo: TorneoDTO }) {
     }
   };
 
+  const [modos, setModos] = useState(torneo.modosInscripcion);
+  const [clave, setClave] = useState("");
+  const [claveCorta, setClaveCorta] = useState(false);
+  const modosCambiados = modos.join() !== torneo.modosInscripcion.join();
+  const pideClave = modos.includes("contrasena") && !torneo.modosInscripcion.includes("contrasena");
+  const guardarModos = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (pideClave && clave.length < PASSWORD_MIN) return setClaveCorta(true);
+    setClaveCorta(false);
+    if (await inscripcion.hacer("", { method: "PATCH", body: { inscripcion: { modos, ...(pideClave && { password: clave }) } } })) setClave("");
+  };
+
   const [copiado, setCopiado] = useState(false);
   const enlace = enlaceTorneo(torneo);
   const copiar = async () => {
@@ -109,7 +121,7 @@ export function AjustesTorneo({ torneo }: { torneo: TorneoDTO }) {
         <h2 id="ajustes-compartir" className="font-bold">{t("compartir")}</h2>
         <p className="mt-1 text-sm text-neutral-400">
           {t("compartirAyuda")}
-          {enInscripcion && torneo.modoInscripcion === "contrasena" && ` ${t("compartirPassword")}`}
+          {enInscripcion && torneo.modosInscripcion.includes("contrasena") && ` ${t("compartirPassword")}`}
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-4">
           <div className="rounded-xl bg-white p-2">
@@ -134,7 +146,30 @@ export function AjustesTorneo({ torneo }: { torneo: TorneoDTO }) {
               {t(torneo.inscripcionAbierta ? "cerrar" : "abrir")}
             </button>
           </div>
-          {torneo.modoInscripcion === "contrasena" && (
+          <form onSubmit={guardarModos} noValidate className="mt-4 border-t border-neutral-800 pt-4">
+            <fieldset>
+              <legend className={etiqueta}>{t("modos")}</legend>
+              <CamposInscripcion
+                visibilidad={torneo.visibilidad}
+                modos={modos}
+                onModos={setModos}
+                contrasena={
+                  // Al añadir la contraseña como forma de apuntarse hay que decir cuál
+                  pideClave && (
+                    <div className="mt-3">
+                      <label htmlFor="ajustes-clave-modos" className={etiqueta}>{t("passwordModos")}</label>
+                      {/* Texto a la vista: la contraseña del torneo se dice en voz alta en el bar */}
+                      <input id="ajustes-clave-modos" type="text" autoComplete="off" maxLength={40} className={campo} value={clave} onChange={(e) => { setClaveCorta(false); setClave(e.target.value); }} />
+                      {claveCorta && <p className="mt-1.5 text-sm text-red-400">{t("passwordCorta")}</p>}
+                    </div>
+                  )
+                }
+              />
+            </fieldset>
+            {modosCambiados && <button type="submit" disabled={inscripcion.ocupado} className={cn(secundario, "mt-3")}>{t("guardarModos")}</button>}
+          </form>
+          <QrInscripcion torneo={torneo} className="mt-4 border-t border-neutral-800 pt-4" />
+          {torneo.modosInscripcion.includes("contrasena") && (
             <form onSubmit={cambiarPassword} noValidate className="mt-4 border-t border-neutral-800 pt-4">
               <label htmlFor="ajustes-password" className={etiqueta}>{t("nuevaPassword")}</label>
               <div className="flex flex-wrap gap-2">
@@ -165,13 +200,14 @@ export function AjustesTorneo({ torneo }: { torneo: TorneoDTO }) {
           </div>
           <div>
             <label htmlFor="ajustes-mesas" className={etiqueta}>{t("futbolines")}</label>
-            <input id="ajustes-mesas" type="number" inputMode="numeric" min={1} max={torneo.tipo === "bar" ? LIMITES.MESAS_BAR : 100} className={campo} value={form.numMesas} onChange={(e) => cambiar({ numMesas: e.target.value })} />
+            <input id="ajustes-mesas" type="number" inputMode="numeric" min={1} max={LIMITES.MESAS} className={campo} value={form.numMesas} onChange={(e) => cambiar({ numMesas: e.target.value })} />
           </div>
           <div className="sm:col-span-2">
             <label htmlFor="ajustes-visibilidad" className={etiqueta}>{t("quienLoVe")}</label>
             <select id="ajustes-visibilidad" className={campo} value={form.visibilidad} onChange={(e) => cambiar({ visibilidad: e.target.value as TorneoDTO["visibilidad"] })}>
               <option value="publico">{t("publico")}</option>
               <option value="privado">{t("privado")}</option>
+              <option value="participantes">{t("participantes")}</option>
             </select>
           </div>
           {datos.fallo && <p role="alert" className="text-sm text-red-400 sm:col-span-2">{datos.fallo}</p>}
@@ -294,7 +330,7 @@ function Formato({ torneo }: { torneo: TorneoDTO }) {
     <section aria-labelledby="ajustes-formato" className={bloque}>
       <h2 id="ajustes-formato" className="font-bold">{t("ajustes.formato")}</h2>
       <p className="mt-1 text-neutral-200">
-        {t(`formato.${categoria.formato}`)} · {t("resultado.formato", { mejorDe: categoria.formatoCuadro.mejorDe, goles: categoria.formatoCuadro.golesPorJuego })}
+        {t(`formato.${categoria.formato}`)}{categoria.eliminacion === "doble" && ` · ${t("formato.doble")}`} · {t("resultado.formato", { mejorDe: categoria.formatoCuadro.mejorDe, goles: categoria.formatoCuadro.golesPorJuego })}
       </p>
       <p className="mt-1 text-sm text-neutral-400">{t("ajustes.formatoAyuda")}</p>
       <button type="button" onClick={abrir} className={cn(secundario, "mt-3")}>{t("ajustes.cambiarFormato")}</button>

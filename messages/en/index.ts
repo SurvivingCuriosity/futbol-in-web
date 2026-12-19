@@ -10,7 +10,8 @@ import user from "./user.json";
 import legal from "./legal.json";
 import torneos from "./torneos.json";
 import equipos from "./equipos.json";
+import zona from "./zona.json";
 
-const messages = { common, landing, seo, auth, home, mapa, ranking, futbolines, user, legal, torneos, equipos };
+const messages = { common, landing, seo, auth, home, mapa, ranking, futbolines, user, legal, torneos, equipos, zona };
 
 export default messages;

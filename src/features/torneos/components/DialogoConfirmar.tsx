@@ -18,7 +18,7 @@ type Props = {
 
 /**
  * Aspecto de los diálogos de torneos y equipos. `torneos`: el diálogo se pinta fuera
- * de la sección y sin la clase perdería el acento naranja.
+ * de la sección y sin la clase perdería el acento morado.
  */
 export const CLASE_DIALOGO = "torneos max-h-[calc(100dvh-2rem)] overflow-y-auto border-neutral-800 bg-neutral-950 text-neutral-50";
 

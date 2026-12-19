@@ -12,8 +12,21 @@ import { useAccion } from "../gestion/useAccion";
 
 const secundario = "flex h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border border-neutral-700 font-semibold hover:bg-neutral-900";
 
-/** El jugador elige uno de sus equipos y pone la contraseña del torneo */
-export function DialogoApuntarse({ torneoId, onCerrar }: { torneoId: string; onCerrar: () => void }) {
+type Props = {
+  torneoId: string;
+  /** Si hay que escribir la contraseña del torneo; opcional cuando sin ella se puede pedir plaza */
+  password?: "obligatoria" | "opcional";
+  /** No se entra directamente: se pide plaza y quien organiza acepta */
+  pide?: boolean;
+  /** El código del QR de inscripción y el del enlace del torneo, si se llegó con ellos */
+  codigo?: string;
+  enlace?: string;
+  onCerrar: () => void;
+};
+
+/** El jugador elige uno de sus equipos; la contraseña solo se pide si el torneo se apunta con ella */
+export function DialogoApuntarse({ torneoId, password: pidePassword, pide, codigo, enlace, onCerrar }: Props) {
+  const conPassword = !!pidePassword;
   const t = useTranslations("torneos.inscripcion");
   const { token, user } = useAuth();
   const { data, isLoading } = useMisEquipos(token);
@@ -28,18 +41,20 @@ export function DialogoApuntarse({ torneoId, onCerrar }: { torneoId: string; onC
 
   const apuntar = async (e: React.FormEvent) => {
     e.preventDefault();
-    const f = { equipo: !equipoId, password: !password };
+    const f = { equipo: !equipoId, password: pidePassword === "obligatoria" && !password };
     setFaltan(f);
     if (f.equipo || f.password) return;
-    if (await hacer("/parejas", { method: "POST", body: { equipoId, password } })) onCerrar();
+    // Solo viaja lo que se tiene: la contraseña escrita, el código del QR, el enlace del torneo
+    const prueba = { ...(conPassword && password && { password }), ...(codigo && { codigo }), ...(enlace && { enlace }) };
+    if (await hacer("/parejas", { method: "POST", body: { equipoId, ...prueba } })) onCerrar();
   };
 
   return (
     <Dialog open onOpenChange={(abierto) => !abierto && onCerrar()}>
       <DialogContent showCloseButton={false} className={CLASE_DIALOGO}>
         <DialogHeader>
-          <DialogTitle>{t("titulo")}</DialogTitle>
-          <DialogDescription>{t("ayuda")}</DialogDescription>
+          <DialogTitle>{t(pide ? "pedirPlaza" : "titulo")}</DialogTitle>
+          <DialogDescription>{t(conPassword ? "ayuda" : "ayudaEquipo")}</DialogDescription>
         </DialogHeader>
 
         {isLoading ? (
@@ -77,6 +92,7 @@ export function DialogoApuntarse({ torneoId, onCerrar }: { torneoId: string; onC
               {faltan.equipo && <p className="mt-1.5 text-sm text-red-400">{t("faltaEquipo")}</p>}
             </fieldset>
 
+            {conPassword && (
             <div>
               <label htmlFor="torneo-password" className="mb-1.5 block text-sm font-medium text-neutral-300">{t("password")}</label>
               {/* Texto a la vista: es una clave compartida que se dicta en el bar, no una contraseña personal */}
@@ -90,14 +106,16 @@ export function DialogoApuntarse({ torneoId, onCerrar }: { torneoId: string; onC
                 onChange={(e) => setPassword(e.target.value)}
                 aria-invalid={faltan.password}
               />
+              {pidePassword === "opcional" && <p className="mt-1.5 text-sm text-neutral-400">{t("passwordOpcional")}</p>}
               {faltan.password && <p className="mt-1.5 text-sm text-red-400">{t("faltaPassword")}</p>}
             </div>
+            )}
 
             {fallo && <p role="alert" className="text-sm text-red-400">{fallo}</p>}
             <div className="flex gap-3">
               <button type="button" onClick={onCerrar} className={secundario}>{t("cancelar")}</button>
               <button type="submit" disabled={ocupado} className="h-12 flex-2 cursor-pointer rounded-xl bg-accent font-semibold text-accent-foreground hover:bg-accent/90 disabled:opacity-60">
-                {t("apuntarme")}
+                {t(pide ? "pedirPlaza" : "apuntarme")}
               </button>
             </div>
           </form>

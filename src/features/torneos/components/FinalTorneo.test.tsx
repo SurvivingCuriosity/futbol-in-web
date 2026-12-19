@@ -10,7 +10,7 @@ const pareja = (id: string, nombre: string, puestoFinal: number | null = null, e
 const torneo = (extra: Partial<TorneoDTO> = {}): TorneoDTO => ({
   id: "t1", tipo: "bar", nombre: "Torneo del Bar Pepe", fecha: "2027-01-10T12:00:00.000Z",
   estado: "finalizado", visibilidad: "publico", spot: null, inscripcionAbierta: false,
-  modoInscripcion: "manual", pausado: false, version: 1, mesas: [{ numero: 1 }],
+  modosInscripcion: ["manual"], pausado: false, version: 1, mesas: [{ numero: 1 }],
   categorias: [{
     id: "cat", nombre: "General", formato: "eliminatoria", fase: "finalizada", numGrupos: null, pasan: null,
     formatoGrupos: null, formatoCuadro: { golesPorJuego: 7, mejorDe: 1 }, tercerPuesto: true, grupos: [],

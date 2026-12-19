@@ -11,7 +11,7 @@ const pareja = (id: string, nombre: string): ParejaDTO => ({
 const torneo = (extra: Partial<TorneoDTO> = {}): TorneoDTO => ({
   id: "t1", tipo: "bar", nombre: "Torneo del Bar Pepe", fecha: "2027-01-10T12:00:00.000Z",
   estado: "en_curso", visibilidad: "publico", spot: null, inscripcionAbierta: false,
-  modoInscripcion: "manual", pausado: false, version: 7, mesas: [{ numero: 1 }],
+  modosInscripcion: ["manual"], pausado: false, version: 7, mesas: [{ numero: 1 }],
   categorias: [], parejas: [pareja("a", "Los Zurdos"), pareja("b", "Tiki Taka")],
   partidos: [{ id: "m1", parejaA: "a", parejaB: "b" } as PartidoDTO],
   miRol: "creador", miParejaId: null, colaboradores: [{ userId: "u9", nombre: "arbi", rol: "arbitro" }], ...extra,
@@ -100,6 +100,22 @@ describe("HistorialTorneo", () => {
       expect.stringContaining("pooo cerró la inscripción"),
       expect.stringContaining("pooo cambió el formato"),
       expect.stringContaining("pooo cambió los datos del torneo"),
+    ]);
+  });
+
+  it("las solicitudes, el QR y las formas de apuntarse también se cuentan", async () => {
+    con([
+      evento("pareja_solicitada", { parejaId: "zz", actor: { id: "u5", nombre: "ana" } }),
+      evento("pareja_aceptada", { parejaId: "a" }),
+      evento("codigo_regenerado"),
+      evento("torneo_editado", { despues: { inscripcion: ["qr", "contrasena"], password: "cambiada" } }),
+    ]);
+    pintar();
+    expect(await filas()).toEqual([
+      expect.stringContaining("ana pidió plaza"),
+      expect.stringContaining("pooo aceptó a "),
+      expect.stringContaining("pooo generó otro QR para apuntarse"),
+      expect.stringContaining("pooo cambió cómo se apunta la gente"),
     ]);
   });
 

@@ -1,6 +1,7 @@
-import { aCuerpo, ajustar, BORRADOR_INICIAL, errores, prever, borradorDeCategoria, categoriaDe } from "./formulario";
+import { aCuerpo, ajustar, alternarModo, BORRADOR_INICIAL, errores, prever, borradorDeCategoria, categoriaDe } from "./formulario";
 
-const borrador = (extra = {}) => ({ ...BORRADOR_INICIAL, nombre: "Torneo del Bar Pepe", fecha: "2027-01-10", ...extra });
+const BAR = { tipo: "bar" as const, id: "s1", nombre: "Bar Pepe", ciudad: "Lugo" };
+const borrador = (extra = {}) => ({ ...BORRADOR_INICIAL, nombre: "Torneo del Bar Pepe", fecha: "2027-01-10", sitio: BAR, ...extra });
 
 describe("aCuerpo", () => {
   it("una eliminatoria directa no manda nada de grupos", () => {
@@ -23,8 +24,8 @@ describe("aCuerpo", () => {
   });
 
   it("la contraseña solo viaja si la gente se apunta con ella", () => {
-    expect(aCuerpo(borrador({ modo: "contrasena", password: "futbolin" })).inscripcion).toEqual({ modo: "contrasena", password: "futbolin" });
-    expect(aCuerpo(borrador({ modo: "manual", password: "futbolin" })).inscripcion).toEqual({ modo: "manual" });
+    expect(aCuerpo(borrador({ modos: ["contrasena"], password: "futbolin" })).inscripcion).toEqual({ modos: ["contrasena"], password: "futbolin" });
+    expect(aCuerpo(borrador({ modos: ["manual"], password: "futbolin" })).inscripcion).toEqual({ modos: ["manual"] });
   });
 
   it("el día elegido se manda como mediodía en España, para que no baile de fecha", () => {
@@ -42,7 +43,6 @@ describe("aCuerpo: dónde se juega y partidos de grupo", () => {
   it("en otro sitio manda su nombre y, si la hay, la dirección con sus coordenadas", () => {
     const sitio = { tipo: "otro" as const, nombre: " Pabellón Municipal ", direccion: "Rúa 1, Lugo", lat: 43, lng: -7.5, googlePlaceId: "abc" };
     expect(aCuerpo(borrador({ sitio })).lugar).toEqual({ nombre: "Pabellón Municipal", direccion: "Rúa 1, Lugo", lat: 43, lng: -7.5, googlePlaceId: "abc" });
-    expect(aCuerpo(borrador({ sitio: { tipo: "otro", nombre: "Mi local" } })).lugar).toEqual({ nombre: "Mi local" });
   });
 
   it("sin sitio elegido no manda ninguno de los dos", () => {
@@ -54,7 +54,7 @@ describe("aCuerpo: dónde se juega y partidos de grupo", () => {
   it("los partidos de grupo pueden ir a varios juegos, distinto del cuadro", () => {
     const cuerpo = aCuerpo(borrador({ formato: "grupos_eliminatoria", mejorDeGrupos: 3, mejorDe: 5 }));
     expect(cuerpo.categoria).toMatchObject({
-      formatoGrupos: { golesPorJuego: 7, mejorDe: 3 },
+      formatoGrupos: { golesPorJuego: 5, mejorDe: 3 },
       formatoCuadro: { golesPorJuego: 7, mejorDe: 5 },
     });
   });
@@ -92,6 +92,33 @@ describe("parejas sabidas", () => {
     expect(ajustar(sabidas({ parejas: 6, pasan: "todas" })).pasan).toBe("todas");
   });
 
+  it("por defecto se apunta con QR, que no pide nada más", () => {
+    expect(BORRADOR_INICIAL.modos).toEqual(["qr"]);
+    expect(aCuerpo(borrador({ password: "sobra" })).inscripcion).toEqual({ modos: ["qr"] });
+    expect(errores(borrador({}))).not.toHaveProperty("password");
+  });
+
+  it("ajustar quita las formas de apuntarse que no valen en un torneo privado; sin ninguna, queda el QR", () => {
+    const con = (visibilidad: "privado" | "participantes", modos: ("qr" | "contrasena" | "libre" | "aprobacion" | "manual")[]) =>
+      ajustar(borrador({ visibilidad, modos })).modos;
+    expect(con("participantes", ["qr", "contrasena", "aprobacion"])).toEqual(["qr"]);
+    expect(con("participantes", ["libre"])).toEqual(["qr"]);
+    expect(con("participantes", ["manual"])).toEqual(["manual"]);
+    expect(con("privado", ["contrasena", "aprobacion"])).toEqual(["contrasena", "aprobacion"]);
+  });
+
+  it("alternarModo marca y desmarca, siempre en el mismo orden; libre y manual van solas y nunca queda vacío", () => {
+    expect(alternarModo(["qr"], "aprobacion")).toEqual(["qr", "aprobacion"]);
+    expect(alternarModo(["aprobacion"], "qr")).toEqual(["qr", "aprobacion"]);
+    expect(alternarModo(["qr", "aprobacion"], "qr")).toEqual(["aprobacion"]);
+    expect(alternarModo(["qr", "contrasena"], "libre")).toEqual(["libre"]);
+    expect(alternarModo(["libre"], "contrasena")).toEqual(["contrasena"]);
+    expect(alternarModo(["libre"], "libre")).toEqual(["manual"]);
+    expect(alternarModo(["qr"], "manual")).toEqual(["manual"]);
+    expect(alternarModo(["qr"], "qr")).toEqual(["manual"]);
+    expect(alternarModo(["manual"], "manual")).toEqual(["manual"]);
+  });
+
   it("ajustar no toca nada si las parejas no se saben", () => {
     const b = borrador({ numGrupos: 9, parejas: 4 });
     expect(ajustar(b)).toEqual(b);
@@ -111,7 +138,7 @@ describe("aCuerpo: semifinales y final", () => {
 
   it("con rondas propias manda el de cada una, aparte del general", () => {
     const { categoria } = aCuerpo(
-      borrador({ goles: 7, mejorDe: 1, rondasPropias: true, semifinal: { goles: 7, mejorDe: 3 }, final: { goles: 9, mejorDe: 5 } })
+      borrador({ goles: 7, mejorDe: 1, semifinalPropia: true, finalPropia: true, semifinal: { goles: 7, mejorDe: 3 }, final: { goles: 9, mejorDe: 5 } })
     );
     expect(categoria).toMatchObject({
       formatoCuadro: { golesPorJuego: 7, mejorDe: 1 },
@@ -122,16 +149,20 @@ describe("aCuerpo: semifinales y final", () => {
 
   it("también con fase de grupos", () => {
     const { categoria } = aCuerpo(
-      borrador({ formato: "grupos_eliminatoria", rondasPropias: true, semifinal: { goles: 7, mejorDe: 3 }, final: { goles: 9, mejorDe: 3 } })
+      borrador({ formato: "grupos_eliminatoria", semifinalPropia: true, finalPropia: true, semifinal: { goles: 7, mejorDe: 3 }, final: { goles: 9, mejorDe: 3 } })
     );
     expect(categoria).toMatchObject({ formatoFinal: { golesPorJuego: 9, mejorDe: 3 } });
   });
 });
 
 describe("errores", () => {
-  it("un sitio escrito a mano necesita al menos dos letras", () => {
-    expect(errores(borrador({ password: "futbolin", sitio: { tipo: "otro", nombre: "P" } }))).toHaveProperty("sitio");
-    expect(errores(borrador({ password: "futbolin", sitio: { tipo: "otro", nombre: "" } }))).not.toHaveProperty("sitio");
+  it("hace falta un sitio: un bar de la app, u otro con nombre y dirección localizada", () => {
+    const con = (sitio: unknown) => errores(borrador({ password: "futbolin", sitio }));
+    expect(con(null)).toHaveProperty("sitio");
+    expect(con({ tipo: "otro", nombre: "Mi local" })).toHaveProperty("sitio");
+    expect(con({ tipo: "otro", nombre: "P", lat: 43, lng: -7.5 })).toHaveProperty("sitio");
+    expect(con({ tipo: "otro", nombre: "Mi local", lat: 43, lng: -7.5 })).not.toHaveProperty("sitio");
+    expect(con(BAR)).not.toHaveProperty("sitio");
   });
 
   it("un borrador completo no tiene ninguno", () => {
@@ -143,8 +174,8 @@ describe("errores", () => {
   });
 
   it("pide contraseña de cuatro caracteres solo si se apuntan con contraseña", () => {
-    expect(errores(borrador({ modo: "contrasena", password: "abc" }))).toHaveProperty("password");
-    expect(errores(borrador({ modo: "manual", password: "" }))).not.toHaveProperty("password");
+    expect(errores(borrador({ modos: ["qr", "contrasena"], password: "abc" }))).toHaveProperty("password");
+    expect(errores(borrador({ modos: ["manual"], password: "" }))).not.toHaveProperty("password");
   });
 });
 
@@ -181,7 +212,7 @@ describe("categoriaDe y borradorDeCategoria: el formato de un torneo ya creado",
     expect(borradorDeCategoria(CATEGORIA)).toMatchObject({
       formato: "grupos_eliminatoria", parejasSabidas: true, parejas: 12, numGrupos: 3, pasan: 2,
       golesGrupos: 5, mejorDeGrupos: 1, goles: 7, mejorDe: 3,
-      rondasPropias: true, semifinal: { goles: 9, mejorDe: 3 }, final: { goles: 9, mejorDe: 5 }, tercerPuesto: true,
+      semifinalPropia: true, finalPropia: true, semifinal: { goles: 9, mejorDe: 3 }, final: { goles: 9, mejorDe: 5 }, tercerPuesto: true,
     });
   });
 
@@ -196,11 +227,62 @@ describe("categoriaDe y borradorDeCategoria: el formato de un torneo ya creado",
   it("una eliminatoria sin plazas cerradas ni rondas propias", () => {
     const simple = { ...CATEGORIA, formato: "eliminatoria" as const, plazas: null, numGrupos: null, pasan: null, formatoGrupos: null, formatoSemifinal: null, formatoFinal: null, tercerPuesto: false };
     const b = borradorDeCategoria(simple);
-    expect(b).toMatchObject({ formato: "eliminatoria", parejasSabidas: false, rondasPropias: false });
+    expect(b).toMatchObject({ formato: "eliminatoria", parejasSabidas: false, semifinalPropia: false, finalPropia: false });
     expect(categoriaDe({ ...BORRADOR_INICIAL, ...b })).toEqual({ formato: "eliminatoria", formatoCuadro: { golesPorJuego: 7, mejorDe: 3 }, tercerPuesto: false });
   });
 
   it("cuando pasan todas", () => {
     expect(borradorDeCategoria({ ...CATEGORIA, pasan: "todas" })).toMatchObject({ pasan: "todas" });
+  });
+});
+
+it("de entrada, en grupos se gana a 5 goles y en el cuadro a 7", () => {
+  expect(BORRADOR_INICIAL).toMatchObject({ golesGrupos: 5, goles: 7 });
+});
+
+it("semifinales y final se cambian por separado: solo viaja la que se marca", () => {
+  const soloFinal = categoriaDe(borrador({ finalPropia: true, final: { goles: 9, mejorDe: 3 } }));
+  expect(soloFinal).toMatchObject({ formatoFinal: { golesPorJuego: 9, mejorDe: 3 } });
+  expect(soloFinal).not.toHaveProperty("formatoSemifinal");
+  const guardada = { formato: "eliminatoria" as const, numGrupos: null, pasan: null, formatoGrupos: null, formatoCuadro: { golesPorJuego: 7, mejorDe: 1 as const }, tercerPuesto: false };
+  expect(borradorDeCategoria({ ...guardada, formatoFinal: { golesPorJuego: 9, mejorDe: 3 } })).toMatchObject({ semifinalPropia: false, finalPropia: true });
+});
+
+describe("doble eliminación", () => {
+  const grupos = { formato: "grupos_eliminatoria" as const, parejasSabidas: true, parejas: 16, numGrupos: 4, pasan: 2 };
+
+  it("de entrada es KO directo y no manda nada de más", () => {
+    expect(BORRADOR_INICIAL).toMatchObject({ eliminacion: "simple", repesca: false });
+    expect(aCuerpo(borrador()).categoria).not.toHaveProperty("eliminacion");
+    expect(aCuerpo(borrador()).categoria).not.toHaveProperty("repesca");
+  });
+
+  it("con doble KO lo manda y no hay partido por el tercer puesto", () => {
+    expect(categoriaDe(borrador({ eliminacion: "doble", tercerPuesto: true }))).toMatchObject({ eliminacion: "doble", tercerPuesto: false });
+  });
+
+  it("la repesca solo viaja con grupos y doble KO", () => {
+    expect(categoriaDe(borrador({ ...grupos, eliminacion: "doble", repesca: true }))).toMatchObject({ repesca: true });
+    expect(categoriaDe(borrador({ ...grupos, eliminacion: "simple", repesca: true }))).not.toHaveProperty("repesca");
+    expect(categoriaDe(borrador({ eliminacion: "doble", repesca: true }))).not.toHaveProperty("repesca");
+  });
+
+  it("prever: con 16 parejas el doble KO son 30 partidos", () => {
+    expect(prever(borrador({ eliminacion: "doble" }), 16, 0).partidosCuadro).toBe(30);
+  });
+
+  it("prever: no cuenta el tercer puesto aunque estuviera marcado", () => {
+    expect(prever(borrador({ eliminacion: "doble", tercerPuesto: true }), 16, 0).partidosCuadro).toBe(30);
+  });
+
+  it("prever: con grupos, cada no clasificada que baja a perdedores añade un partido", () => {
+    expect(prever(borrador({ ...grupos, eliminacion: "doble" }), 16, 4).partidosCuadro).toBe(14);
+    expect(prever(borrador({ ...grupos, eliminacion: "doble", repesca: true }), 16, 4).partidosCuadro).toBe(22);
+  });
+
+  it("al cambiar el formato de un torneo se recupera lo guardado", () => {
+    const categoria = { formato: "grupos_eliminatoria" as const, numGrupos: null, pasan: null, formatoGrupos: null, formatoCuadro: { golesPorJuego: 7, mejorDe: 1 as const }, tercerPuesto: false };
+    expect(borradorDeCategoria({ ...categoria, eliminacion: "doble", repesca: true })).toMatchObject({ eliminacion: "doble", repesca: true });
+    expect(borradorDeCategoria(categoria)).toMatchObject({ eliminacion: "simple", repesca: false });
   });
 });

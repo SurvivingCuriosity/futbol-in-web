@@ -36,7 +36,7 @@ export function EmpezarTorneo({ categoria, parejas, ocupado, fallo, onSortear, o
       pasan: categoria.pasan ?? 2,
     })
   );
-  const p = prever({ formato: categoria.formato, pasan: grupos.pasan, tercerPuesto: categoria.tercerPuesto }, parejas, grupos.numGrupos);
+  const p = prever({ formato: categoria.formato, pasan: grupos.pasan, tercerPuesto: categoria.tercerPuesto, eliminacion: categoria.eliminacion, repesca: categoria.repesca }, parejas, grupos.numGrupos);
   const cuadro = 2 ** Math.ceil(Math.log2(Math.max(p.cuadro, 2)));
 
   return (

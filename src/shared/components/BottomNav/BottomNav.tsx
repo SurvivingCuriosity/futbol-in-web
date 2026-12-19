@@ -12,8 +12,6 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { Link } from "@/src/i18n/navigation";
 import { usePathname } from "@/src/i18n/navigation";
 import { useTranslations } from "next-intl";
-import { useAuth } from "@/src/features/auth/context/AuthContext";
-import { useVeTorneos } from "@/src/features/torneos/hooks/useTorneo";
 import { AppLogo } from "../NavLayout/AppLogo";
 
 const navItems = [
@@ -29,11 +27,6 @@ export const BottomNav = () => {
   const pathname = usePathname();
   const t = useTranslations("common.bottomNav");
 
-  const { token } = useAuth();
-  const veTorneos = useVeTorneos(token);
-  // En el móvil caben cinco: con torneos a la vista, ranking se queda solo en pantallas anchas (y en inicio)
-  const visibles = navItems.filter((item) => item.clave !== "torneos" || veTorneos);
-
   const isActive = (href: string) => {
     return pathname?.startsWith(href);
   };
@@ -47,11 +40,14 @@ export const BottomNav = () => {
         <div className="hidden md:block mb-auto absolute top-6">
           <AppLogo />
         </div>
-        {visibles.map((item) => (
+        {navItems.map((item) => (
           <Link
             key={item.href}
             href={item.href}
-            className={`${item.clave === "torneos" ? "torneos relative " : ""}${item.clave === "ranking" && veTorneos ? "hidden md:flex" : "flex"} p-2 md:p-3 md:px-4 md:hover:bg-neutral-800 items-center justify-center md:justify-between rounded-full ${
+            className={`${item.clave === "torneos" ? "torneos relative " : ""}${
+              // En el móvil caben cinco: ranking se queda solo en pantallas anchas (y en inicio)
+              item.clave === "ranking" ? "hidden md:flex" : "flex"
+            } p-2 md:p-3 md:px-4 md:hover:bg-neutral-800 items-center justify-center md:justify-between rounded-full ${
               isActive(item.href)
                 ? "text-primary md:scale-100 md:bg-neutral-800 scale-120 border-primary"
                 : "text-white scale-100 border-neutral-700"

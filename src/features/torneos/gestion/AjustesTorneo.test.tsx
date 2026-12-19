@@ -10,7 +10,7 @@ const render = (ui: React.ReactElement) => pintar(ui, { wrapper: createQueryWrap
 const torneo = (extra: Partial<TorneoDTO> = {}): TorneoDTO => ({
   id: "t1", tipo: "bar", nombre: "Torneo del Bar Pepe", fecha: "2027-01-10T12:00:00.000Z",
   estado: "inscripcion", visibilidad: "publico", spot: null, inscripcionAbierta: true,
-  modoInscripcion: "contrasena", pausado: false, version: 1, mesas: [{ numero: 1 }, { numero: 2 }],
+  modosInscripcion: ["contrasena"], pausado: false, version: 1, mesas: [{ numero: 1 }, { numero: 2 }],
   categorias: [{
     id: "cat", nombre: "General", formato: "eliminatoria", fase: "inscripcion", numGrupos: null, pasan: null,
     formatoGrupos: null, formatoCuadro: { golesPorJuego: 7, mejorDe: 1 }, tercerPuesto: false, grupos: [],
@@ -28,6 +28,43 @@ describe("AjustesTorneo", () => {
     vi.stubGlobal("fetch", fetchMock);
   });
   afterEach(() => vi.unstubAllGlobals());
+
+  describe("cómo se apunta la gente", () => {
+    const formas = () => within(seccion("Inscripción").getByRole("group", { name: "¿Cómo se apunta la gente?" }));
+
+    it("parte de lo que hay, deja marcar varias y guarda la lista", async () => {
+      render(<AjustesTorneo torneo={torneo()} />);
+      expect(formas().getAllByRole("switch", { checked: true })).toHaveLength(1);
+      expect(formas().getByRole("switch", { name: /Con una contraseña/ })).toBeChecked();
+      expect(seccion("Inscripción").queryByRole("button", { name: "Guardar" })).not.toBeInTheDocument();
+      await userEvent.click(formas().getByRole("switch", { name: /Con QR/ }));
+      expect(formas().getByRole("status")).toHaveTextContent("Se apunta quien escanee el QR o tenga la contraseña.");
+      await userEvent.click(seccion("Inscripción").getByRole("button", { name: "Guardar" }));
+      expect(cuerpo()).toEqual({ inscripcion: { modos: ["qr", "contrasena"] } });
+    });
+
+    it("añadir la contraseña pide una", async () => {
+      render(<AjustesTorneo torneo={torneo({ modosInscripcion: ["qr"] })} />);
+      await userEvent.click(formas().getByRole("switch", { name: /Con una contraseña/ }));
+      await userEvent.click(seccion("Inscripción").getByRole("button", { name: "Guardar" }));
+      expect(fetchMock).not.toHaveBeenCalled();
+      expect(seccion("Inscripción").getByText("Al menos 4 letras o números.")).toBeInTheDocument();
+      await userEvent.type(seccion("Inscripción").getByLabelText("Contraseña para apuntarse"), "futbolin");
+      await userEvent.click(seccion("Inscripción").getByRole("button", { name: "Guardar" }));
+      expect(cuerpo()).toEqual({ inscripcion: { modos: ["qr", "contrasena"], password: "futbolin" } });
+    });
+
+    it("en uno solo para participantes solo ofrece el QR", () => {
+      render(<AjustesTorneo torneo={torneo({ visibilidad: "participantes", modosInscripcion: ["qr"] })} />);
+      expect(formas().getAllByRole("switch")).toHaveLength(1);
+      expect(formas().getByRole("switch", { name: /Con QR/ })).toBeChecked();
+    });
+
+    it("con QR enseña el de apuntarse", () => {
+      render(<AjustesTorneo torneo={torneo({ modosInscripcion: ["qr"], codigoInscripcion: "abc123" })} />);
+      expect(screen.getByRole("img", { name: "QR para apuntarse a Torneo del Bar Pepe" })).toBeInTheDocument();
+    });
+  });
 
   describe("datos del torneo", () => {
     it("parte de los datos actuales y guarda solo lo que cambia", async () => {
@@ -108,7 +145,7 @@ describe("AjustesTorneo", () => {
     });
 
     it("con alta manual no hay contraseña que cambiar, y empezado el torneo no hay inscripción que abrir", () => {
-      const { rerender } = render(<AjustesTorneo torneo={torneo({ modoInscripcion: "manual" })} />);
+      const { rerender } = render(<AjustesTorneo torneo={torneo({ modosInscripcion: ["manual"] })} />);
       expect(seccion("Inscripción").queryByLabelText("Nueva contraseña")).not.toBeInTheDocument();
       const base = torneo();
       rerender(<AjustesTorneo torneo={torneo({ estado: "en_curso", categorias: [{ ...base.categorias[0], fase: "cuadro" }] })} />);
@@ -128,6 +165,12 @@ describe("AjustesTorneo", () => {
       await userEvent.click(compartir.getByRole("button", { name: "Copiar enlace" }));
       expect(writeText).toHaveBeenCalledWith(enlace);
       expect(compartir.getByRole("button", { name: "Enlace copiado" })).toBeInTheDocument();
+    });
+
+    it("uno solo para participantes también lleva el código: con él se llega a apuntarse", () => {
+      render(<AjustesTorneo torneo={torneo({ visibilidad: "participantes" })} />);
+      expect(screen.getByRole("option", { name: "Solo participantes" })).toBeInTheDocument();
+      expect(document.body.innerHTML).toContain("?t=");
     });
 
     it("en un torneo privado el enlace lleva su código, porque sin él no se puede abrir", () => {
@@ -222,7 +265,7 @@ describe("AjustesTorneo", () => {
       const d = within(screen.getByRole("dialog", { name: "Cambiar formato" }));
       await userEvent.click(d.getByRole("radio", { name: /Fase de grupos/ }));
       await userEvent.click(d.getByRole("button", { name: "Guardar formato" }));
-      expect(JSON.parse(cambio()[1].body).categoria).toMatchObject({ formato: "grupos_eliminatoria", formatoGrupos: { golesPorJuego: 7, mejorDe: 1 } });
+      expect(JSON.parse(cambio()[1].body).categoria).toMatchObject({ formato: "grupos_eliminatoria", formatoGrupos: { golesPorJuego: 5, mejorDe: 1 } });
     });
 
     it("si la API no acepta el formato, enseña el motivo y no cierra", async () => {

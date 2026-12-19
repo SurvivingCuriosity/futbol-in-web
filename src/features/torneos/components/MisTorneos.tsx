@@ -5,30 +5,29 @@ import { EstadoError } from "@/src/shared/components/EstadoError";
 import { Link } from "@/src/i18n/navigation";
 import { Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useMisTorneos, usePermisosTorneos, useTorneosPublicos } from "../hooks/useTorneo";
+import { useMe, Zona } from "@/src/features/zona/hooks";
+import { useMisTorneos } from "../hooks/useTorneo";
 import { TorneoResumen } from "../types";
 import { ListaTorneos } from "./ListaTorneos";
+import { TorneosAbiertos } from "./TorneosAbiertos";
 
-type Props = { mios: TorneoResumen[]; publicos: TorneoResumen[]; puedeCrear?: boolean };
+type Props = { mios: TorneoResumen[]; zona?: Zona | null };
 
-/** Portada de torneos dentro de la app: los míos y los abiertos */
-export function MisTorneos({ mios, publicos, puedeCrear = false }: Props) {
+/** Portada de torneos dentro de la app: los míos y los abiertos (los de mi zona, si la tengo) */
+export function MisTorneos({ mios, zona }: Props) {
   const t = useTranslations("torneos.app");
-  const ajenos = publicos.filter((p) => !mios.some((m) => m.id === p.id));
   const titulo = "mb-3 text-lg font-bold";
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-8 p-3 md:p-6">
       <header className="flex items-center justify-between gap-4">
         <h1 className="text-2xl font-black text-accent md:text-3xl">{t("titulo")}</h1>
-        {puedeCrear && (
-          <Link
-            href="/app/torneos/crear"
-            className="flex h-11 items-center gap-2 rounded-xl bg-accent px-4 font-semibold text-accent-foreground hover:bg-accent/90"
-          >
-            <Plus aria-hidden="true" className="size-5" />
-            {t("crear")}
-          </Link>
-        )}
+        <Link
+          href="/app/torneos/crear"
+          className="flex h-11 items-center gap-2 rounded-xl bg-accent px-4 font-semibold text-accent-foreground hover:bg-accent/90"
+        >
+          <Plus aria-hidden="true" className="size-5" />
+          {t("crear")}
+        </Link>
       </header>
 
       <section aria-labelledby="torneos-tuyos">
@@ -42,7 +41,7 @@ export function MisTorneos({ mios, publicos, puedeCrear = false }: Props) {
 
       <section aria-labelledby="torneos-abiertos">
         <h2 id="torneos-abiertos" className={titulo}>{t("abiertos")}</h2>
-        <ListaTorneos torneos={ajenos} base="/app/torneos" />
+        <TorneosAbiertos base="/app/torneos" zona={zona} ocultar={mios.map((m) => m.id)} />
       </section>
     </div>
   );
@@ -52,13 +51,11 @@ export function MisTorneosRuta() {
   const t = useTranslations("torneos.app");
   const { token } = useAuth();
   const mios = useMisTorneos(token);
-  const publicos = useTorneosPublicos();
-  const { data: permisos } = usePermisosTorneos(token);
-  if (mios.isLoading || publicos.isLoading || !token) {
+  const me = useMe(token);
+  if (mios.isLoading || me.isLoading || !token) {
     return <p role="status" className="p-8 text-center text-muted-foreground">{t("cargando")}</p>;
   }
-  if (!mios.data || !publicos.data) {
-    return <EstadoError mensaje={t("error")} onRetry={() => { mios.refetch(); publicos.refetch(); }} />;
-  }
-  return <MisTorneos mios={mios.data} publicos={publicos.data} puedeCrear={permisos?.crear} />;
+  if (!mios.data) return <EstadoError mensaje={t("error")} onRetry={() => mios.refetch()} />;
+  // Si no llegan mis datos se enseñan todos los torneos: la zona solo afina la lista
+  return <MisTorneos mios={mios.data} zona={me.data?.zona} />;
 }

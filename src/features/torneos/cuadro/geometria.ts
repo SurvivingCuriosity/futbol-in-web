@@ -49,12 +49,59 @@ export type Nodo = { partido: PartidoDTO; x: number; y: number };
 const esExencion = (p: PartidoDTO) =>
   p.ronda === 1 && p.estado === "finalizado" && (!p.parejaA || !p.parejaB);
 
+/** Una línea de cada partido al siguiente, si los dos están dibujados */
+const unir = (nodos: Nodo[]) =>
+  nodos.flatMap((n) => {
+    const destino = nodos.find((d) => d.partido.clave === n.partido.siguienteGanador?.partido);
+    if (!destino) return [];
+    const x1 = n.x + ANCHO_PARTIDO;
+    const y1 = n.y + ALTO_PARTIDO / 2;
+    const medio = x1 + SEP_X / 2;
+    return [`M ${x1} ${y1} H ${medio} V ${destino.y + ALTO_PARTIDO / 2} H ${destino.x}`];
+  });
+
+/**
+ * Cuadro de perdedores (o la final sola) de una doble eliminación. Sus rondas no
+ * se reducen siempre a la mitad, así que cada partido se coloca a la altura de
+ * los partidos de los que vienen sus parejas, sin pisar a los de su columna.
+ */
+const disponerEnlazado = (partidos: PartidoDTO[]) => {
+  const rondas = [...new Set(partidos.map((p) => p.ronda))].sort((a, b) => a - b);
+  const paso = ALTO_PARTIDO + SEP_Y;
+  const nodos: Nodo[] = [];
+  rondas.forEach((ronda, columna) => {
+    const deLaRonda = partidos
+      .filter((p) => p.ronda === ronda)
+      .map((partido) => {
+        const previos = nodos.filter((n) => n.partido.siguienteGanador?.partido === partido.clave);
+        // Sin partido anterior en este cuadro (sus parejas bajan del de ganadores): por orden
+        const y = previos.length ? previos.reduce((s, n) => s + n.y, 0) / previos.length : partido.posicion * paso;
+        return { partido, y };
+      })
+      .sort((a, b) => a.y - b.y || a.partido.posicion - b.partido.posicion);
+    let libre = 0;
+    for (const { partido, y } of deLaRonda) {
+      const sitio = Math.max(y, libre);
+      libre = sitio + paso;
+      nodos.push({ partido, x: columna * (ANCHO_PARTIDO + SEP_X), y: sitio });
+    }
+  });
+  return {
+    nodos,
+    lineas: unir(nodos),
+    rondas: rondas.length,
+    ancho: rondas.length ? rondas.length * ANCHO_PARTIDO + (rondas.length - 1) * SEP_X : 0,
+    alto: Math.max(0, ...nodos.map((n) => n.y + ALTO_PARTIDO)),
+  };
+};
+
 /**
  * Coloca los partidos de un cuadro eliminatorio: una columna por ronda y cada
  * partido centrado entre los dos de los que salen sus parejas.
  * Recibe solo los partidos de fase "cuadro" de una categoría.
  */
 export const disponerCuadro = (partidos: PartidoDTO[]) => {
+  if (partidos.some((p) => p.cuadro === "perdedores" || p.cuadro === "final")) return disponerEnlazado(partidos);
   const principales = partidos.filter((p) => p.clave !== "c-3");
   const rondas = Math.max(0, ...principales.map((p) => p.ronda));
 
@@ -73,14 +120,7 @@ export const disponerCuadro = (partidos: PartidoDTO[]) => {
       y: centro(partido.ronda, partido.posicion) - ALTO_PARTIDO / 2,
     }));
 
-  const lineas = nodos.flatMap((n) => {
-    const destino = nodos.find((d) => d.partido.clave === n.partido.siguienteGanador?.partido);
-    if (!destino) return [];
-    const x1 = n.x + ANCHO_PARTIDO;
-    const y1 = n.y + ALTO_PARTIDO / 2;
-    const medio = x1 + SEP_X / 2;
-    return [`M ${x1} ${y1} H ${medio} V ${destino.y + ALTO_PARTIDO / 2} H ${destino.x}`];
-  });
+  const lineas = unir(nodos);
 
   const tercero = partidos.find((p) => p.clave === "c-3");
   const final = nodos.find((n) => n.partido.ronda === rondas);
@@ -95,6 +135,15 @@ export const disponerCuadro = (partidos: PartidoDTO[]) => {
     ancho: rondas ? rondas * ANCHO_PARTIDO + (rondas - 1) * SEP_X : 0,
     alto: Math.max(0, ...nodos.map((n) => n.y + ALTO_PARTIDO)),
   };
+};
+
+/**
+ * Clave de traducción de la cabecera de una ronda. En doble eliminación las
+ * rondas van numeradas: "final" solo es la que juegan las campeonas de cada cuadro.
+ */
+export const etiquetaRonda = (partidos: PartidoDTO[], ronda: number, total: number) => {
+  const cuadro = partidos[0]?.cuadro;
+  return cuadro === "final" ? "final" : cuadro ? "ronda" : nombreRonda(ronda, total);
 };
 
 /** Clave de traducción del nombre de una ronda, contando desde la final */

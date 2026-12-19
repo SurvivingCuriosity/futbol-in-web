@@ -45,7 +45,7 @@ export function TrayectoriaTorneos({ equipoId, vacio, conTitulo = false }: Props
 
   const fecha = new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric", timeZone: "Europe/Madrid" });
   return (
-    // torneos: en el perfil no hay sección naranja alrededor
+    // torneos: en el perfil no hay sección morada alrededor
     <section className="torneos" aria-labelledby={conTitulo ? "torneos-trayectoria" : undefined}>
       {conTitulo && <h2 id="torneos-trayectoria" className="mb-2 text-sm font-semibold uppercase tracking-wide text-neutral-400">{t("titulo")}</h2>}
       <ul className="flex flex-col gap-2">

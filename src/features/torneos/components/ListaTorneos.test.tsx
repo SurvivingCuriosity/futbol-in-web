@@ -35,9 +35,9 @@ describe("ListaTorneos", () => {
     expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/torneo/t2", "/torneo/t1"]);
   });
 
-  it("sin torneos abiertos invita a organizar uno por Instagram", () => {
+  it("sin torneos abiertos invita a crear uno", () => {
     render(<ListaTorneos torneos={[]} />);
     expect(screen.getByText(/no hay torneos abiertos/)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Instagram/ })).toHaveAttribute("href", "https://www.instagram.com/futbolinapp/");
+    expect(screen.getByRole("link", { name: "Crea tu torneo" })).toHaveAttribute("href", "/app/torneos/crear");
   });
 });

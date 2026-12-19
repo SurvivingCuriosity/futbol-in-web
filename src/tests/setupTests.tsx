@@ -38,3 +38,10 @@ vi.mock("futbol-in-ui", () => {
     ),
   };
 });
+
+// jsdom no trae ResizeObserver y el interruptor de Radix lo usa para medir su botón
+globalThis.ResizeObserver ??= class {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+};

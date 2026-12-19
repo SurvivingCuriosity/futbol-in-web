@@ -15,7 +15,7 @@ export function ResumenEquipos() {
   const pendientes = equipos.filter((e) => e.pendienteDeMi).length;
 
   return (
-    // torneos: los equipos son parte de los torneos y llevan su acento naranja
+    // torneos: los equipos son parte de los torneos y llevan su acento morado
     <Link href="/app/equipos" className="torneos flex min-h-14 items-center gap-3 rounded-2xl border border-neutral-800 bg-neutral-900/50 px-4 py-2 hover:bg-neutral-900">
       <Users aria-hidden="true" className="size-6 shrink-0 text-accent" />
       <span className="min-w-0 flex-1">

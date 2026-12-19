@@ -12,7 +12,7 @@ import { CLASE_DIALOGO } from "../components/DialogoConfirmar";
 import { pedir } from "../hooks/useTorneo";
 import { codigoLegible } from "../inscripcion/plaza";
 import { ParejaDTO, TorneoDTO } from "../types";
-import { enlaceTorneo } from "./AjustesTorneo";
+import { enlaceTorneo } from "./enlaces";
 import { useAccion } from "./useAccion";
 
 const boton = "flex h-11 cursor-pointer items-center gap-2 rounded-xl border border-neutral-700 px-3 text-sm font-semibold hover:bg-neutral-900 disabled:opacity-60";

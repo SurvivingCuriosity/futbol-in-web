@@ -7,6 +7,7 @@ import { EstadoError } from "@/src/shared/components/EstadoError";
 import { SelectorIdioma } from "@/src/shared/components/SelectorIdioma";
 import { useTranslations } from "next-intl";
 import { ResumenEquipos } from "@/src/features/equipos/ResumenEquipos";
+import { ResumenZona } from "@/src/features/zona/ResumenZona";
 import { TrayectoriaTorneos } from "@/src/features/torneos/components/TrayectoriaTorneos";
 import { MainInfo } from "./MainInfo";
 import { MisFutbolines } from "./MisFutbolines";
@@ -33,6 +34,7 @@ export const MiPerfilPage = ({ user }: { user: FullUser }) => {
         <Button label={t("perfil.salir")} variant="danger-outline" size="sm" onClick={logout} />
         <SelectorIdioma className="ml-auto" />
       </div>
+      <ResumenZona />
       <ResumenEquipos />
       <TrayectoriaTorneos conTitulo />
       <MisFutbolines futbolines={user.futbolines} />

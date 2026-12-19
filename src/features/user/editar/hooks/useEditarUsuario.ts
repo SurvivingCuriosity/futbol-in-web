@@ -42,6 +42,8 @@ export function useEditarUsuario() {
     onSuccess: (data) => {
       toast.success(t("actualizado"));
       qc.invalidateQueries({ queryKey: ["fullUser", data.id] });
+      // Foto y posición cuentan para el aviso de completar el perfil
+      qc.invalidateQueries({ queryKey: ["me"] });
     },
     onError: (err) => {
       const msg =

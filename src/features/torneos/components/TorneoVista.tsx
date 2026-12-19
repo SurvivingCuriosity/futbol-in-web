@@ -12,12 +12,13 @@ import { DialogoConfirmar } from "./DialogoConfirmar";
 import { MiResultado, Podio } from "./FinalTorneo";
 import { QrCode, UserMinus } from "lucide-react";
 import { PanelOrganizacion } from "../gestion/PanelOrganizacion";
-import { Inscripcion } from "../inscripcion/Inscripcion";
+import { Acceso, Inscripcion } from "../inscripcion/Inscripcion";
 import { ReclamarPlaza } from "../inscripcion/ReclamarPlaza";
 import { DialogoPlazas } from "../gestion/DialogoPlazas";
 import { HistorialTorneo } from "../gestion/HistorialTorneo";
 import { DialogoPartido } from "../partido/DialogoPartido";
 import { TarjetasPaso } from "../partido/TarjetasPaso";
+import { Aviso } from "./Aviso";
 import { Cuadro } from "./Cuadro";
 import { CuadroRondas } from "./CuadroRondas";
 import { TarjetaPartido } from "./TarjetaPartido";
@@ -25,6 +26,7 @@ import { TarjetaPartido } from "./TarjetaPartido";
 type Pestana = "control" | "cuadro" | "grupos" | "partidos" | "parejas" | "ajustes" | "historial";
 /** auto = por rondas en el móvil y cuadro completo en pantallas anchas */
 type VistaCuadro = "auto" | "rondas" | "completo";
+const CUADROS = ["ganadores", "perdedores", "final"] as const;
 
 type Props = {
   torneo: TorneoDTO;
@@ -33,6 +35,8 @@ type Props = {
   partidoInicial?: string;
   /** Código de una plaza sin cuenta que trae el enlace o el QR: abre el diálogo para vincularla */
   plazaInicial?: string;
+  /** El código del enlace y el del QR de inscripción con los que se llegó */
+  acceso?: Acceso;
 };
 
 const Punto = ({ color }: { color: string | null }) => (
@@ -44,7 +48,7 @@ const Punto = ({ color }: { color: string | null }) => (
 );
 
 /** Un torneo tal como lo ve cualquiera: cuadro, grupos, partidos y parejas */
-export function TorneoVista({ torneo, onPartido, partidoInicial, plazaInicial }: Props) {
+export function TorneoVista({ torneo, onPartido, partidoInicial, plazaInicial, acceso }: Props) {
   const t = useTranslations("torneos");
   const locale = useLocale();
   // shortcut: se muestra la primera categoría; el selector llega con los torneos grandes
@@ -65,6 +69,11 @@ export function TorneoVista({ torneo, onPartido, partidoInicial, plazaInicial }:
 
   const [pestana, setPestana] = useState<Pestana | null>(null);
   const [vistaCuadro, setVistaCuadro] = useState<VistaCuadro>("auto");
+  // Doble eliminación: se ve un cuadro cada vez, y se entra por el primero con algo por jugar
+  const esDoble = delCuadro.some((p) => p.cuadro);
+  const [cuadroElegido, setCuadroElegido] = useState<(typeof CUADROS)[number] | null>(null);
+  const cuadroVisto =
+    cuadroElegido ?? CUADROS.find((c) => delCuadro.some((p) => p.cuadro === c && p.estado !== "finalizado")) ?? "final";
   // Con los grupos en juego, lo que interesa al entrar es la clasificación
   // Quien lleva el torneo entra directo a las mesas mientras se juega
   const controla = torneo.estado === "en_curso" && ["creador", "organizador", "arbitro"].includes(torneo.miRol ?? "");
@@ -101,10 +110,9 @@ export function TorneoVista({ torneo, onPartido, partidoInicial, plazaInicial }:
       {texto}
     </button>
   );
-  const props = { partidos: delCuadro, parejas, miParejaId: torneo.miParejaId, onPartido: abrir };
+  const props = { partidos: esDoble ? delCuadro.filter((p) => p.cuadro === cuadroVisto) : delCuadro, parejas, miParejaId: torneo.miParejaId, onPartido: abrir };
 
-  return (
-    <div className="mx-auto flex min-h-full w-full max-w-6xl flex-col gap-4 p-3 md:p-6">
+  const cabecera = (
       <header className="flow-root shrink-0">
         {torneo.cartelUrl && (
           <a href={torneo.cartelUrl} target="_blank" rel="noreferrer" className="float-left mr-3 block">
@@ -126,13 +134,29 @@ export function TorneoVista({ torneo, onPartido, partidoInicial, plazaInicial }:
         <p className="mt-1 text-sm text-neutral-400">
           {fecha}
           {(torneo.spot?.nombre ?? torneo.lugar?.nombre) && ` · ${torneo.spot?.nombre ?? torneo.lugar?.nombre}`}
-          {" · "}
-          {t("resumen", { parejas: torneo.parejas.length, mesas: torneo.mesas.length })}
+          {!torneo.restringido && ` · ${t("resumen", { parejas: torneo.parejas.filter((p) => p.estado !== "pendiente").length, mesas: torneo.mesas.length })}`}
           {categoria && ` · ${t(`formato.${categoria.formato}`)}`}
         </p>
       </header>
+  );
 
-      <Inscripcion torneo={torneo} />
+  // Con el enlace a un torneo solo para participantes: lo justo para apuntarse o reclamar una plaza
+  if (torneo.restringido) {
+    return (
+      <div className="torneos mx-auto flex min-h-full w-full max-w-6xl flex-col gap-4 p-3 md:p-6">
+        {cabecera}
+        <Aviso>{t("privadoAviso")}</Aviso>
+        <Inscripcion torneo={torneo} acceso={acceso} />
+        <ReclamarPlaza torneo={torneo} codigoInicial={plazaInicial} />
+      </div>
+    );
+  }
+
+  return (
+    <div className="mx-auto flex min-h-full w-full max-w-6xl flex-col gap-4 p-3 md:p-6">
+      {cabecera}
+
+      <Inscripcion torneo={torneo} acceso={acceso} />
       <ReclamarPlaza torneo={torneo} codigoInicial={plazaInicial} />
       {organiza && categoria?.fase === "inscripcion" && <PanelOrganizacion torneo={torneo} />}
       {organiza && gruposJugados && <AbrirCuadro torneoId={torneo.id} />}
@@ -170,6 +194,24 @@ export function TorneoVista({ torneo, onPartido, partidoInicial, plazaInicial }:
           </p>
         ) : (
           <div className="flex min-h-0 flex-1 flex-col gap-3">
+            {esDoble && (
+              <div role="group" aria-label={t("cuadro.cual")} className="flex self-start rounded-xl border border-neutral-800 bg-neutral-900 p-[3px]">
+                {CUADROS.map((c) => (
+                  <button
+                    key={c}
+                    type="button"
+                    aria-pressed={c === cuadroVisto}
+                    onClick={() => setCuadroElegido(c)}
+                    className={cn(
+                      "h-10 flex-1 cursor-pointer whitespace-nowrap rounded-[9px] px-4 text-sm",
+                      c === cuadroVisto ? "bg-primary font-semibold text-neutral-950" : "text-neutral-300"
+                    )}
+                  >
+                    {t(`cuadro.${c}`)}
+                  </button>
+                ))}
+              </div>
+            )}
             <div
               role="group"
               aria-label={t("cuadro.vista")}
@@ -186,7 +228,7 @@ export function TorneoVista({ torneo, onPartido, partidoInicial, plazaInicial }:
               </span>
             </div>
             <div className={cn("overflow-y-auto", vistaCuadro === "auto" && "md:hidden", vistaCuadro === "completo" && "hidden")}>
-              <CuadroRondas {...props} />
+              <CuadroRondas key={cuadroVisto} {...props} />
             </div>
             <div
               className={cn(
@@ -196,7 +238,7 @@ export function TorneoVista({ torneo, onPartido, partidoInicial, plazaInicial }:
               )}
             >
               <div className="flex min-h-0 flex-1">
-                <Cuadro {...props} />
+                <Cuadro key={cuadroVisto} {...props} />
               </div>
               <p className="text-xs text-neutral-400">{t("cuadro.ayuda")}</p>
             </div>
@@ -300,7 +342,9 @@ export function TorneoVista({ torneo, onPartido, partidoInicial, plazaInicial }:
                     ? t("parejas.puesto", { puesto: p.puestoFinal })
                     : p.estado === "retirada"
                       ? t("parejas.retirada")
-                      : p.cabezaDeSerie && t("parejas.cabezaDeSerie", { numero: p.cabezaDeSerie })}
+                      : p.estado === "pendiente"
+                        ? t("parejas.pendiente")
+                        : p.cabezaDeSerie && t("parejas.cabezaDeSerie", { numero: p.cabezaDeSerie })}
                 </span>
                 {organiza && !p.equipoId && (
                   <button type="button" aria-label={t("plazas.abrir", { nombre: p.nombre })} onClick={() => setCuentasDe(p.id)} className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl text-neutral-400 hover:bg-neutral-800 hover:text-neutral-50">

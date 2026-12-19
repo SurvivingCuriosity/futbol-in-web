@@ -13,7 +13,7 @@ const pareja = (id: string, nombre: string): ParejaDTO => ({
 const torneo = (extra: Partial<TorneoDTO> = {}, categoria: Partial<CategoriaDTO> = {}): TorneoDTO => ({
   id: "t1", tipo: "bar", nombre: "Torneo del Bar Pepe", fecha: "2027-01-10T12:00:00.000Z",
   estado: "inscripcion", visibilidad: "publico", spot: null, inscripcionAbierta: true,
-  modoInscripcion: "contrasena", pausado: false, version: 1, mesas: [{ numero: 1 }],
+  modosInscripcion: ["contrasena"], pausado: false, version: 1, mesas: [{ numero: 1 }],
   categorias: [{
     id: "cat", nombre: "General", formato: "eliminatoria", fase: "inscripcion", numGrupos: null, pasan: null,
     formatoGrupos: null, formatoCuadro: { golesPorJuego: 7, mejorDe: 1 }, tercerPuesto: false, grupos: [], ...categoria,
@@ -34,7 +34,8 @@ const cambios = () =>
   fetchMock.mock.calls
     .filter(([, o]) => o?.method && o.method !== "GET")
     .map(([url, o]) => ({ url: String(url), metodo: o.method, cuerpo: o.body ? JSON.parse(o.body) : undefined }));
-const pintar = (t: TorneoDTO) => render(<Inscripcion torneo={t} />, { wrapper: createQueryWrapper() });
+const pintar = (t: TorneoDTO, acceso?: { enlace?: string; codigo?: string }) =>
+  render(<Inscripcion torneo={t} acceso={acceso} />, { wrapper: createQueryWrapper() });
 const abrir = async () => {
   await userEvent.click(screen.getByRole("button", { name: "Apuntarme" }));
   return within(screen.getByRole("dialog", { name: "Apuntarte al torneo" }));
@@ -123,6 +124,128 @@ describe("Inscripcion", () => {
     });
   });
 
+  describe("apuntarse con QR", () => {
+    const conQr = (extra: Partial<TorneoDTO> = {}) => torneo({ modosInscripcion: ["qr"], ...extra });
+
+    it("sin haber escaneado el QR explica que hay que escanearlo y no ofrece apuntarse", () => {
+      pintar(conQr());
+      expect(screen.getByText("Para apuntarte, escanea el QR del torneo.")).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Apuntarme" })).not.toBeInTheDocument();
+    });
+
+    it("con el código del QR basta con elegir equipo: no pide contraseña", async () => {
+      equipos = [equipo("e1", "Los Zurdos")];
+      pintar(conQr(), { codigo: "abc123" });
+      const d = await abrir();
+      await d.findByRole("radio", { name: /Los Zurdos/ });
+      expect(d.queryByLabelText("Contraseña del torneo")).not.toBeInTheDocument();
+      expect(d.getByText("Elige el equipo con el que vas a jugar.")).toBeInTheDocument();
+      await userEvent.click(d.getByRole("button", { name: "Apuntarme" }));
+      expect(cambios()).toEqual([{ url: expect.stringMatching(/\/torneos\/t1\/parejas$/), metodo: "POST", cuerpo: { equipoId: "e1", codigo: "abc123" } }]);
+    });
+
+    it("quien organiza se apunta con el código que ya tiene", async () => {
+      equipos = [equipo("e1", "Los Zurdos")];
+      pintar(conQr({ miRol: "creador", codigoInscripcion: "suyo" }));
+      const d = await abrir();
+      await d.findByRole("radio", { name: /Los Zurdos/ });
+      await userEvent.click(d.getByRole("button", { name: "Apuntarme" }));
+      expect(cambios()[0].cuerpo).toEqual({ equipoId: "e1", codigo: "suyo" });
+    });
+
+    it("sin sesión, entrar no pierde ni el enlace ni el código del QR", () => {
+      setAuthMock({ user: null, token: null });
+      pintar(conQr(), { enlace: "tok", codigo: "abc123" });
+      expect(screen.getByRole("link", { name: "Inicia sesión para apuntarte" })).toHaveAttribute(
+        "href",
+        `/app/login?next=${encodeURIComponent("/app/torneos/t1?t=tok&i=abc123")}`
+      );
+    });
+  });
+
+  describe("apuntarse libre", () => {
+    it("se elige equipo y ya está; si el torneo se ve con enlace, lo manda", async () => {
+      equipos = [equipo("e1", "Los Zurdos")];
+      pintar(torneo({ modosInscripcion: ["libre"], visibilidad: "privado" }), { enlace: "tok" });
+      const d = await abrir();
+      await d.findByRole("radio", { name: /Los Zurdos/ });
+      expect(d.queryByLabelText("Contraseña del torneo")).not.toBeInTheDocument();
+      await userEvent.click(d.getByRole("button", { name: "Apuntarme" }));
+      expect(cambios()[0].cuerpo).toEqual({ equipoId: "e1", enlace: "tok" });
+    });
+  });
+
+  describe("apuntarse con aprobación", () => {
+    const conAprobacion = (extra: Partial<TorneoDTO> = {}) => torneo({ modosInscripcion: ["aprobacion"], ...extra });
+
+    it("se pide plaza con un equipo", async () => {
+      equipos = [equipo("e1", "Los Zurdos")];
+      pintar(conAprobacion());
+      expect(screen.getByText("Quien organiza acepta a cada pareja.")).toBeInTheDocument();
+      await userEvent.click(screen.getByRole("button", { name: "Pedir plaza" }));
+      const d = within(screen.getByRole("dialog", { name: "Pedir plaza" }));
+      await d.findByRole("radio", { name: /Los Zurdos/ });
+      await userEvent.click(d.getByRole("button", { name: "Pedir plaza" }));
+      expect(cambios()[0].cuerpo).toEqual({ equipoId: "e1" });
+    });
+
+    it("con la plaza pedida dice que falta que acepten, y deja retirar la solicitud", async () => {
+      pintar(conAprobacion({ parejas: [{ ...pareja("p1", "Los Zurdos"), estado: "pendiente" }], miParejaId: "p1" }));
+      expect(screen.getByText("Habéis pedido plaza con Los Zurdos. Falta que os acepten.")).toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "Pedir plaza" })).not.toBeInTheDocument();
+      await userEvent.click(screen.getByRole("button", { name: "Retirar solicitud" }));
+      await userEvent.click(within(screen.getByRole("dialog", { name: "¿Retirar la solicitud?" })).getByRole("button", { name: "Sí, retirarla" }));
+      expect(cambios()).toEqual([{ url: expect.stringMatching(/\/torneos\/t1\/parejas\/p1$/), metodo: "DELETE", cuerpo: undefined }]);
+    });
+
+    it("una solicitud sin aceptar no llena el torneo", () => {
+      pintar(torneo({ modosInscripcion: ["aprobacion"], parejas: [pareja("p1", "A"), { ...pareja("p2", "B"), estado: "pendiente" }] }, { plazas: 2 }));
+      expect(screen.getByRole("button", { name: "Pedir plaza" })).toBeInTheDocument();
+    });
+  });
+
+  describe("con varias formas a la vez", () => {
+    const con = (modosInscripcion: TorneoDTO["modosInscripcion"], extra: Partial<TorneoDTO> = {}) => torneo({ modosInscripcion, ...extra });
+    beforeEach(() => {
+      equipos = [equipo("e1", "Los Zurdos")];
+    });
+
+    it("QR y contraseña, habiendo escaneado: entra sin escribir nada", async () => {
+      pintar(con(["qr", "contrasena"]), { codigo: "abc123" });
+      const d = await abrir();
+      await d.findByRole("radio", { name: /Los Zurdos/ });
+      expect(d.queryByLabelText("Contraseña del torneo")).not.toBeInTheDocument();
+      await userEvent.click(d.getByRole("button", { name: "Apuntarme" }));
+      expect(cambios()[0].cuerpo).toEqual({ equipoId: "e1", codigo: "abc123" });
+    });
+
+    it("QR y contraseña, sin escanear: pide la contraseña", async () => {
+      pintar(con(["qr", "contrasena"]));
+      const d = await abrir();
+      await d.findByRole("radio", { name: /Los Zurdos/ });
+      await userEvent.click(d.getByRole("button", { name: "Apuntarme" }));
+      expect(d.getByText("Escribe la contraseña que te ha dado quien organiza.")).toBeInTheDocument();
+      await userEvent.type(d.getByLabelText("Contraseña del torneo"), "futbolin");
+      await userEvent.click(d.getByRole("button", { name: "Apuntarme" }));
+      expect(cambios()[0].cuerpo).toEqual({ equipoId: "e1", password: "futbolin" });
+    });
+
+    it("contraseña y aprobación: con la contraseña entra; sin ella pide plaza", async () => {
+      pintar(con(["contrasena", "aprobacion"]));
+      const d = await abrir();
+      await d.findByRole("radio", { name: /Los Zurdos/ });
+      expect(d.getByText("Si no tienes la contraseña, déjala vacía y pedirás plaza.")).toBeInTheDocument();
+      await userEvent.click(d.getByRole("button", { name: "Apuntarme" }));
+      expect(cambios()[0].cuerpo).toEqual({ equipoId: "e1" });
+    });
+
+    it("QR y aprobación, sin escanear: pide plaza", async () => {
+      pintar(con(["qr", "aprobacion"]));
+      expect(screen.getByRole("button", { name: "Pedir plaza" })).toBeInTheDocument();
+      expect(screen.queryByText("Para apuntarte, escanea el QR del torneo.")).not.toBeInTheDocument();
+    });
+  });
+
   describe("cuando no toca apuntarse", () => {
     it("sin sesión invita a entrar y vuelve luego al torneo", () => {
       setAuthMock({ user: null, token: null });
@@ -132,13 +255,13 @@ describe("Inscripcion", () => {
     });
 
     it("si las parejas las añade quien organiza, lo dice y no ofrece apuntarse", () => {
-      pintar(torneo({ modoInscripcion: "manual" }));
+      pintar(torneo({ modosInscripcion: ["manual"] }));
       expect(screen.getByText("En este torneo las parejas las apunta quien organiza. Pídele que te añada.")).toBeInTheDocument();
       expect(screen.queryByRole("button", { name: "Apuntarme" })).not.toBeInTheDocument();
     });
 
     it("a quien organiza un torneo de alta manual no le dice nada: ya tiene su panel", () => {
-      const { container } = pintar(torneo({ modoInscripcion: "manual", miRol: "creador" }));
+      const { container } = pintar(torneo({ modosInscripcion: ["manual"], miRol: "creador" }));
       expect(container).toBeEmptyDOMElement();
     });
 

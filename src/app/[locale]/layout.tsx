@@ -1,3 +1,4 @@
+import { PaletaGuardada } from "@/src/features/paletas/PaletaGuardada";
 import type { Metadata } from "next";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -68,6 +69,8 @@ export default async function RootLayout({
         />
         <link rel="preconnect" href="https://api-gateway.umami.dev" />
         <Toaster toastOptions={{ duration: 2000 }} />
+        {/* Combinación de colores de prueba elegida en /paletas */}
+        {process.env.NODE_ENV !== "production" && <PaletaGuardada />}
         <NextIntlClientProvider>{children}</NextIntlClientProvider>
       </body>
     </html>

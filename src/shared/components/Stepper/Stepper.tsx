@@ -20,7 +20,7 @@ type Props = {
 /**
  * Indicador de pasos de un proceso. Solo pinta y avisa de a qué paso se quiere ir:
  * quien lo usa guarda el paso actual y decide si se puede avanzar.
- * Toma el color de acento de donde esté (verde en la app, naranja en torneos).
+ * Toma el color de acento de donde esté (verde en la app, morado en torneos).
  */
 export function Stepper({ pasos, actual, alcanzado = actual, onIr, nombre, className }: Props) {
   const t = useTranslations("common.stepper");

@@ -62,7 +62,7 @@ export function SelectorSitio({ sitio, onChange, error }: Props) {
   return (
     <fieldset>
       <legend className="mb-1 text-lg font-bold">{t("sitio")}</legend>
-      <p className="mb-3 text-sm text-neutral-400">{t("sitioOpcional")}</p>
+      <p className="mb-3 text-sm text-neutral-400">{t("sitioAyuda")}</p>
       <div className="flex flex-col gap-3 sm:flex-row">
         {pestana("bar", t("sitioBar"), t("sitioBarTexto"))}
         {pestana("otro", t("sitioOtro"), t("sitioOtroTexto"))}
@@ -126,7 +126,6 @@ export function SelectorSitio({ sitio, onChange, error }: Props) {
               placeholder={t("nombreSitioEjemplo")}
               onChange={(e) => onChange({ ...otro, tipo: "otro", nombre: e.target.value })}
             />
-            {error}
           </div>
           <div>
             <span className={etiqueta}>{t("direccion")}</span>
@@ -165,6 +164,7 @@ export function SelectorSitio({ sitio, onChange, error }: Props) {
           </div>
         </div>
       )}
+      {error}
     </fieldset>
   );
 }

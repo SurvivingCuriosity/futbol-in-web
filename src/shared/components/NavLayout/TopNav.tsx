@@ -11,9 +11,9 @@ import { HamburguerIcon } from "./HamburguerIcon";
 import { HamburguerMenu } from "./HamburguerMenu";
 
 const ENLACES = [
+  { href: "/#torneos", clave: "torneos" },
   { href: "/#caracteristicas", clave: "caracteristicas" },
   { href: "/#how-it-works", clave: "comoFunciona" },
-  { href: "/#torneos", clave: "torneos" },
   { href: "/#cities", clave: "ciudades" },
   { href: "/#marcas", clave: "marcas" },
   { href: "/#descargar", clave: "descargar" },

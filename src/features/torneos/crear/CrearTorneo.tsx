@@ -4,18 +4,25 @@ import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { useRouter } from "@/src/i18n/navigation";
 import { queryClient } from "@/src/shared/client/queryClient";
 import { cn } from "@/src/shared/utils/cn";
+import { Beer, Globe, Link2, Trophy, Users } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Stepper } from "@/src/shared/components/Stepper/Stepper";
+import { Aviso } from "../components/Aviso";
 import { Contador } from "../components/Contador";
 import { pedir } from "../hooks/useTorneo";
-import { CamposFormato, CamposParejas, Opcion } from "./CamposFormato";
+import { CamposFormato, CamposParejas, Opcion, ParteFormato } from "./CamposFormato";
 import { SelectorSitio } from "./SelectorSitio";
+import { CamposInscripcion, claveResumen } from "./CamposInscripcion";
 import { aCuerpo, ajustar, Borrador, BORRADOR_INICIAL, Campo, errores, LIMITES, prever } from "./formulario";
 
-const PASOS = ["torneo", "lugar", "parejas", "formato", "inscripcion", "resumen"] as const;
-/** En qué paso del asistente vive cada campo que puede fallar */
-const PASO_DE: Record<Campo, number> = { nombre: 0, fecha: 0, sitio: 1, password: 4 };
+// Primero cómo se juega y al final cómo se llama, qué día y dónde: nombre, día y sitio van en una sola pantalla.
+type Pantalla = "parejas" | ParteFormato | "visibilidad" | "inscripcion" | "torneo" | "resumen";
+/** Los detalles del formato: las únicas pantallas con barra de pasos. Cuáles salen depende de lo elegido antes. */
+const CON_BARRA: Pantalla[] = ["grupos", "eliminacion", "partidos"];
+const DE_FORMATO: Pantalla[] = ["juego", ...CON_BARRA];
+/** En qué pantalla del asistente vive cada campo que puede fallar */
+const PASO_DE: Record<Campo, Pantalla> = { nombre: "torneo", fecha: "torneo", sitio: "torneo", password: "inscripcion" };
 const ID_DE: Record<Campo, string> = { nombre: "torneo-nombre", fecha: "torneo-dia", sitio: "torneo-sitio", password: "torneo-password" };
 const INSTAGRAM = "https://www.instagram.com/futbolinapp/";
 
@@ -23,6 +30,9 @@ const campo =
   "h-12 w-full rounded-xl border border-neutral-700 bg-neutral-900 px-4 text-base text-neutral-50 placeholder:text-neutral-500 focus:border-accent focus:outline-none";
 const etiqueta = "mb-1.5 block text-sm font-medium text-neutral-300";
 const titulo = "mb-3 text-lg font-bold";
+// Los botones van siempre abajo (mt-auto) y no se mueven al bajar por un paso largo (sticky). En el móvil quedan por encima del
+// menú inferior, que tapa los últimos 5rem de la página (el pb-20 de la ruta).
+const pie = "sticky bottom-20 z-10 -mx-3 -mb-3 mt-auto flex gap-3 border-t border-neutral-800 bg-neutral-950 p-3 md:bottom-0 md:-mx-6 md:-mb-6 md:px-6";
 
 /**
  * Crear un torneo, paso a paso: un bloque de decisiones cada vez y un resumen
@@ -35,6 +45,8 @@ export function CrearTorneo({ puedeGrandes }: { puedeGrandes: boolean }) {
   const router = useRouter();
   const { token } = useAuth();
   const [b, setB] = useState<Borrador>(BORRADOR_INICIAL);
+  /** Antes de los pasos se elige solo el tipo de torneo */
+  const [empezado, setEmpezado] = useState(false);
   const [paso, setPaso] = useState(0);
   const [alcanzado, setAlcanzado] = useState(0);
   /** Los errores de un campo no se enseñan hasta que la persona intenta seguir */
@@ -48,12 +60,21 @@ export function CrearTorneo({ puedeGrandes }: { puedeGrandes: boolean }) {
     if (enfocar) document.getElementById(ID_DE[enfocar.campo])?.focus();
   }, [enfocar]);
 
-  const cambiar = (cambios: Partial<Borrador>) => setB((previo) => ajustar({ ...previo, ...cambios }));
+  const cambiar = (cambios: Partial<Borrador>) => {
+    setB((previo) => ajustar({ ...previo, ...cambios }));
+    // Otro formato son otras pantallas después: lo ya recorrido deja de valer
+    if (cambios.formato) setAlcanzado(paso);
+  };
   const fallos = errores(b);
   const error = (c: Campo, mensaje: string) =>
     avisar && fallos[c] ? <p className="mt-1.5 text-sm text-red-400">{mensaje}</p> : null;
   const conGrupos = b.formato === "grupos_eliminatoria";
+  const PASOS: Pantalla[] = ["parejas", "juego", ...(conGrupos ? (["grupos"] as const) : []), "eliminacion", "partidos", "visibilidad", "inscripcion", "torneo", "resumen"];
+  const pantalla = PASOS[paso];
   const ultimo = PASOS.length - 1;
+  const parteFormato = DE_FORMATO.includes(pantalla) ? (pantalla as ParteFormato) : undefined;
+  const conBarra = PASOS.filter((p) => CON_BARRA.includes(p));
+  const primeroConBarra = PASOS.indexOf(conBarra[0]);
 
   const ir = (destino: number) => {
     setPaso(destino);
@@ -62,7 +83,7 @@ export function CrearTorneo({ puedeGrandes }: { puedeGrandes: boolean }) {
 
   /** Avanza si al paso actual no le falta nada; si le falta, lo señala */
   const siguiente = () => {
-    const pendiente = (Object.keys(fallos) as Campo[]).find((c) => PASO_DE[c] === paso);
+    const pendiente = (Object.keys(fallos) as Campo[]).find((c) => PASO_DE[c] === pantalla);
     setAvisar(!!pendiente);
     if (pendiente) setEnfocar({ campo: pendiente });
     else ir(paso + 1);
@@ -75,7 +96,7 @@ export function CrearTorneo({ puedeGrandes }: { puedeGrandes: boolean }) {
     const [primero] = Object.keys(fallos) as Campo[];
     if (primero) {
       setAvisar(true);
-      setPaso(PASO_DE[primero]);
+      setPaso(PASOS.indexOf(PASO_DE[primero]));
       setEnfocar({ campo: primero });
       return;
     }
@@ -123,40 +144,64 @@ export function CrearTorneo({ puedeGrandes }: { puedeGrandes: boolean }) {
     </div>
   );
 
-  return (
-    <form onSubmit={enviar} noValidate className="mx-auto w-full max-w-2xl p-3 md:p-6">
-      <h1 className="text-2xl font-black text-accent md:text-3xl">{t("titulo")}</h1>
-      <Stepper
-        className="mt-5"
-        nombre={t("pasosNombre")}
-        pasos={PASOS.map((clave) => t(`pasos.${clave}`))}
-        actual={paso}
-        alcanzado={alcanzado}
-        onIr={ir}
-      />
+  const sinAcceso = b.tipo === "grande" && !puedeGrandes;
+  if (!empezado) {
+    return (
+      // key: sin ella React reutiliza el botón "Atrás" como "Comenzar" en pleno clic, y el navegador envía el formulario y vuelve a entrar
+      <form
+        key="tipo"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (!sinAcceso) setEmpezado(true);
+        }}
+        className="mx-auto flex w-full max-w-2xl flex-1 flex-col p-3 md:p-6"
+      >
+        <h1 className="text-2xl font-black text-accent md:text-3xl">{t("titulo")}</h1>
+        <fieldset className="mt-6">
+          <legend className={titulo}>{t("tipo")}</legend>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Opcion grupo="tipo" elegida={b.tipo === "bar"} onElegir={() => cambiar({ tipo: "bar" })} nombre={t("tipoBar")} texto={t("tipoBarTexto")} delante={<Beer aria-hidden="true" className="size-10" strokeWidth={1.5} />} />
+            <Opcion grupo="tipo" elegida={b.tipo === "grande"} onElegir={() => cambiar({ tipo: "grande" })} nombre={t("tipoGrande")} texto={t("tipoGrandeTexto")} delante={<Trophy aria-hidden="true" className="size-10" strokeWidth={1.5} />} />
+          </div>
+        </fieldset>
+        {/* Siempre montado: así el lector de pantalla anuncia el aviso cuando aparece */}
+        <p role="status" className={cn("mb-8 mt-4 rounded-xl border border-neutral-700 bg-neutral-900 p-4 text-sm text-neutral-300", !sinAcceso && "hidden")}>
+          {sinAcceso &&
+            t.rich("tipoGrandeCerrado", {
+              ig: (c) => (
+                <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="cursor-pointer font-semibold text-accent underline">
+                  {c}
+                </a>
+              ),
+            })}
+        </p>
+        <div className={pie}>
+        <button type="submit" disabled={sinAcceso} className="h-12 w-full cursor-pointer rounded-xl bg-accent font-semibold text-accent-foreground hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-50">
+          {t("comenzar")}
+        </button>
+        </div>
+      </form>
+    );
+  }
 
-      <div className="mt-6">
-        <section hidden={paso !== 0}>
-          <fieldset>
-            <legend className={titulo}>{t("tipo")}</legend>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Opcion grupo="tipo" elegida={b.tipo === "bar"} onElegir={() => cambiar({ tipo: "bar", numMesas: Math.min(b.numMesas, LIMITES.MESAS_BAR) })} nombre={t("tipoBar")} texto={t("tipoBarTexto")} />
-              <Opcion grupo="tipo" elegida={b.tipo === "grande"} onElegir={() => cambiar({ tipo: "grande" })} nombre={t("tipoGrande")} texto={t("tipoGrandeTexto")}
-                disabled={!puedeGrandes}
-                nota={
-                  !puedeGrandes &&
-                  t.rich("tipoGrandeCerrado", {
-                    ig: (c) => (
-                      <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="cursor-pointer font-semibold text-accent underline">
-                        {c}
-                      </a>
-                    ),
-                  })
-                }
-              />
-            </div>
-          </fieldset>
-          <div className="mt-6 grid gap-4 sm:grid-cols-[1fr_12rem]">
+  return (
+    <form key="pasos" onSubmit={enviar} noValidate className="mx-auto flex w-full max-w-2xl flex-1 flex-col p-3 md:p-6">
+      <h1 className="text-2xl font-black text-accent md:text-3xl">{t("titulo")}</h1>
+      {conBarra.includes(pantalla) && (
+        <Stepper
+          className="mt-5"
+          nombre={t("pasosNombre")}
+          pasos={conBarra.map((clave) => t(`pasos.${clave}`))}
+          actual={paso - primeroConBarra}
+          alcanzado={alcanzado - primeroConBarra}
+          onIr={(i) => ir(i + primeroConBarra)}
+        />
+      )}
+
+      {/* flex-1: lo que venga después queda abajo, pegado a los botones */}
+      <div className="mt-6 flex-1 pb-8">
+        <section hidden={pantalla !== "torneo"}>
+          <div className="grid gap-4 sm:grid-cols-[1fr_12rem]">
             <div>
               <label htmlFor="torneo-nombre" className={etiqueta}>{t("nombre")}</label>
               <input id="torneo-nombre" className={campo} value={b.nombre} maxLength={60} placeholder={t("nombreEjemplo")} onChange={(e) => cambiar({ nombre: e.target.value })} />
@@ -171,19 +216,19 @@ export function CrearTorneo({ puedeGrandes }: { puedeGrandes: boolean }) {
           </div>
         </section>
 
-        <section hidden={paso !== 1}>
+        <section hidden={pantalla !== "torneo"} className="mt-8">
           <SelectorSitio sitio={b.sitio} onChange={(sitio) => cambiar({ sitio })} error={error("sitio", t("errorSitio"))} />
           <h2 className={cn(titulo, "mt-8")}>{t("mesasTitulo")}</h2>
-          <Contador nombre={t("mesas")} valor={b.numMesas} min={1} max={b.tipo === "bar" ? LIMITES.MESAS_BAR : 100} menos={t("menosMesas")} mas={t("masMesas")} onChange={(numMesas) => cambiar({ numMesas })} />
+          <Contador nombre={t("mesas")} valor={b.numMesas} min={1} max={LIMITES.MESAS} menos={t("menosMesas")} mas={t("masMesas")} onChange={(numMesas) => cambiar({ numMesas })} />
           <p className="text-sm text-neutral-400">{t("mesasAyuda")}</p>
         </section>
 
-        <section hidden={paso !== 2}>
+        <section hidden={pantalla !== "parejas"}>
           <CamposParejas b={b} cambiar={cambiar} />
         </section>
 
-        <section hidden={paso !== 3}>
-          <CamposFormato b={b} cambiar={cambiar} />
+        <section hidden={!parteFormato}>
+          {parteFormato && <CamposFormato b={b} cambiar={cambiar} parte={parteFormato} />}
           {b.parejasSabidas && (
             <section aria-labelledby="torneo-cuentas" className="mt-6 rounded-2xl border border-accent/30 bg-accent/5 p-4">
               <h2 id="torneo-cuentas" className="mb-2 text-sm font-semibold text-accent">{t("conParejas", { n: b.parejas })}</h2>
@@ -192,28 +237,34 @@ export function CrearTorneo({ puedeGrandes }: { puedeGrandes: boolean }) {
           )}
         </section>
 
-        <section hidden={paso !== 4}>
+        <section hidden={pantalla !== "visibilidad"}>
           <fieldset>
-            <legend className={titulo}>{t("inscripcion")}</legend>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Opcion grupo="modo" elegida={b.modo === "contrasena"} onElegir={() => cambiar({ modo: "contrasena" })} nombre={t("conContrasena")} texto={t("conContrasenaTexto")} />
-              <Opcion grupo="modo" elegida={b.modo === "manual"} onElegir={() => cambiar({ modo: "manual" })} nombre={t("manual")} texto={t("manualTexto")} />
+            <legend className={titulo}>{t("visibilidad")}</legend>
+            <div className="flex flex-col gap-3">
+              <Opcion grupo="visibilidad" elegida={b.visibilidad === "publico"} onElegir={() => cambiar({ visibilidad: "publico" })} nombre={t("publico")} texto={t("publicoTexto")} delante={<Globe aria-hidden="true" className="size-10" strokeWidth={1.5} />} />
+              <Opcion grupo="visibilidad" elegida={b.visibilidad === "privado"} onElegir={() => cambiar({ visibilidad: "privado" })} nombre={t("privado")} texto={t("privadoTexto")} delante={<Link2 aria-hidden="true" className="size-10" strokeWidth={1.5} />} />
+              <Opcion grupo="visibilidad" elegida={b.visibilidad === "participantes"} onElegir={() => cambiar({ visibilidad: "participantes" })} nombre={t("participantes")} texto={t("participantesTexto")} delante={<Users aria-hidden="true" className="size-10" strokeWidth={1.5} />} />
             </div>
           </fieldset>
-          {b.modo === "contrasena" && (
-            <div className="mt-4">
-              <label htmlFor="torneo-password" className={etiqueta}>{t("password")}</label>
-              {/* Texto a la vista: es una contraseña para compartir en el bar, no un secreto personal */}
-              <input id="torneo-password" className={campo} value={b.password} maxLength={40} autoComplete="off" onChange={(e) => cambiar({ password: e.target.value })} />
-              {error("password", t("errorPassword"))}
-            </div>
-          )}
-          <fieldset className="mt-8">
-            <legend className={titulo}>{t("visibilidad")}</legend>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <Opcion grupo="visibilidad" elegida={b.visibilidad === "publico"} onElegir={() => cambiar({ visibilidad: "publico" })} nombre={t("publico")} texto={t("publicoTexto")} />
-              <Opcion grupo="visibilidad" elegida={b.visibilidad === "privado"} onElegir={() => cambiar({ visibilidad: "privado" })} nombre={t("privado")} texto={t("privadoTexto")} />
-            </div>
+        </section>
+
+        <section hidden={pantalla !== "inscripcion"}>
+          <fieldset>
+            <legend className={titulo}>{t("inscripcion")}</legend>
+            <p className="-mt-2 mb-3 text-sm text-neutral-400">{t("inscripcionAyuda")}</p>
+            <CamposInscripcion
+              visibilidad={b.visibilidad}
+              modos={b.modos}
+              onModos={(modos) => cambiar({ modos })}
+              contrasena={
+                <div className="mt-3">
+                  <label htmlFor="torneo-password" className={etiqueta}>{t("password")}</label>
+                  {/* Texto a la vista: es una contraseña para compartir en el bar, no un secreto personal */}
+                  <input id="torneo-password" className={campo} value={b.password} maxLength={40} autoComplete="off" onChange={(e) => cambiar({ password: e.target.value })} />
+                  {error("password", t("errorPassword"))}
+                </div>
+              }
+            />
           </fieldset>
         </section>
 
@@ -237,20 +288,22 @@ export function CrearTorneo({ puedeGrandes }: { puedeGrandes: boolean }) {
               <>
                 <span className="block">{t(conGrupos ? "grupos" : "eliminatoria")}</span>
                 <ul className="mt-0.5 flex flex-col gap-0.5 text-sm text-neutral-400">
+                  <li>{t(b.eliminacion === "doble" ? "dobleKo" : "koDirecto")}</li>
                   {conGrupos && !b.parejasSabidas && <li>{t("resumenGruposAlEmpezar")}</li>}
                   {gruposSabidos && <li>{b.pasan === "todas" ? t("resumenGruposTodas", { grupos: b.numGrupos }) : t("resumenGruposPasan", { grupos: b.numGrupos, pasan: b.pasan })}</li>}
                   {conGrupos && <li>{t("resumenRonda", { ronda: t("partidosGrupo"), como: mejorDe(b.mejorDeGrupos), n: b.golesGrupos })}</li>}
                   <li>{t("resumenRonda", { ronda: t("partidosCuadro"), como: mejorDe(b.mejorDe), n: b.goles })}</li>
-                  {b.rondasPropias && <li>{t("resumenRonda", { ronda: t("semifinales"), como: mejorDe(b.semifinal.mejorDe), n: b.semifinal.goles })}</li>}
-                  {b.rondasPropias && <li>{t("resumenRonda", { ronda: t("final"), como: mejorDe(b.final.mejorDe), n: b.final.goles })}</li>}
-                  {b.tercerPuesto && <li>{t("tercerPuesto")}</li>}
+                  {b.semifinalPropia && <li>{t("resumenRonda", { ronda: t("semifinales"), como: mejorDe(b.semifinal.mejorDe), n: b.semifinal.goles })}</li>}
+                  {b.finalPropia && <li>{t("resumenRonda", { ronda: t("final"), como: mejorDe(b.final.mejorDe), n: b.final.goles })}</li>}
+                  {b.tercerPuesto && b.eliminacion === "simple" && <li>{t("tercerPuesto")}</li>}
+                  {b.eliminacion === "doble" && conGrupos && b.repesca && <li>{t("repescaPregunta")} {t("repescaBajan")}</li>}
                 </ul>
               </>
             ))}
             {dato(t("pasos.inscripcion"), (
               <>
-                <span className="block">{t(b.modo === "contrasena" ? "conContrasena" : "manual")}</span>
-                <span className="block text-sm text-neutral-400">{t("visibleEs", { quien: t(b.visibilidad === "publico" ? "publico" : "privado").toLowerCase() })}</span>
+                <span className="block">{t(claveResumen(b.modos))}</span>
+                <span className="block text-sm text-neutral-400">{t("visibleEs", { quien: b.visibilidad === "participantes" ? t("participantesQuien") : t(b.visibilidad).toLowerCase() })}</span>
               </>
             ))}
           </dl>
@@ -259,12 +312,16 @@ export function CrearTorneo({ puedeGrandes }: { puedeGrandes: boolean }) {
         </section>
       </div>
 
-      <div className="mt-8 flex gap-3">
-        {paso > 0 && (
-          <button type="button" onClick={() => setPaso(paso - 1)} className="h-12 flex-1 cursor-pointer rounded-xl border border-neutral-700 font-semibold hover:bg-neutral-900">
-            {t("atras")}
-          </button>
-        )}
+      {pantalla === "grupos" && !b.parejasSabidas && (
+        <div className="mb-3">
+          <Aviso>{t("gruposAlEmpezar")}</Aviso>
+        </div>
+      )}
+      <div className={pie}>
+        {/* Desde el primer paso se vuelve a elegir el tipo de torneo, sin perder lo escrito */}
+        <button type="button" onClick={() => (paso > 0 ? setPaso(paso - 1) : setEmpezado(false))} className="h-12 flex-1 cursor-pointer rounded-xl border border-neutral-700 font-semibold hover:bg-neutral-900">
+          {t("atras")}
+        </button>
         {/* Los dos envían el formulario: así Intro en cualquier campo hace lo mismo que el botón del paso */}
         {paso < ultimo ? (
           <button type="submit" className="h-12 flex-2 cursor-pointer rounded-xl bg-accent font-semibold text-accent-foreground hover:bg-accent/90">

@@ -23,14 +23,14 @@ export const LandingPage = ({
   return (
     <main className="min-h-screen">
       <Hero spots={spots} users={nUsuarios}/>
+      <TorneosSeccion />
       <Features />
       <HowItWorks />
-      <TorneosSeccion />
-      <Ranking ranking={ranking} />
       <FutbolinesCities />
       <EnlacesLocalidades localidades={buildLocalidades(spots)} />
       <FutbolinesMarcas />
       <CTA />
+      <Ranking ranking={ranking} />
       <Footer />
     </main>
   );

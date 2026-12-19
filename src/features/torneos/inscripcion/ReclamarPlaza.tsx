@@ -45,7 +45,8 @@ export function ReclamarPlaza({ torneo, codigoInicial }: Props) {
     retry: false,
   });
 
-  const quedanPlazas = torneo.parejas.some((p) => !p.equipoId && p.jugadores.some((j) => !j.userId));
+  // Visto con el enlace un torneo solo para participantes no se sabe quién hay: el código es justo cómo se entra
+  const quedanPlazas = torneo.restringido || torneo.parejas.some((p) => !p.equipoId && p.jugadores.some((j) => !j.userId));
   const ofrecer = !!token && !torneo.miParejaId && quedanPlazas;
   if (!abierto && !ofrecer) return null;
 

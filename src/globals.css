@@ -17,13 +17,13 @@
   --secondary-foreground: var(--color-neutral-900);
   --muted: oklch(0.95 0 0);
   --muted-foreground: oklch(0.5 0 0);
-  --accent: #6ed559;
+  --accent: var(--verde);
   --accent-foreground: var(--color-neutral-950);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.9 0 0);
   --input: oklch(0.9 0 0);
-  --ring: #6ed559;
+  --ring: var(--verde);
   --radius: 0.75rem;
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -53,13 +53,13 @@
   --secondary-foreground: oklch(0.98 0 0);
   --muted: oklch(0.2 0 0);
   --muted-foreground: oklch(0.6 0 0);
-  --accent: #6ed559;
+  --accent: var(--verde);
   --accent-foreground: var(--color-neutral-950);
   --destructive: oklch(0.5 0.2 25);
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.22 0 0);
   --input: oklch(0.22 0 0);
-  --ring: #6ed559;
+  --ring: var(--verde);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
@@ -160,12 +160,36 @@
     --color-primary-700: #207d00;
     --color-primary-800: #0f4900;
     --color-primary-900: #031f00; */
-/* Todo lo de torneos lleva acento naranja en vez del verde de la aplicación */
+/*
+ * Los dos colores de la marca. El verde (lima) es el acento de la aplicación y el
+ * morado (orquídea) el de todo lo de torneos. En prueba para la v2: antes eran
+ * #6ed559 y #cd77f8.
+ */
 :root {
-  --acento: #6ed559;
+  --verde: #a3e635;
+  --morado: #e879f9;
+  --acento: var(--verde);
 }
 .torneos {
-  --acento: #fc9403;
-  --accent: #fc9403;
+  --acento: var(--morado);
+  --accent: var(--morado);
 }
+
+/*
+ * Combinaciones candidatas para la v2, para compararlas en /paletas. Valen sobre
+ * <html> (toda la web) y sobre cualquier caja (una columna de la comparación).
+ * shortcut: son de prueba; al elegir una, sus dos valores pasan a :root y esto se borra.
+ */
+[data-paleta] {
+  --acento: var(--verde);
+  --accent: var(--verde);
+  --ring: var(--verde);
+}
+[data-paleta="1"] { --verde: #6ed559; --morado: #cd77f8; }
+[data-paleta="2"] { --verde: #6ed559; --morado: #a78bfa; }
+[data-paleta="3"] { --verde: #6ed559; --morado: #e879f9; }
+[data-paleta="4"] { --verde: #a3e635; --morado: #b18cff; }
+[data-paleta="5"] { --verde: #34d399; --morado: #dd8bf7; }
+[data-paleta="6"] { --verde: #a3e635; --morado: #e879f9; }
+
 

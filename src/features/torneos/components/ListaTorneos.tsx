@@ -29,10 +29,10 @@ export function ListaTorneos({ torneos, base = "/torneo", terminados = false }: 
         <p className="text-lg font-semibold">{t("explorar.vacio")}</p>
         <p className="mt-2 text-muted-foreground">
           {t.rich("explorar.organizar", {
-            ig: (c) => (
-              <a href="https://www.instagram.com/futbolinapp/" target="_blank" rel="noreferrer" className="font-semibold text-accent underline">
+            crear: (c) => (
+              <Link href="/app/torneos/crear" className="font-semibold text-accent underline">
                 {c}
-              </a>
+              </Link>
             ),
           })}
         </p>
@@ -55,7 +55,7 @@ export function ListaTorneos({ torneos, base = "/torneo", terminados = false }: 
             <div className="min-w-0 flex-1">
               <p className="truncate text-lg font-semibold">{x.nombre}</p>
               <p className="truncate text-sm text-muted-foreground">
-                {[fecha.format(new Date(x.fecha)), [x.spot?.nombre ?? x.lugar?.nombre, x.spot?.ciudad].filter(Boolean).join(" · ")]
+                {[fecha.format(new Date(x.fecha)), [x.spot?.nombre ?? x.lugar?.nombre, x.spot?.ciudad ?? x.lugar?.direccion].filter(Boolean).join(" · ")]
                   .filter(Boolean)
                   .join(" · ")}
               </p>

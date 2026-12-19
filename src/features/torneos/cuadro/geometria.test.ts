@@ -1,5 +1,5 @@
 import { PartidoDTO } from "../types";
-import { ajustar, disponerCuadro, ESCALA_MAX, ESCALA_MIN, nombreRonda, zoomEn } from "./geometria";
+import { ajustar, ALTO_PARTIDO, ANCHO_PARTIDO, disponerCuadro, ESCALA_MAX, ESCALA_MIN, nombreRonda, zoomEn } from "./geometria";
 
 const partido = (ronda: number, posicion: number, extra: Partial<PartidoDTO> = {}): PartidoDTO => ({
   id: `c-r${ronda}-${posicion}`,
@@ -118,5 +118,49 @@ describe("nombreRonda", () => {
     expect(nombreRonda(3, 5)).toBe("cuartos");
     expect(nombreRonda(2, 5)).toBe("octavos");
     expect(nombreRonda(1, 5)).toBe("ronda");
+  });
+});
+
+describe("disponerCuadro: cuadro de perdedores", () => {
+  const perdedores = (clave: string, siguiente?: string): PartidoDTO => {
+    const [, ronda, posicion] = clave.match(/r(\d+)-(\d+)/)!.map(Number);
+    return partido(ronda, posicion, {
+      id: clave, clave, cuadro: "perdedores",
+      siguienteGanador: siguiente ? { partido: siguiente, lado: "A" } : undefined,
+    });
+  };
+  /** El de 8 parejas: dos partidos, dos que reciben a quien baja, uno, y otro que recibe */
+  const ocho = [
+    perdedores("p-r1-0", "p-r2-0"), perdedores("p-r1-1", "p-r2-1"),
+    perdedores("p-r2-0", "p-r3-0"), perdedores("p-r2-1", "p-r3-0"),
+    perdedores("p-r3-0", "p-r4-0"), perdedores("p-r4-0", "f"),
+  ];
+  const y = (nodos: { partido: PartidoDTO; y: number }[], id: string) => nodos.find((n) => n.partido.id === id)!.y;
+
+  it("una columna por ronda, aunque las rondas no se reduzcan a la mitad", () => {
+    const { nodos, rondas, ancho } = disponerCuadro(ocho);
+    expect(rondas).toBe(4);
+    expect(new Set(nodos.map((n) => n.x)).size).toBe(4);
+    expect(ancho).toBe(4 * ANCHO_PARTIDO + 3 * 56);
+  });
+
+  it("quien recibe a una pareja que baja queda a la altura del partido del que viene la otra", () => {
+    const { nodos, lineas } = disponerCuadro(ocho);
+    expect(y(nodos, "p-r2-0")).toBe(y(nodos, "p-r1-0"));
+    expect(y(nodos, "p-r3-0")).toBeCloseTo((y(nodos, "p-r2-0") + y(nodos, "p-r2-1")) / 2);
+    expect(y(nodos, "p-r4-0")).toBe(y(nodos, "p-r3-0"));
+    expect(lineas).toHaveLength(5);
+  });
+
+  it("dos partidos de la misma ronda nunca se pisan", () => {
+    // p-r2-1 no viene de ningún partido de este cuadro: sus dos parejas bajan de ganadores
+    const { nodos } = disponerCuadro([perdedores("p-r1-0", "p-r2-0"), perdedores("p-r2-0", "p-r3-0"), perdedores("p-r2-1", "p-r3-0"), perdedores("p-r3-0")]);
+    expect(Math.abs(y(nodos, "p-r2-0") - y(nodos, "p-r2-1"))).toBeGreaterThanOrEqual(ALTO_PARTIDO);
+  });
+
+  it("la final, sola, ocupa una única columna", () => {
+    const { nodos, ancho } = disponerCuadro([partido(9, 0, { id: "f", clave: "f", cuadro: "final" })]);
+    expect(nodos).toEqual([expect.objectContaining({ x: 0, y: 0 })]);
+    expect(ancho).toBe(ANCHO_PARTIDO);
   });
 });

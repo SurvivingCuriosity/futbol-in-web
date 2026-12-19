@@ -2,15 +2,16 @@
 
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/src/shared/components/ui/dialog";
 import { cn } from "@/src/shared/utils/cn";
-import { ArrowDown, ArrowUp, Plus, Star, Trash2 } from "lucide-react";
+import { ArrowDown, ArrowUp, Plus, Star, Trash2, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { AvatarEquipo } from "@/src/features/equipos/AvatarEquipo";
 import { Buscador } from "@/src/features/equipos/Buscador";
 import { BuscadorJugador, Jugador } from "@/src/features/equipos/BuscadorJugador";
 import { CLASE_DIALOGO, DialogoConfirmar } from "../components/DialogoConfirmar";
 import { ParejaDTO, TorneoDTO } from "../types";
 import { EmpezarTorneo } from "./EmpezarTorneo";
+import { QrInscripcion } from "./QrInscripcion";
 import { useAccion } from "./useAccion";
 
 const campo =
@@ -52,7 +53,11 @@ export function PanelOrganizacion({ torneo }: { torneo: TorneoDTO }) {
   const activas = torneo.parejas.filter((p) => p.estado === "activa");
   const cabezas = activas.filter((p) => p.cabezaDeSerie !== null).sort((x, y) => x.cabezaDeSerie! - y.cabezaDeSerie!);
   const resto = activas.filter((p) => p.cabezaDeSerie === null);
-  const llenas = !!categoria.plazas && torneo.parejas.length >= categoria.plazas;
+  // Las solicitudes sin aceptar van aparte: ni cuentan ni ocupan plaza
+  const pendientes = torneo.parejas.filter((p) => p.estado === "pendiente");
+  const apuntadas = torneo.parejas.length - pendientes.length;
+  const llenas = !!categoria.plazas && apuntadas >= categoria.plazas;
+  const idSolicitudes = useId();
 
   /** Se manda la lista entera: así reordenar no deja dos parejas con el mismo número */
   const ponerCabezas = (lista: ParejaDTO[]) =>
@@ -122,11 +127,13 @@ export function PanelOrganizacion({ torneo }: { torneo: TorneoDTO }) {
   const filas = [...cabezas.map((p, i) => fila(p, i + 1)), ...resto.map((p) => fila(p, null))];
 
   return (
-    // relative: ancla lo oculto (sr-only) al panel y no a la página
+    <>
+    <QrInscripcion torneo={torneo} className="shrink-0 rounded-2xl border border-neutral-800 bg-neutral-900/50 p-4" />
+    {/* relative: ancla lo oculto (sr-only) al panel y no a la página */}
     <section className="relative shrink-0 rounded-2xl border border-neutral-800 bg-neutral-900/50 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 className="text-lg font-bold">
-          {categoria.plazas ? t("apuntadasDe", { n: torneo.parejas.length, plazas: categoria.plazas }) : t("apuntadas", { n: torneo.parejas.length })}
+          {categoria.plazas ? t("apuntadasDe", { n: apuntadas, plazas: categoria.plazas }) : t("apuntadas", { n: apuntadas })}
         </h2>
         {llenas ? (
           <p className="text-sm text-neutral-400">{t("plazasCompletas")}</p>
@@ -141,6 +148,29 @@ export function PanelOrganizacion({ torneo }: { torneo: TorneoDTO }) {
       </div>
 
       {fallo && !empezando && !porQuitar && !anadiendo && !viendoTodas && <p role="alert" className="mt-3 text-sm text-red-400">{fallo}</p>}
+
+      {pendientes.length > 0 && (
+        <section aria-labelledby={idSolicitudes} className="mt-3 rounded-xl border border-accent/30 bg-accent/5 p-3">
+          <h3 id={idSolicitudes} className="text-sm font-semibold text-accent">{t("solicitudes")}</h3>
+          <ul>
+            {pendientes.map((p) => (
+              <li key={p.id} className="flex items-center gap-2 border-b border-neutral-800 py-1.5 last:border-b-0">
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-semibold">{p.nombre}</span>
+                  <span className="block truncate text-sm text-neutral-400">{p.jugadores.map((j) => j.nombre).join(" / ")}</span>
+                </span>
+                <button type="button" disabled={ocupado} aria-label={t("aceptarA", { nombre: p.nombre })} onClick={() => hacer(`/parejas/${p.id}/aceptar`, { method: "POST" })} className="h-11 shrink-0 cursor-pointer rounded-xl bg-accent px-4 text-sm font-semibold text-accent-foreground hover:bg-accent/90 disabled:opacity-60">
+                  {t("aceptar")}
+                </button>
+                <button type="button" className={icono} disabled={ocupado} aria-label={t("rechazarA", { nombre: p.nombre })} onClick={() => setPorQuitar(p)}>
+                  <X aria-hidden="true" className="size-5" />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-2 text-xs text-neutral-400">{t("solicitudesAyuda")}</p>
+        </section>
+      )}
 
       {activas.length > 0 && (
         <>
@@ -232,7 +262,7 @@ export function PanelOrganizacion({ torneo }: { torneo: TorneoDTO }) {
       <Dialog open={viendoTodas && filas.length > VISIBLES} onOpenChange={setViendoTodas}>
         <DialogContent showCloseButton={false} className={cn(CLASE_DIALOGO, "flex max-h-[calc(100dvh-2rem)] flex-col")}>
           <DialogHeader>
-            <DialogTitle>{t("apuntadas", { n: torneo.parejas.length })}</DialogTitle>
+            <DialogTitle>{t("apuntadas", { n: apuntadas })}</DialogTitle>
             <DialogDescription>{t("cabezasAyuda")}</DialogDescription>
           </DialogHeader>
           {fallo && !porQuitar && <p role="alert" className="text-sm text-red-400">{fallo}</p>}
@@ -257,7 +287,7 @@ export function PanelOrganizacion({ torneo }: { torneo: TorneoDTO }) {
       )}
 
       <Dialog open={empezando} onOpenChange={setEmpezando}>
-        {/* torneos: el diálogo se pinta fuera de la sección y sin la clase perdería el acento naranja.
+        {/* torneos: el diálogo se pinta fuera de la sección y sin la clase perdería el acento morado.
             Sin la X de shadcn: su texto está fijo en inglés y ya hay Cancelar y Escape. */}
         <DialogContent showCloseButton={false} className="torneos max-h-[calc(100dvh-2rem)] overflow-y-auto border-neutral-800 bg-neutral-950 text-neutral-50">
           <EmpezarTorneo
@@ -271,5 +301,6 @@ export function PanelOrganizacion({ torneo }: { torneo: TorneoDTO }) {
         </DialogContent>
       </Dialog>
     </section>
+    </>
   );
 }

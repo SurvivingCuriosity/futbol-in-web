@@ -8,7 +8,7 @@ import {
   ALTO_PARTIDO,
   ANCHO_PARTIDO,
   disponerCuadro,
-  nombreRonda,
+  etiquetaRonda,
   Vista,
   zoomEn,
 } from "../cuadro/geometria";
@@ -154,13 +154,13 @@ export function Cuadro({ partidos, parejas, miParejaId, onPartido }: Props) {
             transform: `translate(${vista.x + 16 * vista.escala}px, ${vista.y + 16 * vista.escala}px) scale(${vista.escala})`,
           }}
         >
-          {Array.from({ length: rondas }, (_, i) => (
+          {[...new Set(nodos.map((n) => n.partido.ronda))].map((ronda) => (
             <div
-              key={i}
+              key={ronda}
               className="absolute top-0 text-xs font-semibold uppercase tracking-widest text-neutral-400"
-              style={{ left: nodos.find((n) => n.partido.ronda === i + 1)?.x ?? 0, width: ANCHO_PARTIDO }}
+              style={{ left: nodos.find((n) => n.partido.ronda === ronda)?.x ?? 0, width: ANCHO_PARTIDO }}
             >
-              {t(`ronda.${nombreRonda(i + 1, rondas)}`, { numero: i + 1 })}
+              {t(`ronda.${etiquetaRonda(partidos, ronda, rondas)}`, { numero: ronda })}
             </div>
           ))}
           <svg

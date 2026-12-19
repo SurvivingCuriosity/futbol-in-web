@@ -51,7 +51,7 @@ export function TarjetasPaso({ avisos, onResultado, conTorneo }: Props) {
   };
 
   return (
-    // torneos: en inicio no hay sección naranja alrededor
+    // torneos: en inicio no hay sección morada alrededor
     <div className="torneos shrink-0">
       {fallo && <p role="alert" className="mb-2 text-sm text-red-400">{fallo}</p>}
       <ul className="flex flex-col gap-2">

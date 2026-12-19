@@ -1,4 +1,4 @@
-import { CategoriaDTO, Formato } from "../types";
+import { CategoriaDTO, Formato, ModoInscripcion, TorneoDTO } from "../types";
 
 /** Dónde se juega: un bar que ya está en la app, u otro sitio escrito a mano (con dirección si se busca) */
 export type Sitio =
@@ -30,16 +30,22 @@ export type Borrador = {
   /** A cuántos juegos van los partidos de grupo */
   mejorDeGrupos: Formato["mejorDe"];
   /** Semifinales y final se juegan distinto al resto del cuadro */
-  rondasPropias: boolean;
+  semifinalPropia: boolean;
+  finalPropia: boolean;
   semifinal: Ronda;
   final: Ronda;
   /** A cuántos juegos van los partidos del cuadro */
   mejorDe: Formato["mejorDe"];
   tercerPuesto: boolean;
+  /** doble = hace falta perder dos partidos para quedar fuera */
+  eliminacion: "simple" | "doble";
+  /** Con grupos y doble KO: las que no se clasifican bajan al cuadro de perdedores */
+  repesca: boolean;
   numMesas: number;
-  modo: "contrasena" | "manual";
+  /** Formas de apuntarse, en el orden de `MODOS`; `libre` y `manual` van solas */
+  modos: ModoInscripcion[];
   password: string;
-  visibilidad: "publico" | "privado";
+  visibilidad: "publico" | "privado" | "participantes";
 };
 
 export const BORRADOR_INICIAL: Borrador = {
@@ -53,21 +59,24 @@ export const BORRADOR_INICIAL: Borrador = {
   numGrupos: 4,
   pasan: 2,
   goles: 7,
-  golesGrupos: 7,
+  golesGrupos: 5,
   mejorDeGrupos: 1,
-  rondasPropias: false,
+  semifinalPropia: false,
+  finalPropia: false,
   semifinal: { goles: 7, mejorDe: 1 },
   final: { goles: 7, mejorDe: 1 },
   mejorDe: 1,
   tercerPuesto: false,
+  eliminacion: "simple",
+  repesca: false,
   numMesas: 1,
-  modo: "contrasena",
+  modos: ["qr"],
   password: "",
   visibilidad: "publico",
 };
 
-/** Límites que la API aplica a un torneo de bar (config/torneos.ts en la API) */
-export const LIMITES = { MESAS_BAR: 4, PAREJAS_BAR: 32, PAREJAS: 256, GOLES: 20 };
+/** Límites que aplica la API (config/torneos.ts y sus esquemas); los futbolines no dependen del tipo de torneo */
+export const LIMITES = { MESAS: 100, PAREJAS_BAR: 32, PAREJAS: 256, GOLES: 20 };
 
 /** Grupos que las parejas llenan: cada uno necesita al menos 2 */
 export const maxGrupos = (parejas: number) => Math.max(1, Math.floor(parejas / 2));
@@ -77,8 +86,35 @@ export const maxGrupos = (parejas: number) => Math.max(1, Math.floor(parejas / 2
  * grupos de los que se llenan, ni que pasen más de las que tiene el más pequeño
  * (salvo que pasen todas).
  */
-export const ajustar = (b: Borrador): Borrador =>
-  b.parejasSabidas ? { ...b, ...ajustarGrupos(b.parejas, b) } : b;
+export const ajustar = (b: Borrador): Borrador => ({
+  ...b,
+  ...(b.parejasSabidas && ajustarGrupos(b.parejas, b)),
+  modos: modosValidos(b.visibilidad, b.modos),
+});
+
+/** El orden en que se ofrecen y se guardan las formas de apuntarse */
+export const MODOS: ModoInscripcion[] = ["qr", "contrasena", "libre", "aprobacion", "manual"];
+/** Abierto a todos o cerrado a quien organiza: no se combinan con nada */
+const SOLAS: ModoInscripcion[] = ["libre", "manual"];
+
+/** Marca o desmarca una forma de apuntarse. Sin ninguna, solo apunta quien organiza. */
+export const alternarModo = (modos: ModoInscripcion[], modo: ModoInscripcion): ModoInscripcion[] => {
+  // Apagar "libre" deja todo apagado: solo apunta quien organiza
+  if (SOLAS.includes(modo)) return modo === "libre" && modos.includes("libre") ? ["manual"] : [modo];
+  const resto = modos.filter((m) => !SOLAS.includes(m));
+  const nuevos = resto.includes(modo) ? resto.filter((m) => m !== modo) : [...resto, modo];
+  return nuevos.length ? MODOS.filter((m) => nuevos.includes(m)) : ["manual"];
+};
+
+/** Las que valen con esa visibilidad; si no queda ninguna, el QR, que vale siempre */
+const modosValidos = (visibilidad: TorneoDTO["visibilidad"], modos: ModoInscripcion[]): ModoInscripcion[] => {
+  const validos = modos.filter((m) => modoValido(visibilidad, m));
+  return validos.length ? validos : ["qr"];
+};
+
+/** Un torneo que solo ven sus participantes no se puede abrir para apuntarse desde fuera: QR o a mano */
+export const modoValido = (visibilidad: TorneoDTO["visibilidad"], modo: ModoInscripcion) =>
+  visibilidad !== "participantes" || modo === "qr" || modo === "manual";
 
 /** Lo mismo que `ajustar`, para cualquier reparto: grupos y cuántas pasan que caben en esas parejas */
 export const ajustarGrupos = (parejas: number, g: Pick<Borrador, "numGrupos" | "pasan">) => {
@@ -97,9 +133,11 @@ export type Campo = "nombre" | "fecha" | "sitio" | "password";
 export const errores = (b: Borrador): Partial<Record<Campo, "corto" | "falta">> => ({
   ...(b.nombre.trim().length < 3 && { nombre: "corto" as const }),
   ...(!b.fecha && { fecha: "falta" as const }),
-  // Vacío vale (el sitio es opcional); una sola letra no es un nombre
-  ...(b.sitio?.tipo === "otro" && b.sitio.nombre.trim().length === 1 && { sitio: "corto" as const }),
-  ...(b.modo === "contrasena" && b.password.length < 4 && { password: "corto" as const }),
+  // El sitio sitúa el torneo en el mapa: un bar de la app, u otro sitio con nombre y dirección buscada
+  ...(!(b.sitio?.tipo === "bar" || (b.sitio && b.sitio.nombre.trim().length >= 2 && b.sitio.lat !== undefined && b.sitio.lng !== undefined)) && {
+    sitio: "falta" as const,
+  }),
+  ...(b.modos.includes("contrasena") && b.password.length < 4 && { password: "corto" as const }),
 });
 
 /** El formato de la categoría tal como lo espera la API, al crear el torneo y al cambiarlo después */
@@ -107,9 +145,13 @@ export const categoriaDe = (b: Borrador) => {
   const formato = (r: Ronda) => ({ golesPorJuego: r.goles, mejorDe: r.mejorDe });
   const cuadro = {
     formatoCuadro: formato(b),
-    ...(b.rondasPropias && { formatoSemifinal: formato(b.semifinal), formatoFinal: formato(b.final) }),
+    ...(b.semifinalPropia && { formatoSemifinal: formato(b.semifinal) }),
+    ...(b.finalPropia && { formatoFinal: formato(b.final) }),
     ...(b.parejasSabidas && { plazas: b.parejas }),
-    tercerPuesto: b.tercerPuesto,
+    // Con doble KO el tercero sale del cuadro de perdedores
+    tercerPuesto: b.tercerPuesto && b.eliminacion === "simple",
+    ...(b.eliminacion === "doble" && { eliminacion: b.eliminacion }),
+    ...(b.eliminacion === "doble" && b.formato === "grupos_eliminatoria" && b.repesca && { repesca: true }),
   };
   return b.formato === "eliminatoria"
     ? { formato: b.formato, ...cuadro }
@@ -135,10 +177,13 @@ export const borradorDeCategoria = (c: Omit<CategoriaDTO, "id" | "nombre" | "fas
     goles: cuadro.goles,
     mejorDe: cuadro.mejorDe,
     ...(c.formatoGrupos && { golesGrupos: c.formatoGrupos.golesPorJuego, mejorDeGrupos: c.formatoGrupos.mejorDe }),
-    rondasPropias: !!(c.formatoSemifinal || c.formatoFinal),
+    semifinalPropia: !!c.formatoSemifinal,
+    finalPropia: !!c.formatoFinal,
     semifinal: ronda(c.formatoSemifinal ?? c.formatoCuadro),
     final: ronda(c.formatoFinal ?? c.formatoCuadro),
     tercerPuesto: c.tercerPuesto,
+    eliminacion: c.eliminacion ?? "simple",
+    repesca: !!c.repesca,
   };
 };
 
@@ -161,16 +206,24 @@ export const aCuerpo = (b: Borrador) => {
         },
       }),
     visibilidad: b.visibilidad,
-    inscripcion: b.modo === "contrasena" ? { modo: b.modo, password: b.password } : { modo: b.modo },
+    inscripcion: { modos: b.modos, ...(b.modos.includes("contrasena") && { password: b.password }) },
     numMesas: b.numMesas,
     categoria: categoriaDe(b),
   };
 };
 
 /** Cómo quedaría el torneo con ese número de parejas, para enseñarlo antes de crearlo */
-export const prever = (b: Pick<Borrador, "formato" | "pasan" | "tercerPuesto">, parejas: number, numGrupos: number) => {
+export const prever = (
+  b: Pick<Borrador, "formato" | "pasan" | "tercerPuesto"> & Partial<Pick<Borrador, "eliminacion" | "repesca">>,
+  parejas: number,
+  numGrupos: number
+) => {
+  // Doble KO: todas pierden dos veces menos las dos finalistas; las de repesca, una
   // El tercer puesto solo se juega con cuatro o más parejas en el cuadro, como en el motor
-  const partidosCuadro = (n: number) => Math.max(n - 1, 0) + (b.tercerPuesto && n >= 4 ? 1 : 0);
+  const partidosCuadro = (n: number, repesca = 0) =>
+    b.eliminacion === "doble"
+      ? Math.max(2 * n - 2, 0) + repesca
+      : Math.max(n - 1, 0) + (b.tercerPuesto && n >= 4 ? 1 : 0);
   if (b.formato === "eliminatoria") {
     return { grupos: null, cuadro: parejas, partidosGrupos: 0, partidosCuadro: partidosCuadro(parejas) };
   }
@@ -187,6 +240,6 @@ export const prever = (b: Pick<Borrador, "formato" | "pasan" | "tercerPuesto">, 
     },
     cuadro,
     partidosGrupos: tamanos.reduce((n, t) => n + (t * (t - 1)) / 2, 0),
-    partidosCuadro: partidosCuadro(cuadro),
+    partidosCuadro: partidosCuadro(cuadro, b.repesca ? parejas - cuadro : 0),
   };
 };

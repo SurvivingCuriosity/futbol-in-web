@@ -7,7 +7,7 @@ import { ErrorApi, useTorneo } from "../hooks/useTorneo";
 import { TorneoVista } from "./TorneoVista";
 
 /** Carga un torneo y lo muestra; lo usan la ruta de la app y la pública */
-export function TorneoRuta({ id, token, enlace, partido, plaza }: { id: string; token?: string | null; enlace?: string; partido?: string; plaza?: string }) {
+export function TorneoRuta({ id, token, enlace, partido, plaza, codigo }: { id: string; token?: string | null; enlace?: string; partido?: string; plaza?: string; codigo?: string }) {
   const t = useTranslations("torneos");
   const { data, isLoading, error, refetch } = useTorneo(id, token, enlace);
 
@@ -21,5 +21,5 @@ export function TorneoRuta({ id, token, enlace, partido, plaza }: { id: string; 
       />
     );
   }
-  return <TorneoVista torneo={data} partidoInicial={partido} plazaInicial={plaza} />;
+  return <TorneoVista torneo={data} partidoInicial={partido} plazaInicial={plaza} acceso={{ enlace, codigo }} />;
 }

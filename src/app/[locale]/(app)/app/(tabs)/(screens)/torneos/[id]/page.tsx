@@ -21,7 +21,7 @@ export default function Page() {
         <ArrowLeft aria-hidden="true" className="size-5" />
         {t("titulo")}
       </Link>
-      <TorneoRuta id={id} token={token} enlace={enlace} partido={parametros.get("partido") ?? undefined} plaza={parametros.get("plaza") ?? undefined} />
+      <TorneoRuta id={id} token={token} enlace={enlace} partido={parametros.get("partido") ?? undefined} plaza={parametros.get("plaza") ?? undefined} codigo={parametros.get("i") ?? undefined} />
     </div>
   );
 }

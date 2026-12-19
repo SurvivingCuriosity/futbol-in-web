@@ -1,5 +1,5 @@
 import { API_URL } from "@/src/config";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { keepPreviousData, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect } from "react";
 import { TorneoDTO, TorneoResumen } from "../types";
 
@@ -71,24 +71,27 @@ export const useMisTorneos = (token?: string | null) =>
     enabled: !!token,
   });
 
-export const useTorneosPublicos = () =>
-  useQuery({ queryKey: ["torneos-publicos"], queryFn: () => pedir<TorneoResumen[]>("/torneos") });
+type Filtro = { zona?: { centro: { lat: number; lng: number }; radioKm: number }; q?: string };
 
-/** Lo que esta cuenta puede crear; mientras dure la beta cerrada decide quién ve la entrada a torneos */
+/** Torneos públicos sin terminar: todos, los de dentro de una zona, o los que casan con lo buscado */
+export const useTorneosPublicos = ({ zona, q }: Filtro = {}) => {
+  const filtro = new URLSearchParams({
+    ...(zona && { lat: String(zona.centro.lat), lng: String(zona.centro.lng), radioKm: String(zona.radioKm) }),
+    ...(q && { q }),
+  }).toString();
+  return useQuery({
+    queryKey: ["torneos-publicos", filtro],
+    queryFn: () => pedir<TorneoResumen[]>(`/torneos${filtro && `?${filtro}`}`),
+    // Al cambiar de filtro se queda la lista anterior hasta que llega la nueva
+    placeholderData: keepPreviousData,
+  });
+};
+
+/** Torneos de bar los crea cualquiera; esto dice si la cuenta puede además crear los grandes */
 export const usePermisosTorneos = (token?: string | null) =>
   useQuery({
     queryKey: ["torneos-permisos"],
-    queryFn: () => pedir<{ crear: boolean; grandes: boolean }>("/torneos/permisos", { token }),
+    queryFn: () => pedir<{ grandes: boolean }>("/torneos/permisos", { token }),
     enabled: !!token,
     staleTime: 5 * 60_000,
   });
-
-/**
- * Si a esta cuenta se le enseña la pestaña de torneos. Mientras dure la beta cerrada:
- * solo a quien puede crearlos o ya está en alguno.
- */
-export const useVeTorneos = (token?: string | null) => {
-  const { data: permisos } = usePermisosTorneos(token);
-  const { data: mios } = useMisTorneos(token);
-  return !!permisos?.crear || !!mios?.length;
-};

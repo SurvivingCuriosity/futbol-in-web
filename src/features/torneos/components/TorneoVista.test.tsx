@@ -22,7 +22,7 @@ const partido = (clave: string, ronda: number, posicion: number, extra: Partial<
 const torneo = (extra: Partial<TorneoDTO> = {}): TorneoDTO => ({
   id: "t1", tipo: "bar", nombre: "Torneo del Bar Pepe", fecha: "2027-01-10T17:00:00.000Z",
   estado: "en_curso", visibilidad: "publico", spot: null, inscripcionAbierta: false,
-  modoInscripcion: "contrasena", pausado: false, version: 3, mesas: [{ numero: 1 }, { numero: 2 }],
+  modosInscripcion: ["contrasena"], pausado: false, version: 3, mesas: [{ numero: 1 }, { numero: 2 }],
   categorias: [{
     id: "cat", nombre: "General", formato: "eliminatoria", fase: "cuadro", numGrupos: null, pasan: null,
     formatoGrupos: null, formatoCuadro: { golesPorJuego: 7, mejorDe: 1 }, tercerPuesto: false, grupos: [],
@@ -68,7 +68,7 @@ describe("TorneoVista: organización", () => {
   });
 
   it("quien mira un torneo con inscripción por contraseña puede apuntarse", () => {
-    render(<TorneoVista torneo={enInscripcion({ modoInscripcion: "contrasena" })} />);
+    render(<TorneoVista torneo={enInscripcion({ modosInscripcion: ["contrasena"] })} />);
     expect(screen.getByRole("button", { name: "Apuntarme" })).toBeInTheDocument();
   });
 
@@ -360,5 +360,88 @@ describe("TorneoVista", () => {
       render(<TorneoVista torneo={torneoPlazas({ miRol: "arbitro" })} />);
       expect(screen.queryByRole("tab", { name: "Historial" })).not.toBeInTheDocument();
     });
+  });
+});
+
+describe("TorneoVista: doble eliminación", () => {
+  const doble = () =>
+    torneo({
+      partidos: [
+        partido("c-r1-0", 1, 0, {
+          cuadro: "ganadores", parejaA: "p1", parejaB: "p2", estado: "finalizado", juegos: [{ a: 7, b: 3 }], ganador: "p1",
+          siguienteGanador: { partido: "c-r2-0", lado: "A" }, siguientePerdedor: { partido: "p-r1-0", lado: "A" },
+        }),
+        partido("c-r1-1", 1, 1, {
+          cuadro: "ganadores", parejaA: "p3", parejaB: "p4", estado: "llamado", mesa: 2,
+          siguienteGanador: { partido: "c-r2-0", lado: "B" }, siguientePerdedor: { partido: "p-r1-0", lado: "B" },
+        }),
+        partido("c-r2-0", 2, 0, { cuadro: "ganadores", parejaA: "p1", siguienteGanador: { partido: "f", lado: "A" }, siguientePerdedor: { partido: "p-r2-0", lado: "B" } }),
+        partido("p-r1-0", 1, 0, { cuadro: "perdedores", parejaA: "p2", siguienteGanador: { partido: "p-r2-0", lado: "A" } }),
+        partido("p-r2-0", 2, 0, { cuadro: "perdedores", siguienteGanador: { partido: "f", lado: "B" } }),
+        partido("f", 3, 0, { cuadro: "final" }),
+      ],
+    });
+  const cuadros = () => within(screen.getByRole("group", { name: "Qué cuadro ver" }));
+
+  it("un torneo de KO directo no enseña el selector de cuadros", () => {
+    render(<TorneoVista torneo={torneo()} />);
+    expect(screen.queryByRole("group", { name: "Qué cuadro ver" })).not.toBeInTheDocument();
+  });
+
+  it("se entra por el cuadro de ganadores, con sus rondas numeradas", () => {
+    render(<TorneoVista torneo={doble()} />);
+    expect(cuadros().getByRole("button", { name: "Ganadores" })).toHaveAttribute("aria-pressed", "true");
+    expect(rondas().getAllByRole("tab").map((x) => x.textContent)).toEqual(["Ronda 1", "Ronda 2"]);
+    expect(screen.getAllByText("Tiki Taka").length).toBeGreaterThan(0);
+  });
+
+  it("el cuadro de perdedores enseña solo sus partidos", async () => {
+    render(<TorneoVista torneo={doble()} />);
+    await userEvent.click(cuadros().getByRole("button", { name: "Perdedores" }));
+    expect(screen.getAllByText("Doble Pared").length).toBeGreaterThan(0);
+    expect(screen.queryByText("Tiki Taka")).not.toBeInTheDocument();
+  });
+
+  it("la final tiene su propia vista", async () => {
+    render(<TorneoVista torneo={doble()} />);
+    await userEvent.click(cuadros().getByRole("button", { name: "Final" }));
+    expect(rondas().getAllByRole("tab").map((x) => x.textContent)).toEqual(["Final"]);
+  });
+});
+
+describe("TorneoVista: torneo solo para participantes, visto con el enlace", () => {
+  const restringido = () => {
+    const base = torneo();
+    return torneo({
+      estado: "inscripcion", inscripcionAbierta: true, visibilidad: "participantes", restringido: true,
+      parejas: [], partidos: [], categorias: [{ ...base.categorias[0], fase: "inscripcion" }],
+    });
+  };
+
+  it("avisa de que es privado y no enseña cuadro, partidos ni parejas", () => {
+    render(<TorneoVista torneo={restringido()} />);
+    expect(screen.getByRole("heading", { name: "Torneo del Bar Pepe" })).toBeInTheDocument();
+    expect(screen.getByText("Este torneo es privado: solo lo ven sus participantes.")).toBeInTheDocument();
+    expect(screen.queryByRole("tablist")).not.toBeInTheDocument();
+    expect(screen.queryByText(/0 parejas/)).not.toBeInTheDocument();
+  });
+
+  it("pero deja apuntarse", () => {
+    render(<TorneoVista torneo={restringido()} />);
+    expect(screen.getByRole("button", { name: "Apuntarme" })).toBeInTheDocument();
+  });
+});
+
+describe("TorneoVista: solicitudes de plaza", () => {
+  it("no cuentan como parejas, y en la lista salen marcadas como pendientes", async () => {
+    const base = torneo();
+    render(<TorneoVista torneo={torneo({
+      estado: "inscripcion", inscripcionAbierta: true, partidos: [], miParejaId: "p2",
+      categorias: [{ ...base.categorias[0], fase: "inscripcion" }],
+      parejas: [pareja("p1", "Los Zurdos"), { ...pareja("p2", "Los Nuevos"), estado: "pendiente" }],
+    })} />);
+    expect(screen.getByText(/1 pareja · 2 mesas/)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("tab", { name: "Parejas" }));
+    expect(screen.getByText("Los Nuevos").closest("li")).toHaveTextContent("Pendiente de aceptar");
   });
 });

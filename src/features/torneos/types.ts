@@ -19,6 +19,8 @@ export type PartidoDTO = {
   categoriaId: string;
   fase: "grupos" | "cuadro";
   grupo?: number;
+  /** Solo con doble eliminación */
+  cuadro?: "ganadores" | "perdedores" | "final";
   ronda: number;
   posicion: number;
   parejaA: string | null;
@@ -47,7 +49,8 @@ export type ParejaDTO = {
   fotoUrl: string | null;
   jugadores: { userId: string | null; nombre: string }[];
   cabezaDeSerie: number | null;
-  estado: "activa" | "retirada";
+  /** pendiente: ha pedido plaza y espera a que quien organiza la acepte */
+  estado: "activa" | "retirada" | "pendiente";
   puestoFinal: number | null;
   pagado?: boolean;
 };
@@ -76,6 +79,10 @@ export type CategoriaDTO = {
   formatoSemifinal?: Formato | null;
   formatoFinal?: Formato | null;
   tercerPuesto: boolean;
+  /** doble = hace falta perder dos partidos para quedar fuera */
+  eliminacion?: "simple" | "doble";
+  /** Con grupos y doble eliminación: las no clasificadas entran por el cuadro de perdedores */
+  repesca?: boolean;
   grupos: { parejas: string[]; tabla: FilaTabla[] }[];
 };
 
@@ -85,7 +92,8 @@ export type TorneoResumen = {
   nombre: string;
   fecha: string;
   estado: "inscripcion" | "en_curso" | "finalizado";
-  visibilidad: "publico" | "privado";
+  /** privado = solo con el enlace; participantes = solo quien juega u organiza */
+  visibilidad: "publico" | "privado" | "participantes";
   /** Foto de portada, si quien organiza ha subido una */
   cartelUrl?: string | null;
   spot: { id: string; nombre?: string; ciudad?: string } | null;
@@ -93,9 +101,20 @@ export type TorneoResumen = {
   lugar?: { nombre: string; direccion?: string; lat?: number; lng?: number; googlePlaceId?: string } | null;
 };
 
+/**
+ * Cómo se apuntan los jugadores: qr = escaneando el QR; contrasena = escribiéndola; libre = sin clave;
+ * aprobacion = piden plaza y quien organiza acepta; manual = solo apunta quien organiza.
+ */
+export type ModoInscripcion = "qr" | "contrasena" | "libre" | "aprobacion" | "manual";
+
 export type TorneoDTO = TorneoResumen & {
+  /** Visto con el enlace un torneo solo para participantes, sin participar: llega sin parejas ni partidos */
+  restringido?: boolean;
   inscripcionAbierta: boolean;
-  modoInscripcion: "contrasena" | "manual";
+  /** Pueden ser varias a la vez; `libre` y `manual` van solas */
+  modosInscripcion: ModoInscripcion[];
+  /** Lo que lleva el QR para apuntarse; solo lo recibe quien organiza, y solo si se apunta con QR */
+  codigoInscripcion?: string;
   pausado: boolean;
   version: number;
   mesas: { numero: number }[];

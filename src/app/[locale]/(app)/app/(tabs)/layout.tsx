@@ -2,6 +2,7 @@
 import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { PantallaCarga } from "@/src/shared/components/PantallaCarga";
 import { BottomNav } from "@/src/shared/components/BottomNav/BottomNav";
+import { AvisoPerfil } from "@/src/features/zona/AvisoPerfil";
 import { UserStatus } from "futbol-in-core/enum";
 import Image from "next/image";
 import { usePathname, useRouter } from "@/src/i18n/navigation";
@@ -34,7 +35,11 @@ export default function TabsLayout({
   return (
     <div className="flex h-svh flex-col md:flex-row-reverse bg-neutral-950 text-white">
       <ImagenFondoFixed />
-      <main className="flex-1 overflow-hidden z-2">{children}</main>
+      {/* Con el aviso arriba, las pantallas que miden el alto de la ventana (h-svh) pasan a medir el hueco que queda */}
+      <main className="flex min-w-0 flex-1 flex-col overflow-hidden z-2 [&:has(>aside)_.h-svh]:h-full!">
+        <AvisoPerfil />
+        <div className="min-h-0 flex-1 overflow-hidden">{children}</div>
+      </main>
 
       <footer className="shrink-0 border-t border-neutral-800 bg-neutral-900 pb-[env(safe-area-inset-bottom)] z-2">
         <BottomNav />

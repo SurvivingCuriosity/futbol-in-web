@@ -15,7 +15,7 @@ export function InvitacionesEquipo({ equipos }: { equipos: EquipoDTO[] }) {
   if (invitaciones.length === 0) return null;
 
   return (
-    // torneos: también se enseña en inicio, fuera de la sección naranja
+    // torneos: también se enseña en inicio, fuera de la sección morada
     <section aria-labelledby="equipos-invitaciones" className="torneos">
       <h2 id="equipos-invitaciones" className="mb-2 text-sm font-semibold uppercase tracking-wide text-neutral-400">{t("invitaciones")}</h2>
       {fallo && <p role="alert" className="mb-2 text-sm text-red-400">{fallo}</p>}

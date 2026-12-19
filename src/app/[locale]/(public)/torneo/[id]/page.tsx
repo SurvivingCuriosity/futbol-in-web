@@ -14,7 +14,7 @@ export default function Page() {
     <QueryClientProvider client={queryClient}>
       {/* La barra de navegación pública es fija: el contenido empieza por debajo */}
       <div className="torneos min-h-svh bg-neutral-950 pt-20 text-neutral-50">
-        <TorneoRuta id={id} enlace={enlace} plaza={parametros.get("plaza") ?? undefined} />
+        <TorneoRuta id={id} enlace={enlace} plaza={parametros.get("plaza") ?? undefined} codigo={parametros.get("i") ?? undefined} />
       </div>
     </QueryClientProvider>
   );

@@ -27,6 +27,7 @@ const claveDe = ({ tipo, despues }: Evento) => {
   if (tipo === "torneo_editado") {
     if (despues?.pausado !== undefined) return despues.pausado ? "pausado" : "reanudado";
     if (despues?.inscripcionAbierta !== undefined) return despues.inscripcionAbierta ? "inscripcion_abierta" : "inscripcion_cerrada";
+    if (despues?.inscripcion) return "inscripcion_formas";
     return despues?.categoria ? "formato" : despues?.password ? "password" : "datos";
   }
   if (tipo === "pareja_editada" && despues?.pagado !== undefined) return despues.pagado ? "pagada" : "no_pagada";

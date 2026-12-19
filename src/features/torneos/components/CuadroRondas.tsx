@@ -3,7 +3,7 @@
 import { cn } from "@/src/shared/utils/cn";
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
-import { disponerCuadro, nombreRonda } from "../cuadro/geometria";
+import { disponerCuadro, etiquetaRonda } from "../cuadro/geometria";
 import { ParejaDTO, PartidoDTO } from "../types";
 import { TarjetaPartido } from "./TarjetaPartido";
 
@@ -19,13 +19,13 @@ export function CuadroRondas({ partidos, parejas, miParejaId, onPartido }: Props
   const t = useTranslations("torneos");
   const { nodos, rondas } = useMemo(() => disponerCuadro(partidos), [partidos]);
 
+  const numeros = [...new Set(nodos.map((n) => n.partido.ronda))].sort((a, b) => a - b);
   // Se abre por la primera ronda que aún tiene algo por jugar
   const enJuego =
-    nodos.find((n) => n.partido.estado !== "finalizado")?.partido.ronda ?? (rondas || 1);
+    nodos.find((n) => n.partido.estado !== "finalizado")?.partido.ronda ?? numeros.at(-1) ?? 1;
   const [elegida, setElegida] = useState<number | null>(null);
   const ronda = elegida ?? enJuego;
 
-  const numeros = [...new Set(nodos.map((n) => n.partido.ronda))].sort((a, b) => a - b);
   const deLaRonda = nodos.filter((n) => n.partido.ronda === ronda).map((n) => n.partido);
 
   return (
@@ -45,7 +45,7 @@ export function CuadroRondas({ partidos, parejas, miParejaId, onPartido }: Props
                 : "border-neutral-700 bg-neutral-900 text-neutral-100"
             )}
           >
-            {t(`ronda.${nombreRonda(n, rondas)}`, { numero: n })}
+            {t(`ronda.${etiquetaRonda(partidos, n, rondas)}`, { numero: n })}
           </button>
         ))}
       </div>

@@ -11,15 +11,15 @@ const pareja = (id: string, nombre: string, cabezaDeSerie: number | null = null)
 });
 const varias = (n: number) => Array.from({ length: n }, (_, i) => pareja(`p${i + 1}`, `Pareja ${i + 1}`));
 
-const torneo = (parejas: ParejaDTO[], categoria: Partial<CategoriaDTO> = {}): TorneoDTO => ({
+const torneo = (parejas: ParejaDTO[], categoria: Partial<CategoriaDTO> = {}, extra: Partial<TorneoDTO> = {}): TorneoDTO => ({
   id: "t1", tipo: "bar", nombre: "Torneo del Bar Pepe", fecha: "2027-01-10T12:00:00.000Z",
   estado: "inscripcion", visibilidad: "publico", spot: null, inscripcionAbierta: true,
-  modoInscripcion: "manual", pausado: false, version: 1, mesas: [{ numero: 1 }],
+  modosInscripcion: ["manual"], pausado: false, version: 1, mesas: [{ numero: 1 }],
   categorias: [{
     id: "cat", nombre: "General", formato: "eliminatoria", fase: "inscripcion", numGrupos: null, pasan: null,
     formatoGrupos: null, formatoCuadro: { golesPorJuego: 7, mejorDe: 1 }, tercerPuesto: false, grupos: [], ...categoria,
   }],
-  parejas, partidos: [], miRol: "creador", miParejaId: null,
+  parejas, partidos: [], miRol: "creador", miParejaId: null, ...extra,
 });
 const GRUPOS = { formato: "grupos_eliminatoria" as const, formatoGrupos: { golesPorJuego: 7, mejorDe: 1 as const } };
 
@@ -45,6 +45,69 @@ describe("PanelOrganizacion", () => {
     vi.stubGlobal("fetch", fetchMock);
   });
   afterEach(() => vi.unstubAllGlobals());
+
+  describe("solicitudes de plaza", () => {
+    const conSolicitud = () => torneo([pareja("p1", "Pareja 1"), { ...pareja("p9", "Los Nuevos"), estado: "pendiente" }], { plazas: 2 }, { modosInscripcion: ["aprobacion"] });
+
+    it("van aparte de las apuntadas, que no las cuentan", () => {
+      pintar(<PanelOrganizacion torneo={conSolicitud()} />);
+      expect(screen.getByRole("heading", { name: "1 de 2 parejas apuntadas" })).toBeInTheDocument();
+      const solicitudes = within(screen.getByRole("region", { name: "Solicitudes" }));
+      expect(solicitudes.getByText("Los Nuevos")).toBeInTheDocument();
+      expect(solicitudes.getByText("Las que no aceptes antes de empezar se quedan fuera.")).toBeInTheDocument();
+      // Ni cabeza de serie ni nada más hasta que entren
+      expect(screen.queryByRole("button", { name: /cabeza de serie.*Los Nuevos|Los Nuevos.*cabeza de serie/i })).not.toBeInTheDocument();
+    });
+
+    it("se aceptan con un toque", async () => {
+      pintar(<PanelOrganizacion torneo={conSolicitud()} />);
+      await clic("Aceptar a Los Nuevos");
+      expect(llamada()).toEqual({ url: expect.stringMatching(/\/torneos\/t1\/parejas\/p9\/aceptar$/), metodo: "POST", cuerpo: undefined });
+    });
+
+    it("rechazar pide confirmación y la borra", async () => {
+      pintar(<PanelOrganizacion torneo={conSolicitud()} />);
+      await clic("Rechazar a Los Nuevos");
+      expect(cambios()).toEqual([]);
+      await clic("Sí, quitar");
+      expect(llamada()).toMatchObject({ url: expect.stringMatching(/\/torneos\/t1\/parejas\/p9$/), metodo: "DELETE" });
+    });
+
+    it("sin solicitudes no hay sección", () => {
+      pintar(<PanelOrganizacion torneo={torneo(varias(2))} />);
+      expect(screen.queryByRole("region", { name: "Solicitudes" })).not.toBeInTheDocument();
+    });
+  });
+
+  describe("QR para apuntarse", () => {
+    const conQr = () => torneo([], {}, { modosInscripcion: ["qr"], codigoInscripcion: "abc123", tokenSeguimiento: "tok" });
+
+    it("enseña el QR con el enlace que apunta directamente", () => {
+      pintar(<PanelOrganizacion torneo={conQr()} />);
+      const qr = within(screen.getByRole("region", { name: "QR para apuntarse" }));
+      expect(qr.getByRole("img", { name: "QR para apuntarse a Torneo del Bar Pepe" })).toBeInTheDocument();
+      expect(qr.getByText(/\/torneo\/t1\?i=abc123$/)).toBeInTheDocument();
+    });
+
+    it("en un torneo que no es público el enlace lleva también el del torneo", () => {
+      pintar(<PanelOrganizacion torneo={{ ...conQr(), visibilidad: "participantes" }} />);
+      expect(screen.getByText(/\/torneo\/t1\?t=tok&i=abc123$/)).toBeInTheDocument();
+    });
+
+    it("se puede generar otro, tras confirmar que el de ahora deja de valer", async () => {
+      pintar(<PanelOrganizacion torneo={conQr()} />);
+      await clic("Generar otro");
+      expect(cambios()).toEqual([]);
+      expect(screen.getByText("El QR de ahora dejará de valer. Quien ya se apuntó sigue apuntado.")).toBeInTheDocument();
+      await clic("Sí, generar otro");
+      expect(llamada()).toEqual({ url: expect.stringMatching(/\/torneos\/t1\/inscripcion\/codigo$/), metodo: "POST", cuerpo: undefined });
+    });
+
+    it("sin QR entre las formas de apuntarse no sale", () => {
+      pintar(<PanelOrganizacion torneo={torneo([])} />);
+      expect(screen.queryByRole("region", { name: "QR para apuntarse" })).not.toBeInTheDocument();
+    });
+  });
 
   describe("parejas", () => {
     it("dice cuántas hay apuntadas, y de cuántas plazas si están cerradas", () => {
@@ -254,7 +317,7 @@ describe("PanelOrganizacion", () => {
       pintar(<PanelOrganizacion torneo={torneo(varias(5))} />);
       await clic("Empezar torneo");
       const dialogo = screen.getByRole("dialog", { name: "Empezar con 5 parejas" });
-      // El diálogo se pinta fuera de la sección de torneos: lleva su clase para conservar el acento naranja
+      // El diálogo se pinta fuera de la sección de torneos: lleva su clase para conservar el acento morado
       expect(dialogo).toHaveClass("torneos");
       expect(dialogo).toHaveAccessibleDescription("Al sortear se cierra la inscripción y se llama a los primeros partidos.");
       const paso = within(dialogo);

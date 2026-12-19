@@ -19,3 +19,16 @@ export const IconoGrupos = ({ className }: { className?: string }) => (
     <path d="M36 13h11M36 20h11M36 27h11" />
   </svg>
 );
+
+/** Doble eliminación: dos cuadros enfrentados, uno espejo del otro, que acaban en la misma final */
+export const IconoCuadroDoble = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 76 40" aria-hidden="true" className={className} {...trazo}>
+    <path d="M4 5h10v10H4M4 25h10v10H4" />
+    <path d="M14 10h10v20H14" />
+    <path d="M24 20h8" />
+    <path d="M72 5H62v10h10M72 25H62v10h10" />
+    <path d="M62 10H52v20h10" />
+    <path d="M52 20h-8" />
+    <circle cx="38" cy="20" r="3.5" fill="currentColor" stroke="none" />
+  </svg>
+);
