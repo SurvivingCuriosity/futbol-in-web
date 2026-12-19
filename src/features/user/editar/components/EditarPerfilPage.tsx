@@ -12,6 +12,7 @@ import { UserDTO } from "futbol-in-core/types";
 import { Button, TextInput } from "futbol-in-ui";
 import { useRouter } from "@/src/i18n/navigation";
 import { etiquetaEnum } from "@/src/i18n/enums";
+import { AjusteNotificaciones } from "@/src/features/notificaciones/AjusteNotificaciones";
 import { SelectorIdioma } from "@/src/shared/components/SelectorIdioma";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
@@ -144,6 +145,8 @@ export const EditarPerfilPage = ({ fullUser }: { fullUser: FullUser }) => {
           <FormLabel>{tIdioma("etiqueta")}</FormLabel>
           <SelectorIdioma />
         </FormField>
+
+        <AjusteNotificaciones />
 
         <div className="w-full flex justify-between text-sm gap-2 flex-wrap md:flex-nowrap">
           {user.provider !== AuthProvider.GOOGLE && (

@@ -1,5 +1,6 @@
 "use client";
 
+import { soltarPush } from "@/src/features/notificaciones/push";
 import { createContext, useContext, useEffect, useState } from "react";
 
 export type JwtPayload = {
@@ -73,6 +74,8 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   };
 
   const logout = async () => {
+    // Antes de perder la sesión: esta cuenta deja de recibir avisos en este navegador
+    if (token) await soltarPush(token);
     setToken(null);
     setUser(null);
     await fetch("/api/auth/set-token", { method: "DELETE" });

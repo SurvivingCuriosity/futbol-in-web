@@ -2,6 +2,7 @@
 import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { PantallaCarga } from "@/src/shared/components/PantallaCarga";
 import { BottomNav } from "@/src/shared/components/BottomNav/BottomNav";
+import { sincronizarPush } from "@/src/features/notificaciones/push";
 import { AvisoPerfil } from "@/src/features/zona/AvisoPerfil";
 import { UserStatus } from "futbol-in-core/enum";
 import Image from "next/image";
@@ -38,9 +39,13 @@ export default function TabsLayout({
   children: React.ReactNode;
 }) {
   const pathname = usePathname();
-  const { loading, user } = useAuth();
+  const { loading, user, token } = useAuth();
   const router = useRouter();
   const { plegada, animada, alternar } = useMenuPlegado();
+  // Con los avisos ya activados en este navegador, que lleguen a la cuenta que ha entrado
+  useEffect(() => {
+    if (token) sincronizarPush(token);
+  }, [token]);
 
   const shouldRedirectConfirmEmail =
     !loading && user?.status === UserStatus.MUST_CONFIRM_EMAIL;

@@ -93,5 +93,18 @@
     "usar": "Use this photo",
     "ilegible": "We couldn't open that image. Try another one (JPG or PNG).",
     "fallo": "We couldn't crop the photo. Try again."
+  },
+  "notificaciones": {
+    "titulo": "Notifications",
+    "texto": "We let you know on this device when it's your turn in a tournament, there's a result to confirm or you're invited to a team.",
+    "activar": "Turn on notifications",
+    "desactivar": "Turn off",
+    "fallo": "We couldn't change your notifications. Try again.",
+    "estado": {
+      "activo": "On for this device.",
+      "bloqueado": "They're blocked for this site. Allow them in your browser settings (the padlock next to the address) and come back.",
+      "instalar": "On iPhone and iPad you need to add Futbol-in to your home screen: tap Share, then “Add to Home Screen”. Open it from there and turn them on.",
+      "no-soportado": "This browser doesn't support notifications."
+    }
   }
 }

@@ -93,5 +93,18 @@
     "usar": "Usar esta foto",
     "ilegible": "No hemos podido abrir esa imagen. Prueba con otra (JPG o PNG).",
     "fallo": "No hemos podido recortar la foto. Prueba otra vez."
+  },
+  "notificaciones": {
+    "titulo": "Notificaciones",
+    "texto": "Te avisamos en este dispositivo cuando te toca jugar en un torneo, hay un resultado por confirmar o te invitan a un equipo.",
+    "activar": "Activar notificaciones",
+    "desactivar": "Desactivar",
+    "fallo": "No hemos podido cambiar las notificaciones. Prueba otra vez.",
+    "estado": {
+      "activo": "Activadas en este dispositivo.",
+      "bloqueado": "Las tienes bloqueadas para esta web. Permítelas en los ajustes del navegador (el candado junto a la dirección) y vuelve aquí.",
+      "instalar": "En iPhone y iPad hay que añadir Futbol-in a la pantalla de inicio: pulsa Compartir y luego «Añadir a pantalla de inicio». Ábrela desde ahí y actívalas.",
+      "no-soportado": "Este navegador no admite notificaciones."
+    }
   }
 }
