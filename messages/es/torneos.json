@@ -1,6 +1,7 @@
 {
   "errorCargar": "No hemos podido cargar el torneo.",
   "noEncontrado": "Este torneo no existe o es privado.",
+  "invitacion": { "titulo": "¿Te apuntas a un torneo?", "texto": "Busca uno cerca de ti o monta el tuyo en tu bar.", "buscar": "Buscar torneos en tu zona", "crear": "Crear torneo" },
   "enCursoTitulo": "Torneos en curso",
   "canceladoAviso": "Este torneo se ha cancelado: quien lo organizaba ya no tiene cuenta.",
   "estado": {

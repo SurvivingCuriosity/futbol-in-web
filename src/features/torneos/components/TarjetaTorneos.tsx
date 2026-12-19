@@ -3,7 +3,7 @@
 import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { Link } from "@/src/i18n/navigation";
 import { Seccion } from "@/src/features/home/components/Seccion";
-import { ChevronRight, Trophy } from "lucide-react";
+import { ChevronRight, Plus, Search, Trophy } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useMisTorneos } from "../hooks/useTorneo";
 import { TorneoResumen } from "../types";
@@ -48,9 +48,46 @@ export function TarjetaTorneos({ torneos }: { torneos: TorneoResumen[] }) {
   );
 }
 
+const BOTON =
+  "inline-flex h-12 flex-1 items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 text-[15px] font-semibold outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 @xl:flex-none";
+
+/** Para quien no está apuntado a ningún torneo abierto: una invitación a buscar uno cerca o a montar el suyo */
+export function InvitaTorneos({ torneos }: { torneos: TorneoResumen[] }) {
+  const t = useTranslations("torneos.invitacion");
+  if (torneos.some((x) => x.apuntado && (x.estado === "inscripcion" || x.estado === "en_curso") && !x.abandonado)) return null;
+
+  return (
+    <section aria-labelledby="invita-torneos" className="torneos flex flex-col gap-5 rounded-3xl border border-accent bg-black p-5 @3xl:flex-row @3xl:items-center @3xl:justify-between @3xl:p-8">
+      <div className="min-w-0">
+        <h2 id="invita-torneos" className="text-xl font-bold text-accent @3xl:text-2xl">
+          {t("titulo")}
+        </h2>
+        <p className="mt-1 max-w-prose text-neutral-400">{t("texto")}</p>
+      </div>
+      <div className="flex shrink-0 flex-wrap gap-3">
+        <Link href="/app/torneos" className={`${BOTON} bg-accent text-accent-foreground hover:bg-accent/90`}>
+          <Search aria-hidden="true" className="size-4" />
+          {t("buscar")}
+        </Link>
+        <Link href="/app/torneos/crear" className={`${BOTON} border border-accent text-accent hover:bg-accent/10`}>
+          <Plus aria-hidden="true" className="size-4" />
+          {t("crear")}
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 /** La tarjeta con sus datos; mientras cargan (o si fallan) no pinta nada, inicio no depende de torneos */
 export function EntradaTorneos() {
   const { token } = useAuth();
   const { data: torneos } = useMisTorneos(token);
   return torneos ? <TarjetaTorneos torneos={torneos} /> : null;
+}
+
+/** La invitación con sus datos; sin saber aún a qué está apuntado no se enseña */
+export function InvitacionTorneos() {
+  const { token } = useAuth();
+  const { data: torneos } = useMisTorneos(token);
+  return torneos ? <InvitaTorneos torneos={torneos} /> : null;
 }

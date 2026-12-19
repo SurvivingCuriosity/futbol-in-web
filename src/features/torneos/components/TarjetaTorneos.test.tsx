@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { TorneoResumen } from "../types";
-import { TarjetaTorneos } from "./TarjetaTorneos";
+import { InvitaTorneos, TarjetaTorneos } from "./TarjetaTorneos";
 
 const torneo = (id: string, nombre: string, estado: TorneoResumen["estado"]): TorneoResumen => ({
   id, nombre, estado, tipo: "bar", fecha: "2027-01-10T17:00:00.000Z", visibilidad: "publico", spot: null, apuntado: true,
@@ -33,6 +33,19 @@ describe("TarjetaTorneos", () => {
 
   it("solo anuncia los torneos en los que está apuntado, no los que organiza o arbitra", () => {
     const { container } = render(<TarjetaTorneos torneos={[{ ...torneo("t1", "El que organizo", "en_curso"), apuntado: false }]} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+});
+
+describe("InvitaTorneos", () => {
+  it("a quien no está apuntado a ninguno le ofrece buscar en su zona o crear uno", () => {
+    render(<InvitaTorneos torneos={[{ ...torneo("t1", "El que organizo", "en_curso"), apuntado: false }, torneo("t2", "Viejo", "finalizado")]} />);
+    expect(screen.getByRole("link", { name: "Buscar torneos en tu zona" })).toHaveAttribute("href", "/app/torneos");
+    expect(screen.getByRole("link", { name: "Crear torneo" })).toHaveAttribute("href", "/app/torneos/crear");
+  });
+
+  it("apuntado a uno abierto, no aparece", () => {
+    const { container } = render(<InvitaTorneos torneos={[torneo("t3", "Mañana", "inscripcion")]} />);
     expect(container).toBeEmptyDOMElement();
   });
 });

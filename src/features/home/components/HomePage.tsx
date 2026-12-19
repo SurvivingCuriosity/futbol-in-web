@@ -7,7 +7,7 @@ import { CELDA, REJILLA } from "@/src/shared/components/TarjetaFutbolin/rejilla"
 import { TarjetaFutbolin } from "@/src/shared/components/TarjetaFutbolin/TarjetaFutbolin";
 import { timeAgo } from "@/src/shared/utils/timeAgo";
 import { useLocale, useTranslations } from "next-intl";
-import { EntradaTorneos } from "@/src/features/torneos/components/TarjetaTorneos";
+import { EntradaTorneos, InvitacionTorneos } from "@/src/features/torneos/components/TarjetaTorneos";
 import { AvisoInvitaciones } from "@/src/features/equipos/InvitacionesEquipo";
 import { AvisosTorneo } from "@/src/features/torneos/partido/AvisosTorneo";
 import { RankingInicio } from "@/src/features/ranking/components/RankingInicio";
@@ -64,6 +64,7 @@ export const HomePage = () => {
           )}
         </Seccion>
 
+        <InvitacionTorneos />
         <RankingInicio />
       </div>
     </div>

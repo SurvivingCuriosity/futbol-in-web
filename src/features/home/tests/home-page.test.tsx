@@ -21,7 +21,7 @@ vi.mock("@/src/features/home/hooks/useNearestFutbolines", () => ({
 }));
 
 // La entrada a torneos pide sus datos por su cuenta; aquí se prueba el resto de inicio
-vi.mock("@/src/features/torneos/components/TarjetaTorneos", () => ({ EntradaTorneos: () => null }));
+vi.mock("@/src/features/torneos/components/TarjetaTorneos", () => ({ EntradaTorneos: () => null, InvitacionTorneos: () => null }));
 
 // Las invitaciones a equipos tienen sus propias pruebas
 vi.mock("@/src/features/equipos/InvitacionesEquipo", () => ({ AvisoInvitaciones: () => null }));
