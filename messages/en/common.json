@@ -14,6 +14,10 @@
     "en": "English"
   },
   "bottomNav": {
+    "menu": "Main menu",
+    "plegar": "Collapse menu",
+    "abrir": "Expand menu",
+    "salir": "Log out",
     "inicio": "Home",
     "mapa": "Map",
     "agregar": "Add",

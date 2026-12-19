@@ -1,17 +1,20 @@
 "use client";
 
 import {
+  faAnglesLeft,
   faHome,
   faMap,
   faPlusCircle,
+  faRightFromBracket,
   faTrophy,
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { Link } from "@/src/i18n/navigation";
-import { usePathname } from "@/src/i18n/navigation";
+import { useAuth } from "@/src/features/auth/context/AuthContext";
+import { Link, usePathname } from "@/src/i18n/navigation";
+import { cn } from "@/src/shared/utils/cn";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { AppLogo } from "../NavLayout/AppLogo";
 
 const navItems = [
   { href: "/app/home", clave: "inicio", icon: faHome },
@@ -21,44 +24,158 @@ const navItems = [
   { href: "/app/perfil", clave: "perfil", icon: faUser },
 ] as const;
 
-export const BottomNav = () => {
+/** La misma curva para todo lo que se mueve al plegar: arranca rápido y frena suave */
+const CURVA = "md:duration-300 md:ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none";
+
+/** Fila del menú lateral: el icono ocupa siempre el mismo hueco, así no se mueve al plegar */
+const fila = "md:h-12 md:w-full md:justify-start md:overflow-hidden md:rounded-full md:p-0 md:scale-100 md:transition-colors md:duration-200";
+const hueco = "grid place-items-center md:size-12 md:shrink-0";
+const foco = "outline-none focus-visible:ring-2 focus-visible:ring-primary";
+
+/** El texto de una fila: al plegar se desvanece hacia el icono; al abrir espera a que haya sitio */
+const Texto = ({ plegada, children }: { plegada: boolean; children: React.ReactNode }) => (
+  <span
+    className={cn(
+      "hidden whitespace-nowrap pr-5 text-[15px] font-medium md:block md:transition-[opacity,translate]",
+      CURVA,
+      plegada ? "md:-translate-x-2 md:opacity-0" : "md:delay-75"
+    )}
+  >
+    {children}
+  </span>
+);
+
+/** Con el menú plegado, el nombre sale al lado al pasar el ratón o llegar con el teclado */
+const Etiqueta = ({ plegada, children }: { plegada: boolean; children: React.ReactNode }) =>
+  plegada && (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute left-full top-1/2 z-10 ml-3 hidden -translate-x-1 -translate-y-1/2 whitespace-nowrap rounded-lg bg-neutral-800 px-2.5 py-1.5 text-sm font-medium text-white opacity-0 shadow-lg ring-1 ring-white/10 transition-[opacity,translate] duration-150 group-has-focus-visible:translate-x-0 group-has-focus-visible:opacity-100 group-hover:translate-x-0 group-hover:opacity-100 md:block motion-reduce:transition-none"
+    >
+      {children}
+    </span>
+  );
+
+/** El logo: entero con el menú abierto; plegado, las letras se recogen y queda el balón */
+const Logo = ({ plegada }: { plegada: boolean }) => {
+  const t = useTranslations("landing.nav");
+  const letras = cn(
+    "overflow-hidden transition-[max-width,opacity]",
+    CURVA,
+    plegada ? "max-w-0 opacity-0" : "max-w-24 opacity-100"
+  );
+  return (
+    <Link
+      href="/app/home"
+      aria-label="Futbol-in"
+      draggable={false}
+      className={cn("hidden h-12 items-center justify-center rounded-full text-3xl font-extrabold leading-none text-white antialiased md:flex", foco)}
+    >
+      <span aria-hidden className={letras}>Futbol</span>
+      <Image
+        src="/futbolin-logo.svg"
+        width={30}
+        height={30}
+        alt={t("logoAlt")}
+        draggable={false}
+        className={cn("shrink-0 transition-[scale,margin]", CURVA, plegada ? "scale-100" : "-mx-1 scale-[0.73]")}
+        style={{ height: 30, width: 30 }}
+      />
+      <span aria-hidden className={letras}>in</span>
+    </Link>
+  );
+};
+
+type Props = {
+  /** Solo afecta al menú lateral de pantallas anchas; en el móvil es la barra de abajo */
+  plegada?: boolean;
+  onPlegar?: () => void;
+  /** Falso hasta el primer clic: al cargar la página el menú aparece ya en su sitio, sin moverse */
+  animada?: boolean;
+};
+
+export const BottomNav = ({ plegada = false, onPlegar, animada = true }: Props) => {
   const pathname = usePathname();
   const t = useTranslations("common.bottomNav");
+  const { logout } = useAuth();
 
-  const isActive = (href: string) => {
-    return pathname?.startsWith(href);
-  };
+  const isActive = (href: string) => pathname?.startsWith(href);
 
   return (
     <nav
-      className={`h-13 md:h-full w-full md:w-50 flex items-center transition-[width] duration-300`}
+      aria-label={t("menu")}
+      className={cn(
+        "relative flex h-13 w-full items-center md:h-full md:flex-col md:items-stretch md:px-3 md:py-5 md:transition-[width]",
+        CURVA,
+        plegada ? "md:w-18" : "md:w-58",
+        !animada && "md:transition-none! md:**:transition-none!"
+      )}
     >
-      
-      <ul className="flex justify-between md:justify-center items-center w-full h-full px-4 md:flex-col md:gap-3 relative">
-        <div className="hidden md:block mb-auto absolute top-6">
-          <AppLogo />
-        </div>
-        {navItems.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className={`p-2 md:p-3 md:px-4 md:hover:bg-neutral-800 flex items-center justify-center md:justify-between rounded-full ${
-              isActive(item.href)
-                ? "text-primary md:scale-100 md:bg-neutral-800 scale-120 border-primary"
-                : "text-white scale-100 border-neutral-700"
-            } transition-transform duration-300 origin-center md:border  md:w-40`}
-            aria-label={t(item.clave)}
+      <Logo plegada={plegada} />
+
+      {/* Plegar y abrir, justo debajo del logo: una fila más, pero discreta */}
+      {onPlegar && (
+        <div className="group relative mt-3 hidden md:block">
+          <button
+            type="button"
+            onClick={onPlegar}
+            aria-expanded={!plegada}
+            aria-label={t(plegada ? "abrir" : "plegar")}
+            className={cn("flex items-center text-neutral-500 active:scale-[0.97] md:h-10 md:hover:bg-neutral-800/60 md:hover:text-white", fila, "md:h-10", foco)}
           >
-            <FontAwesomeIcon
-              icon={item.icon}
-              width={26}
-              height={26}
-              className="text-xl"
-            />
-            <p className={`hidden md:block`}>{t(item.clave)}</p>
-          </Link>
-        ))}
+            <span className={cn(hueco, "md:h-10")}>
+              <FontAwesomeIcon icon={faAnglesLeft} className={cn("text-sm transition-transform", CURVA, plegada && "rotate-180")} />
+            </span>
+            <Texto plegada={plegada}><span className="text-sm">{t("plegar")}</span></Texto>
+          </button>
+          <Etiqueta plegada={plegada}>{t("abrir")}</Etiqueta>
+        </div>
+      )}
+
+      <ul className="flex h-full w-full items-center justify-between px-4 md:mt-3 md:h-auto md:flex-1 md:flex-col md:items-stretch md:justify-start md:gap-1.5 md:px-0">
+        {navItems.map((item) => {
+          const activa = isActive(item.href);
+          return (
+            <li key={item.href} className="group relative">
+              <Link
+                href={item.href}
+                aria-label={t(item.clave)}
+                aria-current={activa ? "page" : undefined}
+                className={cn(
+                  "flex origin-center items-center justify-center rounded-full p-2 transition-transform duration-300",
+                  fila,
+                  foco,
+                  activa
+                    ? "scale-120 text-primary md:bg-neutral-800"
+                    : "text-white md:text-neutral-300 md:hover:bg-neutral-800/60 md:hover:text-white"
+                )}
+              >
+                <span className={hueco}>
+                  <FontAwesomeIcon icon={item.icon} width={26} height={26} className="text-xl" />
+                </span>
+                <Texto plegada={plegada}>{t(item.clave)}</Texto>
+              </Link>
+              <Etiqueta plegada={plegada}>{t(item.clave)}</Etiqueta>
+            </li>
+          );
+        })}
       </ul>
+
+      {/* Cerrar sesión, abajo del todo y apartado del resto. En el móvil sigue en el perfil. */}
+      <div className="group relative hidden border-t border-neutral-800 pt-3 md:block">
+        <button
+          type="button"
+          onClick={logout}
+          aria-label={t("salir")}
+          className={cn("flex items-center text-neutral-400 md:hover:bg-red-500/10 md:hover:text-red-400", fila, foco)}
+        >
+          <span className={hueco}>
+            <FontAwesomeIcon icon={faRightFromBracket} className="text-lg" />
+          </span>
+          <Texto plegada={plegada}>{t("salir")}</Texto>
+        </button>
+        <Etiqueta plegada={plegada}>{t("salir")}</Etiqueta>
+      </div>
     </nav>
   );
 };
