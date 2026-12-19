@@ -46,7 +46,8 @@ export function ListaTorneos({ torneos, base = "/torneo", terminados = false }: 
   return (
     <ul className="grid gap-3 md:grid-cols-2">
       {abiertos.map((x) => (
-        <li key={x.id}>
+        // min-w-0: sin él la celda crece hasta lo que mida el texto y la tarjeta se sale de la pantalla
+        <li key={x.id} className="min-w-0">
           <Link
             href={`${base}/${x.id}`}
             className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 hover:border-accent/60"
