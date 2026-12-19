@@ -12,10 +12,10 @@ import { useGetRanking } from "../hooks/useRanking";
 
 type Props = { usuarios: UsuarioEnRanking[]; miId?: string };
 
-/** Cuántos puestos caben en inicio: dos columnas de cinco cuando hay sitio */
-const PUESTOS = 10;
+/** Cuántos puestos se enseñan en inicio */
+const PUESTOS = 5;
 
-/** El ranking en pequeño para inicio: los diez primeros y, si no estoy entre ellos, mi puesto */
+/** El ranking en pequeño para inicio: los cinco primeros y, si no estoy entre ellos, mi puesto */
 export function RankingResumen({ usuarios, miId }: Props) {
   const t = useTranslations("ranking");
   const yo = usuarios.find((u) => u.id === miId);
@@ -23,25 +23,14 @@ export function RankingResumen({ usuarios, miId }: Props) {
   if (!filas.length) return null;
 
   return (
-    <Seccion
-      titulo={t("titulo")}
-      enlace={
-        <Link href="/app/ranking" className="flex shrink-0 items-center gap-1 rounded text-sm font-semibold text-primary underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-primary">
-          {t("verCompleto")}
-          <ChevronRight aria-hidden="true" className="size-4" />
-        </Link>
-      }
-    >
-      {/* Con sitio se lee por columnas: del 1 al 5 a la izquierda y del 6 al 10 a la derecha */}
-      <ol className="grid gap-2 @3xl:grid-flow-col @3xl:grid-cols-2 @3xl:grid-rows-5 @3xl:gap-x-4">
+    <Seccion titulo={t("titulo")}>
+      <ol className="grid gap-2">
         {filas.map((u) => (
           <li
             key={u.id}
             className={cn(
               "flex items-center gap-3 rounded-2xl border bg-neutral-950/60 px-4 py-2.5",
-              u.id === miId ? "border-primary" : "border-neutral-800",
-              // Mi puesto, si va aparte, debajo de las dos columnas y no en una tercera
-              u.posicion >= PUESTOS && "@3xl:col-span-full @3xl:row-start-6"
+              u.id === miId ? "border-primary" : "border-neutral-800"
             )}
           >
             <span className={cn("w-7 text-sm font-semibold tabular-nums", u.posicion < 3 ? "text-primary" : "text-neutral-500")}>{u.posicion + 1}</span>
@@ -57,6 +46,13 @@ export function RankingResumen({ usuarios, miId }: Props) {
           </li>
         ))}
       </ol>
+      <Link
+        href="/app/ranking"
+        className="flex h-11 items-center justify-center gap-1 self-center rounded-full px-5 text-sm font-semibold text-primary outline-none hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary"
+      >
+        {t("verCompleto")}
+        <ChevronRight aria-hidden="true" className="size-4" />
+      </Link>
     </Seccion>
   );
 }

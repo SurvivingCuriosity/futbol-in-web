@@ -3,7 +3,7 @@
   "saludoSinNombre": "Hola",
   "ultimos": {
     "titulo": "Últimos futbolines",
-    "agregadoHace": "Agregado hace {tiempo}",
+    "agregadoHace": "Hace {tiempo}",
     "vacio": "Todavía no hay futbolines. Añade el primero."
   },
   "cercanos": {

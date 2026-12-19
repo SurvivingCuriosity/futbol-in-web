@@ -3,7 +3,7 @@
   "saludoSinNombre": "Hi",
   "ultimos": {
     "titulo": "Latest tables",
-    "agregadoHace": "Added {tiempo} ago",
+    "agregadoHace": "{tiempo} ago",
     "vacio": "No tables yet. Add the first one."
   },
   "cercanos": {

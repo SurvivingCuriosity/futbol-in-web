@@ -41,8 +41,11 @@ export const HomePage = () => {
           <EntradaTorneos />
         </div>
 
-        {/* Primero lo que sirve para ir a jugar ya; después, lo nuevo */}
+        {/* Primero lo que sirve para ir a jugar ya; lo nuevo, al final */}
         <FutbolinesCercanos cantidad={CUANTOS} />
+
+        <InvitacionTorneos />
+        <RankingInicio />
 
         <Seccion titulo={t("ultimos.titulo")}>
           {isLoading ? (
@@ -54,7 +57,7 @@ export const HomePage = () => {
                   <TarjetaFutbolin
                     futbolin={f}
                     onClick={() => router.push(`/app/bar/${f.id}`)}
-                    bottomText={t("ultimos.agregadoHace", { tiempo: timeAgo(new Date(f.createdAt), locale) })}
+                    bottomText={t("ultimos.agregadoHace", { tiempo: timeAgo(new Date(f.createdAt), locale, true) })}
                   />
                 </li>
               ))}
@@ -63,9 +66,6 @@ export const HomePage = () => {
             <Aviso texto={t("ultimos.vacio")} />
           )}
         </Seccion>
-
-        <InvitacionTorneos />
-        <RankingInicio />
       </div>
     </div>
   );

@@ -7,22 +7,22 @@ const usuarios = ["ana", "luis", "marta", "pepe", "sara", "juan", "eva", "raul",
 );
 
 describe("RankingResumen", () => {
-  it("enseña los diez primeros y lleva al ranking completo", () => {
+  it("enseña los cinco primeros y lleva al ranking completo", () => {
     render(<RankingResumen usuarios={usuarios} miId="nadie" />);
     const filas = screen.getAllByRole("listitem");
-    expect(filas).toHaveLength(10);
+    expect(filas).toHaveLength(5);
     expect(filas[0]).toHaveTextContent(/1.*ana.*120/);
-    expect(filas[9]).toHaveTextContent(/10.*paco.*30/);
+    expect(filas[4]).toHaveTextContent(/5.*sara.*80/);
     expect(screen.getByRole("link", { name: "Ver ranking completo" })).toHaveAttribute("href", "/app/ranking");
   });
 
-  it("si no estoy entre los diez primeros, añade mi puesto", () => {
+  it("si no estoy entre los cinco primeros, añade mi puesto", () => {
     render(<RankingResumen usuarios={usuarios} miId="yo" />);
-    expect(screen.getAllByRole("listitem")[10]).toHaveTextContent(/12.*yo.*10/);
+    expect(screen.getAllByRole("listitem")[5]).toHaveTextContent(/12.*yo.*10/);
   });
 
-  it("si estoy entre los diez primeros no me repite", () => {
+  it("si estoy entre los cinco primeros no me repite", () => {
     render(<RankingResumen usuarios={usuarios} miId="luis" />);
-    expect(screen.getAllByRole("listitem")).toHaveLength(10);
+    expect(screen.getAllByRole("listitem")).toHaveLength(5);
   });
 });

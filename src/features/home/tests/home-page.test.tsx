@@ -85,7 +85,7 @@ describe("HomePage (usuario logeado)", () => {
 
     render(<HomePage />);
 
-    expect(screen.getByText(/agregado hace/i)).toBeInTheDocument();
+    expect(screen.getByText(/^hace /i)).toBeInTheDocument();
   });
 
   it("renderiza la lista de futbolines cercanos", () => {
@@ -112,7 +112,7 @@ describe("HomePage (usuario logeado)", () => {
 
     render(<HomePage />);
 
-    fireEvent.click(screen.getByText(/agregado hace/i));
+    fireEvent.click(screen.getByText(/^hace /i));
 
     expect(pushMock).toHaveBeenCalledWith(`/app/bar/${id}`);
   });
