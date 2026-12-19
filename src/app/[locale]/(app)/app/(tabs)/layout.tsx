@@ -61,7 +61,7 @@ export default function TabsLayout({
   if (shouldRedirectConfirmEmail || shouldRedirectCreateUsername) return <PantallaCarga />;
 
   return (
-    <div className="flex h-svh flex-col md:flex-row-reverse bg-neutral-950 text-white">
+    <div className="app-fija fixed inset-0 flex flex-col md:flex-row-reverse bg-neutral-950 text-white">
       {/* Con el aviso arriba, las pantallas que miden el alto de la ventana (h-svh) pasan a medir el hueco que queda */}
       <main className="relative flex min-w-0 flex-1 flex-col overflow-hidden z-2 [&:has(>aside)_.h-svh]:h-full!">
         <ImagenFondo />

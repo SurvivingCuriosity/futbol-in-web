@@ -136,6 +136,13 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Dentro de la app solo se desplazan las pantallas, nunca el documento: sin esto el iPhone hace rebotar la página entera y arrastra el menú inferior */
+  html:has(.app-fija),
+  html:has(.app-fija) body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
 
   * {
         scroll-behavior: smooth;
