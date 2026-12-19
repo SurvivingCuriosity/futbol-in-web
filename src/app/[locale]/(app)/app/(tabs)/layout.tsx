@@ -9,7 +9,6 @@ import Image from "next/image";
 import { usePathname, useRouter } from "@/src/i18n/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useTranslations } from "next-intl";
-import { cn } from "@/src/shared/utils/cn";
 
 const MENU_PLEGADO = "menu-plegado";
 const suscribir = (avisar: () => void) => {
@@ -63,9 +62,9 @@ export default function TabsLayout({
 
   return (
     <div className="flex h-svh flex-col md:flex-row-reverse bg-neutral-950 text-white">
-      <ImagenFondoFixed plegada={plegada} animada={animada} />
       {/* Con el aviso arriba, las pantallas que miden el alto de la ventana (h-svh) pasan a medir el hueco que queda */}
-      <main className="flex min-w-0 flex-1 flex-col overflow-hidden z-2 [&:has(>aside)_.h-svh]:h-full!">
+      <main className="relative flex min-w-0 flex-1 flex-col overflow-hidden z-2 [&:has(>aside)_.h-svh]:h-full!">
+        <ImagenFondo />
         <AvisoPerfil />
         <div className="min-h-0 flex-1 overflow-hidden">{children}</div>
       </main>
@@ -77,23 +76,17 @@ export default function TabsLayout({
   );
 }
 
-/** El fondo va centrado en lo que queda a la derecha del menú, así que se mueve con él */
-const ImagenFondoFixed = ({ plegada, animada }: { plegada: boolean; animada: boolean }) => {
+/** El fondo vive dentro de la pantalla: se apoya en su borde de abajo (justo encima del menú, mida lo que mida) y se centra en ella */
+const ImagenFondo = () => {
   const t = useTranslations("home.layout");
   return (
-    <div
-      className={cn(
-        "fixed bottom-16 md:bottom-0 md:right-1/2",
-        plegada ? "md:translate-x-[calc(50%+36px)]" : "md:translate-x-[calc(50%+116px)]",
-        animada && "md:transition-[translate] md:duration-300 md:ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
-      )}
-    >
+    <div className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 mx-auto max-w-240">
       <Image
         src={"/fondo-tsunami.jpg"}
         alt={t("fondoAlt")}
         width={960}
         height={540}
-        className="object-contain grayscale mx-auto blur-[2px] pt-3"
+        className="mx-auto block object-contain grayscale blur-[2px]"
         priority={false}
         loading="eager"
       />
