@@ -86,7 +86,7 @@ describe("MisTorneos", () => {
       api.todos = [torneo("t1", "Charro"), torneo("t2", "Lucense")];
       render(<MisTorneos mios={[]} zona={ZONA} />);
       await userEvent.click(screen.getByRole("button", { name: "Toda España" }));
-      expect(seccion("Torneos abiertos cerca de ti").getByRole("link", { name: /Lucense/ })).toBeInTheDocument();
+      expect(seccion("Torneos abiertos").getByRole("link", { name: /Lucense/ })).toBeInTheDocument();
       expect(screen.getByRole("button", { name: "Toda España" })).toHaveAttribute("aria-pressed", "true");
     });
 
@@ -95,7 +95,7 @@ describe("MisTorneos", () => {
       render(<MisTorneos mios={[]} zona={ZONA} />);
       expect(screen.getByText("Ahora mismo no hay torneos abiertos en tu zona.")).toBeInTheDocument();
       await userEvent.click(screen.getByRole("button", { name: "Ver los de toda España" }));
-      expect(seccion("Torneos abiertos cerca de ti").getByRole("link", { name: /Lucense/ })).toBeInTheDocument();
+      expect(seccion("Torneos abiertos").getByRole("link", { name: /Lucense/ })).toBeInTheDocument();
     });
 
     it("buscar es siempre en toda España, aunque tenga zona", async () => {

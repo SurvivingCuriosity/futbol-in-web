@@ -5,6 +5,7 @@ import { EstadoError } from "@/src/shared/components/EstadoError";
 import { Link } from "@/src/i18n/navigation";
 import { MapPin, Plus } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { useMe, Zona } from "@/src/features/zona/hooks";
 import { useMisTorneos } from "../hooks/useTorneo";
 import { TorneoResumen } from "../types";
@@ -17,6 +18,8 @@ type Props = { mios: TorneoResumen[]; zona?: Zona | null };
 export function MisTorneos({ mios, zona }: Props) {
   const t = useTranslations("torneos.app");
   const titulo = "mb-3 text-lg font-bold";
+  // Con zona la lista empieza siendo la de cerca; deja de serlo al pasar a toda España o al buscar
+  const [cerca, setCerca] = useState(!!zona);
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-8 p-3 md:p-6">
       <header className="flex items-center justify-between gap-4">
@@ -40,7 +43,7 @@ export function MisTorneos({ mios, zona }: Props) {
       </section>
 
       <section aria-labelledby="torneos-abiertos">
-        <h2 id="torneos-abiertos" className={titulo}>{t(zona ? "abiertosCerca" : "abiertos")}</h2>
+        <h2 id="torneos-abiertos" className={titulo}>{t(cerca ? "abiertosCerca" : "abiertos")}</h2>
         {/* null = sabemos que no la ha puesto; sin dato (undefined) no se le pide nada */}
         {zona === null && (
           <div className="mb-4 flex flex-col gap-3 rounded-2xl border border-accent bg-black p-4 md:flex-row md:items-center md:justify-between md:p-5">
@@ -59,7 +62,7 @@ export function MisTorneos({ mios, zona }: Props) {
             </Link>
           </div>
         )}
-        <TorneosAbiertos base="/app/torneos" zona={zona} ocultar={mios.map((m) => m.id)} />
+        <TorneosAbiertos base="/app/torneos" zona={zona} ocultar={mios.map((m) => m.id)} onCerca={setCerca} />
       </section>
     </div>
   );
