@@ -31,5 +31,13 @@
     "cerrar": "Cerrar aviso",
     "nombre": "Completa tu perfil",
     "titulo": "¡Completa tu perfil!"
+  },
+  "dialogo": {
+    "texto": "{n, plural, one {Te falta una cosa para sacarle todo el partido a Futbolin.app.} other {Te faltan # cosas para sacarle todo el partido a Futbolin.app.}}",
+    "zona": "Zona de juego",
+    "foto": "Foto de perfil",
+    "posicion": "Posición",
+    "empezar": "Completar ahora",
+    "luego": "Ahora no"
   }
 }

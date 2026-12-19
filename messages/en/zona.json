@@ -31,5 +31,13 @@
     "cerrar": "Dismiss",
     "nombre": "Complete your profile",
     "titulo": "Complete your profile!"
+  },
+  "dialogo": {
+    "texto": "{n, plural, one {One thing left to get the most out of Futbolin.app.} other {# things left to get the most out of Futbolin.app.}}",
+    "zona": "Play zone",
+    "foto": "Profile photo",
+    "posicion": "Position",
+    "empezar": "Complete now",
+    "luego": "Not now"
   }
 }
