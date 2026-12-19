@@ -1,6 +1,7 @@
 {
   "errorCargar": "We couldn't load the tournament.",
   "noEncontrado": "This tournament doesn't exist or is private.",
+  "enJuegoTitulo": "Tournament in play",
   "canceladoAviso": "This tournament was cancelled: its organiser no longer has an account.",
   "estado": {
     "cancelado": "Cancelled",

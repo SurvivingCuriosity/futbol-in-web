@@ -21,6 +21,11 @@ describe("TarjetaTorneos", () => {
     render(<TarjetaTorneos torneos={[torneo("t1", "Viejo", "finalizado"), torneo("t2", "Torneo del Bar Pepe", "en_curso")]} />);
     const enlace = screen.getByRole("link", { name: /Torneo del Bar Pepe/ });
     expect(enlace).toHaveAttribute("href", "/app/torneos/t2");
-    expect(enlace).toHaveTextContent("En juego");
+    expect(enlace).toHaveTextContent("Torneo en juego");
+  });
+
+  it("con varios en juego, una tarjeta por cada uno", () => {
+    render(<TarjetaTorneos torneos={[torneo("t1", "Liguilla", "en_curso"), torneo("t2", "Abierto", "en_curso")]} />);
+    expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/app/torneos/t1", "/app/torneos/t2"]);
   });
 });

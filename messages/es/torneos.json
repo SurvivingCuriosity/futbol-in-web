@@ -1,6 +1,7 @@
 {
   "errorCargar": "No hemos podido cargar el torneo.",
   "noEncontrado": "Este torneo no existe o es privado.",
+  "enJuegoTitulo": "Torneo en juego",
   "canceladoAviso": "Este torneo se ha cancelado: quien lo organizaba ya no tiene cuenta.",
   "estado": {
     "cancelado": "Cancelado",

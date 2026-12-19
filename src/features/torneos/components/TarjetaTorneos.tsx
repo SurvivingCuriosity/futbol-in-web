@@ -8,26 +8,32 @@ import { useMisTorneos } from "../hooks/useTorneo";
 import { TorneoResumen } from "../types";
 
 /**
- * Atajo desde inicio al torneo que se está jugando. Solo sale el día del torneo;
- * para todo lo demás está la pestaña.
+ * Atajo desde inicio a los torneos que se están jugando, uno por tarjeta. Solo salen el día
+ * del torneo; para todo lo demás está la pestaña.
  */
 export function TarjetaTorneos({ torneos }: { torneos: TorneoResumen[] }) {
   const t = useTranslations("torneos");
-  const enJuego = torneos.find((x) => x.estado === "en_curso" && !x.abandonado);
-  if (!enJuego) return null;
+  const enJuego = torneos.filter((x) => x.estado === "en_curso" && !x.abandonado);
+  if (!enJuego.length) return null;
 
   return (
-    <Link
-      href={`/app/torneos/${enJuego.id}`}
-      className="torneos mb-4 flex items-center gap-4 rounded-2xl bg-accent p-4 text-accent-foreground md:mb-8 md:p-6"
-    >
-      <Trophy aria-hidden="true" className="size-8 shrink-0" />
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-xl font-bold">{enJuego.nombre}</span>
-        <span className="block truncate text-sm font-medium">{t("estado.en_curso")}</span>
-      </span>
-      <ChevronRight aria-hidden="true" className="size-6 shrink-0" />
-    </Link>
+    <ul className="torneos flex flex-col gap-3">
+      {enJuego.map((x) => (
+        <li key={x.id}>
+          <Link
+            href={`/app/torneos/${x.id}`}
+            className="flex items-center gap-4 rounded-2xl border border-accent bg-black p-4 outline-none transition-colors duration-200 hover:bg-accent/10 focus-visible:ring-2 focus-visible:ring-accent md:p-5"
+          >
+            <Trophy aria-hidden="true" className="size-8 shrink-0 text-accent" />
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-semibold text-accent">{t("enJuegoTitulo")}</span>
+              <span className="block truncate text-xl font-bold text-white">{x.nombre}</span>
+            </span>
+            <ChevronRight aria-hidden="true" className="size-6 shrink-0 text-accent" />
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }
 
