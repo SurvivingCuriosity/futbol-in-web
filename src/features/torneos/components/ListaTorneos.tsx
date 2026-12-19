@@ -13,7 +13,7 @@ type Props = {
   terminados?: boolean;
 };
 
-const ORDEN = { en_curso: 0, inscripcion: 1, finalizado: 2, abandonado: 2 };
+const ORDEN = { en_curso: 0, inscripcion: 1, finalizado: 2, abandonado: 2, cancelado: 2 };
 /** Un torneo dejado a medias no se anuncia como "en juego": va con los terminados */
 const estadoDe = (x: TorneoResumen) => (x.abandonado ? "abandonado" : x.estado);
 

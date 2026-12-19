@@ -131,6 +131,7 @@ export function TorneoVista({ torneo, onPartido, partidoInicial, plazaInicial, a
             {t(`estado.${estado}`)}
           </span>
         </div>
+        {torneo.estado === "cancelado" && <p role="status" className="mt-1 text-sm text-red-400">{t("canceladoAviso")}</p>}
         <p className="mt-1 text-sm text-neutral-400">
           {fecha}
           {(torneo.spot?.nombre ?? torneo.lugar?.nombre) && ` · ${torneo.spot?.nombre ?? torneo.lugar?.nombre}`}

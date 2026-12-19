@@ -91,7 +91,8 @@ export type TorneoResumen = {
   tipo: "bar" | "grande";
   nombre: string;
   fecha: string;
-  estado: "inscripcion" | "en_curso" | "finalizado";
+  /** cancelado: quien lo organizaba ya no tiene cuenta activa; se conserva, pero no se juega */
+  estado: "inscripcion" | "en_curso" | "finalizado" | "cancelado";
   /** Sin terminar y sin movimiento desde hace semanas: no se anuncia como torneo en juego */
   abandonado?: boolean;
   /** privado = solo con el enlace; participantes = solo quien juega u organiza */

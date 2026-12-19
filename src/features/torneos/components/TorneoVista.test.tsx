@@ -61,6 +61,12 @@ describe("TorneoVista: organización", () => {
       ...extra,
     });
 
+  it("un torneo cancelado lo dice bien claro", () => {
+    render(<TorneoVista torneo={torneo({ estado: "cancelado", inscripcionAbierta: false })} />);
+    expect(screen.getByText("Cancelado")).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent("Este torneo se ha cancelado: quien lo organizaba ya no tiene cuenta.");
+  });
+
   it("quien organiza ve el panel para apuntar parejas y empezar mientras hay inscripción", () => {
     render(<TorneoVista torneo={enInscripcion({ miRol: "creador" })} />);
     expect(screen.getByRole("button", { name: "Empezar torneo" })).toBeInTheDocument();

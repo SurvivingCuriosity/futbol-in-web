@@ -37,7 +37,7 @@ export function Podio({ torneo }: { torneo: TorneoDTO }) {
 export function MiResultado({ torneo }: { torneo: TorneoDTO }) {
   const t = useTranslations("torneos.final.mio");
   const mia = torneo.parejas.find((p) => p.id === torneo.miParejaId);
-  if (!mia || torneo.estado === "inscripcion" || torneo.misAvisos?.length) return null;
+  if (!mia || ["inscripcion", "cancelado"].includes(torneo.estado) || torneo.misAvisos?.length) return null;
 
   const puesto = mia.puestoFinal;
   const titulo =
