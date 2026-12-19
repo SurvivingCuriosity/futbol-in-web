@@ -11,11 +11,12 @@ import {
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { useAuth } from "@/src/features/auth/context/AuthContext";
+import { ConfirmarSalir } from "@/src/shared/components/ConfirmarSalir/ConfirmarSalir";
 import { Link, usePathname } from "@/src/i18n/navigation";
 import { cn } from "@/src/shared/utils/cn";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 
 const navItems = [
   { href: "/app/home", clave: "inicio", icon: faHome },
@@ -99,7 +100,7 @@ type Props = {
 export const BottomNav = ({ plegada = false, onPlegar, animada = true }: Props) => {
   const pathname = usePathname();
   const t = useTranslations("common.bottomNav");
-  const { logout } = useAuth();
+  const [saliendo, setSaliendo] = useState(false);
 
   const isActive = (href: string) => pathname?.startsWith(href);
 
@@ -175,7 +176,7 @@ export const BottomNav = ({ plegada = false, onPlegar, animada = true }: Props) 
       <div className="group relative hidden border-t border-neutral-800 pt-3 md:block">
         <button
           type="button"
-          onClick={logout}
+          onClick={() => setSaliendo(true)}
           aria-label={t("salir")}
           className={cn("flex items-center text-neutral-400 md:hover:bg-red-500/10 md:hover:text-red-400", fila, foco)}
         >
@@ -186,6 +187,7 @@ export const BottomNav = ({ plegada = false, onPlegar, animada = true }: Props) 
         </button>
         <Etiqueta plegada={plegada}>{t("salir")}</Etiqueta>
       </div>
+      {saliendo && <ConfirmarSalir onCerrar={() => setSaliendo(false)} />}
     </nav>
   );
 };

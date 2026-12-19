@@ -11,12 +11,13 @@ import { ResumenZona } from "@/src/features/zona/ResumenZona";
 import { TrayectoriaTorneos } from "@/src/features/torneos/components/TrayectoriaTorneos";
 import { MainInfo } from "./MainInfo";
 import { MisFutbolines } from "./MisFutbolines";
-import { useAuth } from "@/src/features/auth/context/AuthContext";
+import { ConfirmarSalir } from "@/src/shared/components/ConfirmarSalir/ConfirmarSalir";
+import { useState } from "react";
 import { MedallasUsuario } from "@/src/features/user/detalle/components/MedallasUsuario";
 
 export const MiPerfilPage = ({ user }: { user: FullUser }) => {
   const router = useRouter();
-  const { logout } = useAuth();
+  const [saliendo, setSaliendo] = useState(false);
   const t = useTranslations("user");
   if (!user) return <EstadoError mensaje={t("errores.cargarTuPerfil")} />;
 
@@ -31,7 +32,8 @@ export const MiPerfilPage = ({ user }: { user: FullUser }) => {
           size="sm"
           onClick={() => router.push("/app/perfil/editar")}
         />
-        <Button label={t("perfil.salir")} variant="danger-outline" size="sm" onClick={logout} />
+        <Button label={t("perfil.salir")} variant="danger-outline" size="sm" onClick={() => setSaliendo(true)} />
+        {saliendo && <ConfirmarSalir onCerrar={() => setSaliendo(false)} />}
         <SelectorIdioma className="ml-auto" />
       </div>
       <ResumenZona />
