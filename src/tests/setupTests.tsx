@@ -38,3 +38,11 @@ vi.mock("futbol-in-ui", () => {
     ),
   };
 });
+
+// jsdom no trae los diálogos modales del navegador: abrir y cerrar a mano
+HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) {
+  this.open = true;
+};
+HTMLDialogElement.prototype.close ??= function (this: HTMLDialogElement) {
+  this.open = false;
+};

@@ -13,6 +13,12 @@
     "es": "Español",
     "en": "English"
   },
+  "salir": {
+    "titulo": "Log out?",
+    "texto": "You will need to sign in again with your account.",
+    "cancelar": "Cancel",
+    "confirmar": "Log out"
+  },
   "bottomNav": {
     "menu": "Main menu",
     "plegar": "Collapse menu",

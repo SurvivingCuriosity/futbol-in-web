@@ -13,6 +13,12 @@
     "es": "Español",
     "en": "English"
   },
+  "salir": {
+    "titulo": "¿Cerrar sesión?",
+    "texto": "Tendrás que volver a entrar con tu cuenta.",
+    "cancelar": "Cancelar",
+    "confirmar": "Cerrar sesión"
+  },
   "bottomNav": {
     "menu": "Menú principal",
     "plegar": "Plegar menú",
