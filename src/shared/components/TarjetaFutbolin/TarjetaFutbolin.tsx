@@ -14,11 +14,14 @@ export function TarjetaFutbolin({
   onClick,
   bottomText = "",
   isSelected = false,
+  pieEnLinea = false,
 }: {
   futbolin: SpotDTO;
   onClick: () => void;
   bottomText?: string;
   isSelected?: boolean;
+  /** El texto de pie va en la última línea, a la derecha del bar, y la tarjeta queda más baja */
+  pieEnLinea?: boolean;
 }) {
   const locale = useLocale();
   if (!futbolin) return null;
@@ -57,12 +60,16 @@ export function TarjetaFutbolin({
           <span className="truncate">{ciudad}</span>
         </div>
 
+        {/* Última línea: el bar y, a su derecha, el dato de pie (distancia, hace cuánto) */}
         <div className="flex items-center gap-2 text-sm text-neutral-400">
           <FontAwesomeIcon icon={faBuilding} width={24} height={24} />
-          <span className="truncate">{futbolin.nombre}</span>
+          <span className="min-w-0 flex-1 truncate">{futbolin.nombre}</span>
+          {bottomText && pieEnLinea && (
+            <p className="shrink-0 rounded bg-neutral-950/80 px-2 py-0.5 text-xs font-semibold text-primary">{bottomText}</p>
+          )}
         </div>
       </div>
-      {bottomText && (
+      {bottomText && !pieEnLinea && (
         <p className="relative mx-2 mb-2 w-fit rounded bg-neutral-950/80 px-2 py-0.5 text-xs font-semibold text-primary">
           {bottomText}
         </p>

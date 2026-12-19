@@ -57,6 +57,7 @@ export const HomePage = () => {
                   <TarjetaFutbolin
                     futbolin={f}
                     onClick={() => router.push(`/app/bar/${f.id}`)}
+                    pieEnLinea
                     bottomText={t("ultimos.agregadoHace", { tiempo: timeAgo(new Date(f.createdAt), locale, true) })}
                   />
                 </li>
