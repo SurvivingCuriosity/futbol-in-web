@@ -1,39 +1,50 @@
 "use client";
 
 import { FullUser } from "@/src/features/user/detalle/hooks/useGetFullUser";
-import { Button } from "futbol-in-ui";
-import { useRouter } from "@/src/i18n/navigation";
+import { Link } from "@/src/i18n/navigation";
+import { ConfirmarSalir } from "@/src/shared/components/ConfirmarSalir/ConfirmarSalir";
 import { EstadoError } from "@/src/shared/components/EstadoError";
 import { SelectorIdioma } from "@/src/shared/components/SelectorIdioma";
+import { Button } from "@/src/shared/components/ui/button";
 import { useTranslations } from "next-intl";
-import { MainInfo } from "./MainInfo";
-import { MisFutbolines } from "./MisFutbolines";
-import { ConfirmarSalir } from "@/src/shared/components/ConfirmarSalir/ConfirmarSalir";
 import { useState } from "react";
-import { MedallasUsuario } from "@/src/features/user/detalle/components/MedallasUsuario";
+import { PerfilLayout } from "./PerfilLayout";
 
 export const MiPerfilPage = ({ user }: { user: FullUser }) => {
-  const router = useRouter();
   const [saliendo, setSaliendo] = useState(false);
   const t = useTranslations("user");
   if (!user) return <EstadoError mensaje={t("errores.cargarTuPerfil")} />;
 
   return (
-    <div className="p-3 flex flex-col gap-2 h-full max-w-4xl mx-auto">
-      <MainInfo user={user.user} imagen={user.imagen || ""} />
-      <MedallasUsuario createdAt={user.user.createdAt} user={user.user} futbolines={user.futbolines} />
-      <div className="flex items-center gap-2 my-3">
-        <Button
-          label={t("perfil.editarPerfil")}
-          variant="neutral-outline"
-          size="sm"
-          onClick={() => router.push("/app/perfil/editar")}
-        />
-        <Button label={t("perfil.salir")} variant="danger-outline" size="sm" onClick={() => setSaliendo(true)} />
-        {saliendo && <ConfirmarSalir onCerrar={() => setSaliendo(false)} />}
-        <SelectorIdioma className="ml-auto" />
-      </div>
-      <MisFutbolines futbolines={user.futbolines} />
-    </div>
+    <PerfilLayout
+      user={user}
+      vacio={
+        <>
+          <p>{t("perfil.sinFutbolines")}</p>
+          <Link href="/app/agregar" className="mt-2 inline-block font-semibold text-primary underline-offset-4 hover:underline">
+            {t("perfil.agregarPrimero")}
+          </Link>
+        </>
+      }
+      acciones={
+        <div className="flex flex-col gap-3">
+          <Button asChild variant="outline" className="h-11 rounded-full px-8 @xl:self-start @4xl:self-stretch border-neutral-700 bg-transparent text-[15px] font-semibold text-white hover:border-neutral-500 hover:bg-neutral-900 hover:text-white dark:border-neutral-700 dark:bg-transparent dark:hover:bg-neutral-900">
+            <Link href="/app/perfil/editar">{t("perfil.editarPerfil")}</Link>
+          </Button>
+          <div className="flex items-center justify-between">
+            <SelectorIdioma />
+            {/* En pantallas anchas cerrar sesión está en el menú lateral */}
+            <button
+              type="button"
+              onClick={() => setSaliendo(true)}
+              className="rounded-full px-3 py-2 text-sm font-semibold text-red-400 outline-none hover:bg-red-500/10 focus-visible:ring-2 focus-visible:ring-red-400 md:hidden"
+            >
+              {t("perfil.cerrarSesion")}
+            </button>
+          </div>
+          {saliendo && <ConfirmarSalir onCerrar={() => setSaliendo(false)} />}
+        </div>
+      }
+    />
   );
 };

@@ -1,7 +1,13 @@
 {
+  "saludo": "Hola, {nombre}",
+  "saludoSinNombre": "Hola",
+  "entrada": "Busca dónde jugar cerca de ti o añade al mapa el futbolín que falta.",
+  "abrirMapa": "Abrir el mapa",
+  "agregar": "Añadir futbolín",
   "ultimos": {
     "titulo": "Últimos futbolines",
-    "agregadoHace": "Agregado hace {tiempo}"
+    "agregadoHace": "Agregado hace {tiempo}",
+    "vacio": "Todavía no hay futbolines. Añade el primero."
   },
   "cercanos": {
     "titulo": "Futbolines cercanos",
@@ -15,7 +21,8 @@
     "pedirUbicacion": "Necesitamos tu ubicación para mostrarte los futbolines más cercanos.",
     "activarUbicacion": "Activar ubicación",
     "vacio": "No hemos encontrado futbolines cerca de ti.",
-    "estaA": "Está a {distancia}"
+    "estaA": "Está a {distancia}",
+    "verMapa": "Ver en el mapa"
   },
   "layout": {
     "fondoAlt": "Fondo"
