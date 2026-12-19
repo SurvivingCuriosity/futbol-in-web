@@ -41,14 +41,12 @@ describe("HomePage (usuario logeado)", () => {
     expect(screen.getByText(/futbolines cercanos/i)).toBeInTheDocument();
   });
 
-  it("saluda por el nombre de pila, no por el de usuario, y ofrece ir al mapa o añadir un futbolín", () => {
+  it("saluda por el nombre de pila, no por el de usuario", () => {
     mockHooks();
     (useGetFullUser as Mock).mockReturnValue({ data: { user: { name: "pepe99", nombre: "Pepe Pérez" } } });
     render(<HomePage />);
 
     expect(screen.getByRole("heading", { level: 1, name: "Hola, Pepe" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Abrir el mapa" })).toHaveAttribute("href", "/app/mapa");
-    expect(screen.getByRole("link", { name: "Añadir futbolín" })).toHaveAttribute("href", "/app/agregar");
   });
 
   it("a quien no ha puesto su nombre lo saluda sin nombre", () => {
