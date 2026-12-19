@@ -1,5 +1,6 @@
 import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { useGetUltimosFutbolines } from "@/src/features/home/hooks/useLatestFutbolines";
+import { useGetFullUser } from "@/src/features/user/detalle/hooks/useGetFullUser";
 import { Link, useRouter } from "@/src/i18n/navigation";
 import { CarruselFutbolinesSkeleton } from "@/src/shared/components/Skeleton";
 import { CELDA, REJILLA } from "@/src/shared/components/TarjetaFutbolin/rejilla";
@@ -27,6 +28,8 @@ export const HomePage = () => {
   const locale = useLocale();
   const { user } = useAuth();
   const { ultimosFutbolines, isLoading } = useGetUltimosFutbolines(CUANTOS);
+  // Se saluda por el nombre de pila, no por el nombre de usuario; quien no lo ha puesto, sin nombre
+  const nombre = useGetFullUser(user?.id ?? "").data?.user.nombre?.trim().split(/\s+/)[0];
 
   return (
     // El contenido se mide contra este hueco, no contra la ventana: el menú lateral se pliega
@@ -35,7 +38,7 @@ export const HomePage = () => {
         <header className="flex flex-col gap-6 @3xl:flex-row @3xl:items-end @3xl:justify-between">
           <div className="min-w-0">
             <h1 className="text-balance text-3xl font-black leading-tight tracking-tight text-white @3xl:text-5xl">
-              {user?.name ? t("saludo", { nombre: user.name }) : t("saludoSinNombre")}
+              {nombre ? t("saludo", { nombre }) : t("saludoSinNombre")}
             </h1>
             <p className="mt-2 max-w-prose text-neutral-400 @3xl:text-lg">{t("entrada")}</p>
           </div>
@@ -52,7 +55,7 @@ export const HomePage = () => {
         </header>
 
         {/* Lo que pide atención ahora mismo (un partido, una invitación, un torneo en juego); vacío no ocupa sitio */}
-        <div className="flex flex-col gap-3 empty:hidden *:mb-0!">
+        <div className="flex flex-col gap-8 empty:hidden *:mb-0!">
           <AvisosTorneo />
           <AvisoInvitaciones />
           <EntradaTorneos />

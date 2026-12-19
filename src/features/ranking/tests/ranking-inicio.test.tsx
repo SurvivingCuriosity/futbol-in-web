@@ -2,26 +2,27 @@ import { RankingResumen } from "@/src/features/ranking/components/RankingInicio"
 import { render, screen } from "@testing-library/react";
 import { UsuarioEnRanking } from "futbol-in-core/types";
 
-const usuarios = ["ana", "luis", "marta", "pepe", "yo"].map(
-  (usuario, posicion) => ({ id: usuario, usuario, posicion, puntuacion: 50 - posicion * 10, imagen: "" }) as unknown as UsuarioEnRanking
+const usuarios = ["ana", "luis", "marta", "pepe", "sara", "juan", "eva", "raul", "ines", "paco", "lola", "yo"].map(
+  (usuario, posicion) => ({ id: usuario, usuario, posicion, puntuacion: 120 - posicion * 10, imagen: "" }) as unknown as UsuarioEnRanking
 );
 
 describe("RankingResumen", () => {
-  it("enseña los tres primeros y lleva al ranking completo", () => {
+  it("enseña los diez primeros y lleva al ranking completo", () => {
     render(<RankingResumen usuarios={usuarios} miId="nadie" />);
-    expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual([
-      expect.stringContaining("ana"), expect.stringContaining("luis"), expect.stringContaining("marta"),
-    ]);
+    const filas = screen.getAllByRole("listitem");
+    expect(filas).toHaveLength(10);
+    expect(filas[0]).toHaveTextContent(/1.*ana.*120/);
+    expect(filas[9]).toHaveTextContent(/10.*paco.*30/);
     expect(screen.getByRole("link", { name: "Ver ranking completo" })).toHaveAttribute("href", "/app/ranking");
   });
 
-  it("si no estoy entre los tres primeros, añade mi puesto", () => {
+  it("si no estoy entre los diez primeros, añade mi puesto", () => {
     render(<RankingResumen usuarios={usuarios} miId="yo" />);
-    expect(screen.getAllByRole("listitem")[3]).toHaveTextContent(/#5.*yo.*10/);
+    expect(screen.getAllByRole("listitem")[10]).toHaveTextContent(/12.*yo.*10/);
   });
 
-  it("si estoy entre los tres primeros no me repite", () => {
+  it("si estoy entre los diez primeros no me repite", () => {
     render(<RankingResumen usuarios={usuarios} miId="luis" />);
-    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+    expect(screen.getAllByRole("listitem")).toHaveLength(10);
   });
 });

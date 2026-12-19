@@ -1,6 +1,7 @@
 import { HomePage } from "@/src/features/home/components/HomePage";
 import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, Mock, vi } from "vitest";
+import { useGetFullUser } from "@/src/features/user/detalle/hooks/useGetFullUser";
 
 import { createSpotDTO } from "@/src/tests/factories/spotDTOFactory";
 import { pushMock } from "@/src/tests/mocks/router.mock";
@@ -9,6 +10,10 @@ import { mockHooks } from "./mocks/mockHooks";
 
 vi.mock("@/src/features/home/hooks/useLatestFutbolines", () => ({
   useGetUltimosFutbolines: vi.fn(),
+}));
+
+vi.mock("@/src/features/user/detalle/hooks/useGetFullUser", () => ({
+  useGetFullUser: vi.fn(() => ({ data: undefined })),
 }));
 
 vi.mock("@/src/features/home/hooks/useNearestFutbolines", () => ({
@@ -36,13 +41,22 @@ describe("HomePage (usuario logeado)", () => {
     expect(screen.getByText(/futbolines cercanos/i)).toBeInTheDocument();
   });
 
-  it("saluda por el nombre y ofrece ir al mapa o añadir un futbolín", () => {
+  it("saluda por el nombre de pila, no por el de usuario, y ofrece ir al mapa o añadir un futbolín", () => {
     mockHooks();
+    (useGetFullUser as Mock).mockReturnValue({ data: { user: { name: "pepe99", nombre: "Pepe Pérez" } } });
     render(<HomePage />);
 
-    expect(screen.getByRole("heading", { level: 1, name: "Hola, Johny Doe" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Hola, Pepe" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Abrir el mapa" })).toHaveAttribute("href", "/app/mapa");
     expect(screen.getByRole("link", { name: "Añadir futbolín" })).toHaveAttribute("href", "/app/agregar");
+  });
+
+  it("a quien no ha puesto su nombre lo saluda sin nombre", () => {
+    mockHooks();
+    (useGetFullUser as Mock).mockReturnValue({ data: { user: { name: "pepe99", nombre: "" } } });
+    render(<HomePage />);
+
+    expect(screen.getByRole("heading", { level: 1, name: "Hola" })).toBeInTheDocument();
   });
 
   it("sin futbolines recientes lo dice en vez de dejar un hueco", () => {

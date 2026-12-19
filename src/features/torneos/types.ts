@@ -95,6 +95,8 @@ export type TorneoResumen = {
   estado: "inscripcion" | "en_curso" | "finalizado" | "cancelado";
   /** Sin terminar y sin movimiento desde hace semanas: no se anuncia como torneo en juego */
   abandonado?: boolean;
+  /** Solo en "mis torneos": juega en él con una pareja en pie (organizar o arbitrar no cuenta) */
+  apuntado?: boolean;
   /** privado = solo con el enlace; participantes = solo quien juega u organiza */
   visibilidad: "publico" | "privado" | "participantes";
   /** Foto de portada, si quien organiza ha subido una */
