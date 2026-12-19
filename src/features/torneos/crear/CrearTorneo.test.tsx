@@ -261,7 +261,6 @@ describe("CrearTorneo", () => {
     it("al entrar solo se elige entre torneo de bar y torneo grande", () => {
       render(<CrearTorneo puedeGrandes={false} />);
       expect(screen.getByRole("radio", { name: /Torneo de bar/ })).toBeChecked();
-      expect(screen.getByRole("radio", { name: /Torneo grande/ })).toBeEnabled();
       expect(comenzar()).toBeEnabled();
       expect(screen.queryByRole("textbox", { name: "Nombre del torneo" })).not.toBeInTheDocument();
       expect(screen.queryByRole("listitem", { current: "step" })).not.toBeInTheDocument();
@@ -284,14 +283,16 @@ describe("CrearTorneo", () => {
       expect(screen.getByRole("button", { name: "Más futbolines" })).toBeEnabled();
     });
 
-    it("sin acceso, al elegir torneo grande no se puede comenzar y se explica cómo pedirlo", async () => {
+    it("sin acceso, el torneo grande sale bloqueado y debajo se explica cómo pedirlo", () => {
       render(<CrearTorneo puedeGrandes={false} />);
-      expect(screen.queryByRole("link", { name: /Instagram/ })).not.toBeInTheDocument();
-      await clic("radio", /Torneo grande/);
-      expect(comenzar()).toBeDisabled();
+      expect(screen.getByRole("radio", { name: /Torneo grande/ })).toBeDisabled();
       expect(screen.getByRole("link", { name: /Instagram/ })).toHaveAttribute("href", "https://www.instagram.com/futbolinapp/");
-      await clic("radio", /Torneo de bar/);
       expect(comenzar()).toBeEnabled();
+    });
+
+    it("mientras no se sabe si tiene acceso, espera bloqueado y sin el aviso", () => {
+      render(<CrearTorneo />);
+      expect(screen.getByRole("radio", { name: /Torneo grande/ })).toBeDisabled();
       expect(screen.queryByRole("link", { name: /Instagram/ })).not.toBeInTheDocument();
     });
 

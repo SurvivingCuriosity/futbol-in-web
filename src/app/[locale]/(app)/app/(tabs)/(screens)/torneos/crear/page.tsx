@@ -19,7 +19,7 @@ export default function Page() {
         <ArrowLeft aria-hidden="true" className="size-5" />
         {t("volver")}
       </Link>
-      <CrearTorneo puedeGrandes={!!permisos?.grandes} />
+      <CrearTorneo puedeGrandes={permisos?.grandes} />
     </div>
   );
 }

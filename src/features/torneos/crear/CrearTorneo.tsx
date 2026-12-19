@@ -39,7 +39,8 @@ const pie = "sticky bottom-0 z-10 -mx-3 -mb-3 mt-auto flex gap-3 border-t border
  * final antes de crearlo. Los pasos no se desmontan al cambiar, solo se ocultan,
  * para que no se pierda lo que cada uno tiene a medias.
  */
-export function CrearTorneo({ puedeGrandes }: { puedeGrandes: boolean }) {
+/** puedeGrandes sin definir = aún no se sabe: la tarjeta espera bloqueada, pero sin el aviso, para no enseñárselo a quien sí puede */
+export function CrearTorneo({ puedeGrandes }: { puedeGrandes?: boolean }) {
   const t = useTranslations("torneos.crear");
   const locale = useLocale();
   const router = useRouter();
@@ -161,20 +162,20 @@ export function CrearTorneo({ puedeGrandes }: { puedeGrandes: boolean }) {
           <legend className={titulo}>{t("tipo")}</legend>
           <div className="flex flex-col gap-3 sm:flex-row">
             <Opcion grupo="tipo" elegida={b.tipo === "bar"} onElegir={() => cambiar({ tipo: "bar" })} nombre={t("tipoBar")} texto={t("tipoBarTexto")} delante={<Beer aria-hidden="true" className="size-10" strokeWidth={1.5} />} />
-            <Opcion grupo="tipo" elegida={b.tipo === "grande"} onElegir={() => cambiar({ tipo: "grande" })} nombre={t("tipoGrande")} texto={t("tipoGrandeTexto")} delante={<Trophy aria-hidden="true" className="size-10" strokeWidth={1.5} />} />
+            <Opcion grupo="tipo" elegida={b.tipo === "grande"} onElegir={() => cambiar({ tipo: "grande" })} disabled={!puedeGrandes} nombre={t("tipoGrande")} texto={t("tipoGrandeTexto")} delante={<Trophy aria-hidden="true" className="size-10" strokeWidth={1.5} />} />
           </div>
         </fieldset>
-        {/* Siempre montado: así el lector de pantalla anuncia el aviso cuando aparece */}
-        <p role="status" className={cn("mb-8 mt-4 rounded-xl border border-neutral-700 bg-neutral-900 p-4 text-sm text-neutral-300", !sinAcceso && "hidden")}>
-          {sinAcceso &&
-            t.rich("tipoGrandeCerrado", {
+        {puedeGrandes === false && (
+          <p className="mb-8 mt-4 rounded-xl border border-neutral-700 bg-neutral-900 p-4 text-sm text-neutral-300">
+            {t.rich("tipoGrandeCerrado", {
               ig: (c) => (
                 <a href={INSTAGRAM} target="_blank" rel="noreferrer" className="cursor-pointer font-semibold text-accent underline">
                   {c}
                 </a>
               ),
             })}
-        </p>
+          </p>
+        )}
         <div className={pie}>
         <button type="submit" disabled={sinAcceso} className="h-12 w-full cursor-pointer rounded-xl bg-accent font-semibold text-accent-foreground hover:bg-accent/90 disabled:cursor-not-allowed disabled:opacity-50">
           {t("comenzar")}
