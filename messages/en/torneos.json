@@ -139,7 +139,7 @@
   "app": {
     "titulo": "Tournaments",
     "tuyos": "Your tournaments",
-    "sinTuyos": "You're not in any yet. When you sign up for one or run one, it will show up here.",
+    "sinTuyos": "You're not signed up for any tournament.",
     "abiertos": "Open tournaments",
     "abiertosCerca": "Open tournaments near you",
     "sinZonaTitulo": "You haven't set your play zone",

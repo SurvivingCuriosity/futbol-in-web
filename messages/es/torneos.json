@@ -139,7 +139,7 @@
   "app": {
     "titulo": "Torneos",
     "tuyos": "Tus torneos",
-    "sinTuyos": "Todavía no estás en ninguno. Cuando te apuntes a uno o lo organices, saldrá aquí.",
+    "sinTuyos": "No estás inscrito en ningún torneo.",
     "abiertos": "Torneos abiertos",
     "abiertosCerca": "Torneos abiertos cerca de ti",
     "sinZonaTitulo": "No tienes configurada tu zona de juego",

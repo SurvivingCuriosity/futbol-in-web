@@ -39,7 +39,7 @@ describe("MisTorneos", () => {
 
   it("dice que aún no tengo ninguno", () => {
     render(<MisTorneos mios={[]} />);
-    expect(seccion("Tus torneos").getByText(/Todavía no estás en ninguno/)).toBeInTheDocument();
+    expect(seccion("Tus torneos").getByText(/No estás inscrito en ningún torneo./)).toBeInTheDocument();
   });
 
   it("es una pestaña: no lleva flecha de volver", () => {
