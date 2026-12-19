@@ -128,7 +128,7 @@ export function PanelOrganizacion({ torneo }: { torneo: TorneoDTO }) {
 
   return (
     <>
-    <QrInscripcion torneo={torneo} className="shrink-0 rounded-2xl border border-neutral-800 bg-neutral-900/50 p-4" />
+    <QrInscripcion torneo={torneo} enBoton className="shrink-0" />
     {/* relative: ancla lo oculto (sr-only) al panel y no a la página */}
     <section className="relative shrink-0 rounded-2xl border border-neutral-800 bg-neutral-900/50 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">

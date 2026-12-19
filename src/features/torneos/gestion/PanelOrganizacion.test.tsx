@@ -82,20 +82,38 @@ describe("PanelOrganizacion", () => {
   describe("QR para apuntarse", () => {
     const conQr = () => torneo([], {}, { modosInscripcion: ["qr"], codigoInscripcion: "abc123", tokenSeguimiento: "tok" });
 
-    it("enseña el QR con el enlace que apunta directamente", () => {
+    /** Abre el diálogo y devuelve el enlace que copia su botón */
+    const copiado = async () => {
+      const escribir = vi.fn().mockResolvedValue(undefined);
+      vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText: escribir } });
+      await clic("QR para apuntarse");
+      await clic("Copiar enlace");
+      vi.unstubAllGlobals();
+      return escribir.mock.calls[0][0] as string;
+    };
+
+    it("queda en un botón: al pulsarlo se abre el QR en un diálogo, sin el enlace escrito", async () => {
       pintar(<PanelOrganizacion torneo={conQr()} />);
-      const qr = within(screen.getByRole("region", { name: "QR para apuntarse" }));
-      expect(qr.getByRole("img", { name: "QR para apuntarse a Torneo del Bar Pepe" })).toBeInTheDocument();
-      expect(qr.getByText(/\/torneo\/t1\?i=abc123$/)).toBeInTheDocument();
+      expect(screen.queryByRole("img", { name: "QR para apuntarse a Torneo del Bar Pepe" })).not.toBeInTheDocument();
+      await clic("QR para apuntarse");
+      const dialogo = within(screen.getByRole("dialog", { name: "QR para apuntarse" }));
+      expect(dialogo.getByRole("img", { name: "QR para apuntarse a Torneo del Bar Pepe" })).toBeInTheDocument();
+      expect(dialogo.queryByText(/\/torneo\/t1/)).not.toBeInTheDocument();
     });
 
-    it("en un torneo que no es público el enlace lleva también el del torneo", () => {
+    it("el enlace que se copia apunta directamente", async () => {
+      pintar(<PanelOrganizacion torneo={conQr()} />);
+      expect(await copiado()).toMatch(/\/torneo\/t1\?i=abc123$/);
+    });
+
+    it("en un torneo que no es público el enlace lleva también el del torneo", async () => {
       pintar(<PanelOrganizacion torneo={{ ...conQr(), visibilidad: "participantes" }} />);
-      expect(screen.getByText(/\/torneo\/t1\?t=tok&i=abc123$/)).toBeInTheDocument();
+      expect(await copiado()).toMatch(/\/torneo\/t1\?t=tok&i=abc123$/);
     });
 
     it("se puede generar otro, tras confirmar que el de ahora deja de valer", async () => {
       pintar(<PanelOrganizacion torneo={conQr()} />);
+      await clic("QR para apuntarse");
       await clic("Generar otro");
       expect(cambios()).toEqual([]);
       expect(screen.getByText("El QR de ahora dejará de valer. Quien ya se apuntó sigue apuntado.")).toBeInTheDocument();
@@ -105,8 +123,9 @@ describe("PanelOrganizacion", () => {
 
     it("sin QR entre las formas de apuntarse no sale", () => {
       pintar(<PanelOrganizacion torneo={torneo([])} />);
-      expect(screen.queryByRole("region", { name: "QR para apuntarse" })).not.toBeInTheDocument();
+      expect(screen.queryByRole("button", { name: "QR para apuntarse" })).not.toBeInTheDocument();
     });
+
   });
 
   describe("parejas", () => {
