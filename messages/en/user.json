@@ -39,9 +39,6 @@
     "alt": "Profile picture",
     "avatarAlt": "Avatar",
     "cambiar": "Change picture",
-    "recortarAlt": "Crop",
-    "cancelar": "Cancel",
-    "confirmarRecorte": "Confirm crop",
     "actualizada": "Picture updated",
     "eliminada": "Picture removed",
     "error": "Couldn't update the picture ({status})"

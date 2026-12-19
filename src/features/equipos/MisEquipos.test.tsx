@@ -10,6 +10,13 @@ const equipo = (extra: Partial<EquipoDTO> = {}): EquipoDTO => ({
   jugadores: [jugador("ana"), jugador("pablo")], soyCreador: true, pendienteDeMi: false, ...extra,
 });
 
+// El recorte necesita un lienzo de verdad, que aquí no hay: se da por hecho con la foto tal cual
+vi.mock("@/src/shared/components/RecortarFoto/RecortarFoto", () => ({
+  RecortarFoto: ({ fichero, onListo }: { fichero: File; onListo: (f: File) => void }) => (
+    <button type="button" onClick={() => onListo(fichero)}>Usar esta foto</button>
+  ),
+}));
+
 const fetchMock = vi.fn();
 /** La petición n-ésima que cambia algo (las búsquedas de jugadores no cuentan) */
 const llamada = (n = 0) => {
@@ -197,11 +204,33 @@ describe("MisEquipos", () => {
       pintar(<MisEquipos equipos={[equipo()]} />);
       await userEvent.click(tarjeta("Los Zurdos").getByRole("button", { name: "Editar Los Zurdos" }));
       const foto = new File(["x"], "foto.png", { type: "image/png" });
-      await userEvent.upload(screen.getByLabelText("Cambiar foto"), foto);
+      await userEvent.upload(screen.getByLabelText("Añadir foto"), foto);
+      // Nada se sube hasta dar por bueno el recorte
+      expect(cambios()).toHaveLength(0);
+      await clic("Usar esta foto");
       const { url, metodo, cuerpo } = llamada();
       expect(url).toMatch(/\/equipos\/e1\/foto$/);
       expect(metodo).toBe("PUT");
       expect((cuerpo as FormData).get("file")).toBe(foto);
+    });
+
+    it("al crear se puede elegir una foto: se sube en cuanto existe el equipo", async () => {
+      vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: () => "blob:foto" }));
+      fetchMock.mockImplementation(async () => new Response(JSON.stringify({ data: { id: "e9", fotoUrl: null } })));
+      pintar(<MisEquipos equipos={[]} />);
+      await clic("Crear equipo");
+      const d = within(screen.getByRole("dialog"));
+      const foto = new File(["x"], "foto.png", { type: "image/png" });
+      await userEvent.upload(d.getByLabelText("Añadir foto"), foto);
+      await clic("Usar esta foto");
+      // Aún no hay equipo al que ponérsela
+      expect(cambios()).toHaveLength(0);
+      await userEvent.type(d.getByLabelText("Nombre del equipo"), "Los Nuevos");
+      await userEvent.click(d.getByRole("button", { name: "Crear equipo" }));
+      await vi.waitFor(() => expect(cambios()).toHaveLength(2));
+      expect(llamada(0)).toMatchObject({ url: expect.stringMatching(/\/equipos$/), metodo: "POST" });
+      expect(llamada(1).url).toMatch(/\/equipos\/e9\/foto$/);
+      expect((llamada(1).cuerpo as FormData).get("file")).toBe(foto);
     });
 
     it("disolver pide confirmación", async () => {

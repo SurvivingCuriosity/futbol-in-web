@@ -83,5 +83,15 @@
   },
   "stepper": {
     "paso": "Step {n} of {total}"
+  },
+  "recorte": {
+    "titulo": "Crop the photo",
+    "ayuda": "Drag the circle or its edges to choose which part shows.",
+    "zona": "Area that will show",
+    "imagenAlt": "The chosen photo",
+    "cancelar": "Cancel",
+    "usar": "Use this photo",
+    "ilegible": "We couldn't open that image. Try another one (JPG or PNG).",
+    "fallo": "We couldn't crop the photo. Try again."
   }
 }

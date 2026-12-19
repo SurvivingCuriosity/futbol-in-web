@@ -27,6 +27,8 @@
     "cancelar": "Cancelar",
     "nombreCorto": "El nombre necesita al menos 2 letras.",
     "cambiarFoto": "Cambiar foto",
+    "ponerFoto": "Añadir foto",
+    "fotoFallida": "El equipo está creado, pero la foto no se ha subido. Elígela otra vez o ciérralo y súbela después al editarlo.",
     "subiendo": "Subiendo…"
   },
   "colores": {

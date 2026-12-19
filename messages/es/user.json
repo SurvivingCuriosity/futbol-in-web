@@ -39,9 +39,6 @@
     "alt": "Imagen de usuario",
     "avatarAlt": "Avatar",
     "cambiar": "Cambiar imagen",
-    "recortarAlt": "Recortar",
-    "cancelar": "Cancelar",
-    "confirmarRecorte": "Confirmar recorte",
     "actualizada": "Imagen actualizada correctamente",
     "eliminada": "Imagen eliminada",
     "error": "Error al actualizar la imagen ({status})"

@@ -4,7 +4,9 @@ import { API_URL } from "@/src/config";
 import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { CLASE_DIALOGO } from "@/src/features/torneos/components/DialogoConfirmar";
 import { useCambios } from "@/src/features/torneos/gestion/useAccion";
+import { pedir } from "@/src/features/torneos/hooks/useTorneo";
 import { queryClient } from "@/src/shared/client/queryClient";
+import { RecortarFoto } from "@/src/shared/components/RecortarFoto/RecortarFoto";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/src/shared/components/ui/dialog";
 import { Camera, Check } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -34,31 +36,61 @@ export function FormularioEquipo({ equipo, onCerrar }: Props) {
   const [corto, setCorto] = useState(false);
   const [foto, setFoto] = useState({ url: equipo?.fotoUrl ?? null, subiendo: false, fallo: null as string | null });
 
-  const guardar = async (e: React.FormEvent) => {
-    e.preventDefault();
-    const limpio = nombre.trim();
-    setCorto(limpio.length < 2);
-    if (limpio.length < 2) return;
-    const hecho = equipo
-      ? await hacer(`/${equipo.id}`, { method: "PATCH", body: { nombre: limpio, color } })
-      : await hacer("", { method: "POST", body: { nombre: limpio, color, ...(companero && { companero: companero.nombre }) } });
-    if (hecho) onCerrar();
-  };
+  // Al crear: la foto elegida espera a que exista el equipo; `id` es el del recién creado
+  const [alta, setAlta] = useState({ pendiente: null as File | null, id: null as string | null, ocupado: false, fallo: null as string | null });
+  const id = equipo?.id ?? alta.id;
+  /** La foto recién elegida, mientras se recorta */
+  const [aRecortar, setARecortar] = useState<File | null>(null);
 
-  // La foto va aparte del resto: es un fichero y se guarda nada más elegirla
-  const subirFoto = async (fichero?: File) => {
-    if (!fichero || !equipo) return;
+  /** @returns si la foto quedó guardada */
+  const mandarFoto = async (equipoId: string, fichero: File) => {
     setFoto((f) => ({ ...f, subiendo: true, fallo: null }));
     const cuerpo = new FormData();
     cuerpo.append("file", fichero);
     try {
-      const res = await fetch(`${API_URL}/equipos/${equipo.id}/foto`, { method: "PUT", body: cuerpo, headers: { Authorization: `Bearer ${token}` } });
+      const res = await fetch(`${API_URL}/equipos/${equipoId}/foto`, { method: "PUT", body: cuerpo, headers: { Authorization: `Bearer ${token}` } });
       const json = await res.json().catch(() => null);
       if (!res.ok) throw new Error(json?.message);
-      setFoto({ url: json?.data?.fotoUrl ?? null, subiendo: false, fallo: null });
+      setFoto((f) => ({ url: json?.data?.fotoUrl ?? f.url, subiendo: false, fallo: null }));
       queryClient.invalidateQueries({ queryKey: ["equipos"] });
+      return true;
     } catch (err) {
       setFoto((f) => ({ ...f, subiendo: false, fallo: (err instanceof Error && err.message) || t("errorGenerico") }));
+      return false;
+    }
+  };
+
+  // La foto va aparte del resto: es un fichero. Con el equipo ya creado se guarda nada más elegirla;
+  // en uno nuevo se enseña y se sube al crearlo.
+  const elegirFoto = (fichero: File) => {
+    if (id) return void mandarFoto(id, fichero);
+    setAlta((a) => ({ ...a, pendiente: fichero }));
+    setFoto({ url: URL.createObjectURL(fichero), subiendo: false, fallo: null });
+  };
+
+  const guardar = async (e: React.FormEvent) => {
+    e.preventDefault();
+    // Creado ya, pero con la foto sin subir: el botón solo cierra
+    if (alta.id) return onCerrar();
+    const limpio = nombre.trim();
+    setCorto(limpio.length < 2);
+    if (limpio.length < 2) return;
+    if (equipo) {
+      if (await hacer(`/${equipo.id}`, { method: "PATCH", body: { nombre: limpio, color } })) onCerrar();
+      return;
+    }
+    setAlta((a) => ({ ...a, ocupado: true, fallo: null }));
+    try {
+      const nuevo = await pedir<EquipoDTO>("/equipos", { token, method: "POST", body: { nombre: limpio, color, ...(companero && { companero: companero.nombre }) } });
+      await queryClient.invalidateQueries({ queryKey: ["equipos"] });
+      if (alta.pendiente && !(await mandarFoto(nuevo.id, alta.pendiente))) {
+        // El equipo existe: se queda abierto para reintentar la foto, sin volver a crearlo
+        setAlta((a) => ({ ...a, id: nuevo.id, ocupado: false }));
+        return;
+      }
+      onCerrar();
+    } catch (err) {
+      setAlta((a) => ({ ...a, ocupado: false, fallo: err instanceof Error && err.message !== "Error" ? err.message : t("errorGenerico") }));
     }
   };
 
@@ -70,18 +102,20 @@ export function FormularioEquipo({ equipo, onCerrar }: Props) {
           <DialogDescription>{equipo ? t("form.editarAyuda") : t("form.crearAyuda")}</DialogDescription>
         </DialogHeader>
         <form onSubmit={guardar} noValidate className="flex flex-col gap-4">
-          {equipo && (
-            <div className="flex items-center gap-3">
-              <AvatarEquipo nombre={nombre || equipo.nombre} color={color} fotoUrl={foto.url} className="size-16 text-2xl" />
+          <div className="flex items-center gap-3">
+              <AvatarEquipo nombre={nombre || equipo?.nombre || "?"} color={color} fotoUrl={foto.url} className="size-16 text-2xl" />
               {/* relative: ancla el input oculto a su botón y no a la página */}
               <label className="relative flex h-11 cursor-pointer items-center gap-2 rounded-xl border border-neutral-700 px-4 text-sm font-semibold hover:bg-neutral-900 has-focus-visible:border-accent">
                 <Camera aria-hidden="true" className="size-5" />
-                {foto.subiendo ? t("form.subiendo") : t("form.cambiarFoto")}
-                <input type="file" accept="image/*" className="sr-only" aria-label={t("form.cambiarFoto")} disabled={foto.subiendo} onChange={(e) => subirFoto(e.target.files?.[0])} />
+                {foto.subiendo ? t("form.subiendo") : t(foto.url ? "form.cambiarFoto" : "form.ponerFoto")}
+                <input type="file" accept="image/*" className="sr-only" aria-label={t(foto.url ? "form.cambiarFoto" : "form.ponerFoto")} disabled={foto.subiendo} onChange={(e) => {
+                    setARecortar(e.target.files?.[0] ?? null);
+                    // Vaciado, elegir otra vez la misma foto vuelve a avisar
+                    e.target.value = "";
+                  }} />
               </label>
-            </div>
-          )}
-          {foto.fallo && <p role="alert" className="text-sm text-red-400">{foto.fallo}</p>}
+          </div>
+          {foto.fallo && <p role="alert" className="text-sm text-red-400">{alta.id ? t("form.fotoFallida") : foto.fallo}</p>}
 
           <div>
             <label htmlFor="equipo-nombre" className={etiqueta}>{t("form.nombre")}</label>
@@ -108,16 +142,27 @@ export function FormularioEquipo({ equipo, onCerrar }: Props) {
             </div>
           )}
 
-          {fallo && <p role="alert" className="text-sm text-red-400">{fallo}</p>}
+          {(fallo || alta.fallo) && <p role="alert" className="text-sm text-red-400">{fallo || alta.fallo}</p>}
           <div className="flex gap-3">
             <button type="button" onClick={onCerrar} className="h-12 flex-1 cursor-pointer rounded-xl border border-neutral-700 font-semibold hover:bg-neutral-900">
               {t("form.cancelar")}
             </button>
-            <button type="submit" disabled={ocupado} className="h-12 flex-2 cursor-pointer rounded-xl bg-accent font-semibold text-accent-foreground hover:bg-accent/90 disabled:opacity-60">
-              {equipo ? t("form.guardar") : t("crear")}
+            <button type="submit" disabled={ocupado || alta.ocupado || foto.subiendo} className="h-12 flex-2 cursor-pointer rounded-xl bg-accent font-semibold text-accent-foreground hover:bg-accent/90 disabled:opacity-60">
+              {alta.id ? t("cerrar") : equipo ? t("form.guardar") : t("crear")}
             </button>
           </div>
         </form>
+        {aRecortar && (
+          <RecortarFoto
+            fichero={aRecortar}
+            className="torneos"
+            onCerrar={() => setARecortar(null)}
+            onListo={(recortada) => {
+              setARecortar(null);
+              elegirFoto(recortada);
+            }}
+          />
+        )}
       </DialogContent>
     </Dialog>
   );

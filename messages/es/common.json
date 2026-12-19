@@ -83,5 +83,15 @@
   },
   "stepper": {
     "paso": "Paso {n} de {total}"
+  },
+  "recorte": {
+    "titulo": "Recorta la foto",
+    "ayuda": "Arrastra el círculo o sus bordes para elegir qué parte se ve.",
+    "zona": "Zona que se verá",
+    "imagenAlt": "La foto elegida",
+    "cancelar": "Cancelar",
+    "usar": "Usar esta foto",
+    "ilegible": "No hemos podido abrir esa imagen. Prueba con otra (JPG o PNG).",
+    "fallo": "No hemos podido recortar la foto. Prueba otra vez."
   }
 }

@@ -27,6 +27,8 @@
     "cancelar": "Cancel",
     "nombreCorto": "The name needs at least 2 letters.",
     "cambiarFoto": "Change photo",
+    "ponerFoto": "Add photo",
+    "fotoFallida": "The team is created, but the photo was not uploaded. Pick it again, or close and add it later when editing.",
     "subiendo": "Uploading…"
   },
   "colores": {
