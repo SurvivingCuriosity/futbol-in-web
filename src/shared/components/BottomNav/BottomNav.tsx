@@ -11,6 +11,8 @@ import {
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { useAuth } from "@/src/features/auth/context/AuthContext";
+import { useGetFullUser } from "@/src/features/user/detalle/hooks/useGetFullUser";
 import { ConfirmarSalir } from "@/src/shared/components/ConfirmarSalir/ConfirmarSalir";
 import { Link, usePathname } from "@/src/i18n/navigation";
 import { cn } from "@/src/shared/utils/cn";
@@ -101,6 +103,8 @@ export const BottomNav = ({ plegada = false, onPlegar, animada = true }: Props) 
   const pathname = usePathname();
   const t = useTranslations("common.bottomNav");
   const [saliendo, setSaliendo] = useState(false);
+  const { user } = useAuth();
+  const foto = useGetFullUser(user?.id ?? "").data?.imagen;
 
   const isActive = (href: string) => pathname?.startsWith(href);
 
@@ -108,7 +112,7 @@ export const BottomNav = ({ plegada = false, onPlegar, animada = true }: Props) 
     <nav
       aria-label={t("menu")}
       className={cn(
-        "relative flex h-13 w-full items-center md:h-full md:flex-col md:items-stretch md:px-3 md:py-5 md:transition-[width]",
+        "relative flex h-16 w-full items-center md:h-full md:flex-col md:items-stretch md:px-3 md:py-5 md:transition-[width]",
         CURVA,
         plegada ? "md:w-18" : "md:w-58",
         !animada && "md:transition-none! md:**:transition-none!"
@@ -116,6 +120,7 @@ export const BottomNav = ({ plegada = false, onPlegar, animada = true }: Props) 
     >
       <Logo plegada={plegada} />
 
+      {/* En el móvil los iconos se reparten dejando el mismo hueco en los bordes: las esquinas curvas del teléfono no los cortan */}
       {/* Plegar y abrir, justo debajo del logo: una fila más, pero discreta */}
       {onPlegar && (
         <div className="group relative mt-3 hidden md:block">
@@ -135,7 +140,7 @@ export const BottomNav = ({ plegada = false, onPlegar, animada = true }: Props) 
         </div>
       )}
 
-      <ul className="flex h-full w-full items-center justify-between px-4 md:mt-3 md:h-auto md:flex-1 md:flex-col md:items-stretch md:justify-start md:gap-1.5 md:px-0">
+      <ul className="flex h-full w-full items-center justify-evenly md:mt-3 md:h-auto md:flex-1 md:flex-col md:items-stretch md:justify-start md:gap-1.5 md:px-0">
         {navItems.map((item) => {
           const activa = isActive(item.href);
           return (
@@ -155,7 +160,11 @@ export const BottomNav = ({ plegada = false, onPlegar, animada = true }: Props) 
                 )}
               >
                 <span className={hueco}>
-                  <FontAwesomeIcon icon={item.icon} width={26} height={26} className="text-xl" />
+                  {item.clave === "perfil" && foto ? (
+                    <Image src={foto} alt="" width={28} height={28} className={cn("size-7 rounded-full object-cover ring-2", activa ? "ring-primary" : "ring-transparent")} />
+                  ) : (
+                    <FontAwesomeIcon icon={item.icon} width={26} height={26} className="text-xl" />
+                  )}
                 </span>
                 <Texto plegada={plegada}>{t(item.clave)}</Texto>
                 {item.clave === "torneos" && (

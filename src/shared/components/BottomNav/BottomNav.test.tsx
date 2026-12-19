@@ -3,7 +3,22 @@ import userEvent from "@testing-library/user-event";
 import { logoutMock } from "@/src/tests/mocks/authContext.mock";
 import { BottomNav } from "./BottomNav";
 
+const fullUser = vi.hoisted(() => ({ imagen: null as string | null }));
+vi.mock("@/src/features/user/detalle/hooks/useGetFullUser", () => ({ useGetFullUser: () => ({ data: { imagen: fullUser.imagen } }) }));
+
 describe("BottomNav", () => {
+  afterEach(() => { fullUser.imagen = null; });
+
+  it("la pestaña de perfil enseña mi foto si la tengo, y el icono si no", () => {
+    const { container, rerender } = render(<BottomNav />);
+    const perfil = () => screen.getByRole("link", { name: "Perfil" });
+    expect(perfil().querySelector("img")).toBeNull();
+    fullUser.imagen = "https://storage.googleapis.com/futbolin/yo.jpg";
+    rerender(<BottomNav />);
+    expect(perfil().querySelector("img")?.getAttribute("src")).toContain("yo.jpg");
+    expect(container.querySelectorAll("img[src*='yo.jpg']")).toHaveLength(1);
+  });
+
   it("torneos ocupa en el móvil el sitio de ranking, que sigue en pantallas anchas", () => {
     render(<BottomNav />);
     const nombres = within(screen.getByRole("list")).getAllByRole("link").map((a) => a.getAttribute("aria-label"));
