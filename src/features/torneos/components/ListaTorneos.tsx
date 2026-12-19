@@ -13,7 +13,9 @@ type Props = {
   terminados?: boolean;
 };
 
-const ORDEN = { en_curso: 0, inscripcion: 1, finalizado: 2 };
+const ORDEN = { en_curso: 0, inscripcion: 1, finalizado: 2, abandonado: 2 };
+/** Un torneo dejado a medias no se anuncia como "en juego": va con los terminados */
+const estadoDe = (x: TorneoResumen) => (x.abandonado ? "abandonado" : x.estado);
 
 /** Lista de torneos: primero los que se están jugando */
 export function ListaTorneos({ torneos, base = "/torneo", terminados = false }: Props) {
@@ -21,7 +23,7 @@ export function ListaTorneos({ torneos, base = "/torneo", terminados = false }: 
   const locale = useLocale();
   const abiertos = torneos
     .filter((x) => terminados || x.estado !== "finalizado")
-    .sort((a, b) => ORDEN[a.estado] - ORDEN[b.estado] || a.fecha.localeCompare(b.fecha));
+    .sort((a, b) => ORDEN[estadoDe(a)] - ORDEN[estadoDe(b)] || a.fecha.localeCompare(b.fecha));
 
   if (!abiertos.length) {
     return (
@@ -62,12 +64,12 @@ export function ListaTorneos({ torneos, base = "/torneo", terminados = false }: 
             </div>
             <span
               className={
-                x.estado === "en_curso"
+                estadoDe(x) === "en_curso"
                   ? "shrink-0 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground"
                   : "shrink-0 rounded-full bg-neutral-800 px-3 py-1 text-xs font-semibold text-neutral-200"
               }
             >
-              {t(`estado.${x.estado}`)}
+              {t(`estado.${estadoDe(x)}`)}
             </span>
             <ChevronRight aria-hidden="true" className="h-5 w-5 shrink-0 text-muted-foreground" />
           </Link>

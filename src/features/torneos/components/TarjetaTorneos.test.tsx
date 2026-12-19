@@ -12,6 +12,11 @@ describe("TarjetaTorneos", () => {
     expect(container).toBeEmptyDOMElement();
   });
 
+  it("un torneo dejado a medias hace semanas no se anuncia como en juego", () => {
+    const { container } = render(<TarjetaTorneos torneos={[{ ...torneo("t2", "Abandonado", "en_curso"), abandonado: true }]} />);
+    expect(container).toBeEmptyDOMElement();
+  });
+
   it("con un torneo en juego lleva directo a él", () => {
     render(<TarjetaTorneos torneos={[torneo("t1", "Viejo", "finalizado"), torneo("t2", "Torneo del Bar Pepe", "en_curso")]} />);
     const enlace = screen.getByRole("link", { name: /Torneo del Bar Pepe/ });

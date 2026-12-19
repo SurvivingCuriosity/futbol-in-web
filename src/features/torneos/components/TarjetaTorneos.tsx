@@ -13,7 +13,7 @@ import { TorneoResumen } from "../types";
  */
 export function TarjetaTorneos({ torneos }: { torneos: TorneoResumen[] }) {
   const t = useTranslations("torneos");
-  const enJuego = torneos.find((x) => x.estado === "en_curso");
+  const enJuego = torneos.find((x) => x.estado === "en_curso" && !x.abandonado);
   if (!enJuego) return null;
 
   return (

@@ -2,6 +2,7 @@
   "errorCargar": "We couldn't load the tournament.",
   "noEncontrado": "This tournament doesn't exist or is private.",
   "estado": {
+    "abandonado": "Unfinished",
     "inscripcion": "Registration open",
     "inscripcionCerrada": "Registration closed",
     "en_curso": "In play",

@@ -30,6 +30,14 @@ describe("ListaTorneos", () => {
     expect(screen.queryByText("Viejo")).not.toBeInTheDocument();
   });
 
+  it("uno dejado a medias no se anuncia como en juego: sale como sin terminar, detrás de los vivos", () => {
+    render(<ListaTorneos terminados torneos={[torneo("t1", "Abandonado", { estado: "en_curso", abandonado: true }), torneo("t2", "Abierto")]} />);
+    const enlaces = screen.getAllByRole("link");
+    expect(enlaces.map((e) => e.getAttribute("href"))).toEqual(["/torneo/t2", "/torneo/t1"]);
+    expect(enlaces[1]).toHaveTextContent("Sin terminar");
+    expect(enlaces[1]).not.toHaveTextContent("En juego");
+  });
+
   it("pone primero los que se están jugando", () => {
     render(<ListaTorneos torneos={[torneo("t1", "Mañana"), torneo("t2", "Ahora", { estado: "en_curso" })]} />);
     expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/torneo/t2", "/torneo/t1"]);

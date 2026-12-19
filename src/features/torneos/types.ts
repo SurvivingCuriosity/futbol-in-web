@@ -92,6 +92,8 @@ export type TorneoResumen = {
   nombre: string;
   fecha: string;
   estado: "inscripcion" | "en_curso" | "finalizado";
+  /** Sin terminar y sin movimiento desde hace semanas: no se anuncia como torneo en juego */
+  abandonado?: boolean;
   /** privado = solo con el enlace; participantes = solo quien juega u organiza */
   visibilidad: "publico" | "privado" | "participantes";
   /** Foto de portada, si quien organiza ha subido una */

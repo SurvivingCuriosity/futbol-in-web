@@ -2,6 +2,7 @@
   "errorCargar": "No hemos podido cargar el torneo.",
   "noEncontrado": "Este torneo no existe o es privado.",
   "estado": {
+    "abandonado": "Sin terminar",
     "inscripcion": "Inscripción abierta",
     "inscripcionCerrada": "Inscripción cerrada",
     "en_curso": "En juego",
