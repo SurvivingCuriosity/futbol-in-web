@@ -44,9 +44,9 @@ export function TarjetaFutbolin({
       />
 
       {/* Contenido */}
-      <div className="relative flex flex-col gap-1 p-3 sm:p-4">
+      <div className="relative flex flex-col gap-0.5 p-3">
         <div className="flex items-center gap-2">
-          <LogoFutbolin tipo={futbolin.tipoFutbolin} size={32} />
+          <LogoFutbolin tipo={futbolin.tipoFutbolin} size={28} />
           <h3 className="text-lg font-bold text-white leading-tight">
             {etiquetaEnum(futbolin.tipoFutbolin, locale)}
           </h3>
@@ -63,7 +63,7 @@ export function TarjetaFutbolin({
         </div>
       </div>
       {bottomText && (
-        <p className="text-primary font-semibold mt-0 m-2 p-1 px-2 bg-neutral-950/80 rounded w-fit text-xs z-20">
+        <p className="text-primary font-semibold mt-0 mx-2 mb-2 py-0.5 px-2 bg-neutral-950/80 rounded w-fit text-xs z-20">
           {bottomText}
         </p>
       )}
