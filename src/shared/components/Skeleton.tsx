@@ -82,30 +82,26 @@ export function RankingSkeleton() {
   );
 }
 
-/** Misma forma que el perfil: la ficha y, al lado o debajo según el sitio, sus futbolines */
+/** Misma forma que el perfil: cabecera, medallas, acciones y futbolines en una columna */
 export function PerfilSkeleton() {
   return (
     <Cargando className="@container h-full w-full overflow-hidden">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 pb-10 pt-6 @3xl:px-10 @3xl:pt-12 @4xl:grid-cols-[19rem_minmax(0,1fr)] @4xl:gap-14">
-        <div className="flex flex-col gap-6">
-          <div className="flex items-center gap-4 @4xl:flex-col @4xl:items-start @4xl:gap-5">
-            <Skeleton className="size-20 shrink-0 rounded-full @xl:size-24 @4xl:size-28" />
-            <div className="space-y-2">
-              <Skeleton className="h-7 w-40" />
-              <Skeleton className="h-4 w-28" />
-            </div>
-          </div>
-          <Skeleton className="h-[74px] rounded-2xl" />
-          <div className="flex gap-2">
-            {veces(3).map((i) => (
-              <Skeleton key={i} className="size-[50px] rounded-full" />
-            ))}
+      <div className="mx-auto flex max-w-4xl flex-col gap-6 px-4 pb-10 pt-6 @3xl:gap-8 @3xl:px-8 @3xl:pt-10">
+        <div className="flex items-center gap-4 @3xl:gap-6">
+          <Skeleton className="size-20 shrink-0 rounded-full @xl:size-24 @3xl:size-32" />
+          <div className="space-y-2">
+            <Skeleton className="h-7 w-40 @3xl:h-9" />
+            <Skeleton className="h-4 w-28" />
           </div>
         </div>
-        <div className="flex flex-col gap-4">
-          <Skeleton className="h-7 w-48" />
-          <ListaFutbolinesSkeleton n={3} />
+        <div className="flex gap-2">
+          {veces(3).map((i) => (
+            <Skeleton key={i} className="size-[50px] rounded-full" />
+          ))}
         </div>
+        <Skeleton className="h-11 w-40 rounded-full" />
+        <Skeleton className="h-7 w-48" />
+        <ListaFutbolinesSkeleton n={3} />
       </div>
     </Cargando>
   );

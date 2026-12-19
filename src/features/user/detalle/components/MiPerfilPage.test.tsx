@@ -19,22 +19,19 @@ const perfil = (futbolines: FullUser["futbolines"] = []): FullUser => ({
 });
 
 describe("MiPerfilPage", () => {
-  it("enseña quién es y sus cifras: futbolines, ciudades distintas y desde cuándo", () => {
-    render(<MiPerfilPage user={perfil([createSpotDTO({ id: "a", ciudad: "Vigo" }), createSpotDTO({ id: "b", ciudad: "Vigo" }), createSpotDTO({ id: "c", ciudad: "Lugo" })])} />);
+  it("enseña quién es y cuántos futbolines ha añadido", () => {
+    render(<MiPerfilPage user={perfil([createSpotDTO({ id: "a", ciudad: "Vigo" }), createSpotDTO({ id: "b", ciudad: "Lugo" })])} />);
 
     expect(screen.getByRole("heading", { level: 1, name: "pepe" })).toBeInTheDocument();
     expect(screen.getByText("Pepe Pérez")).toBeInTheDocument();
-    const cifra = (etiqueta: string) => screen.getByText(etiqueta).parentElement!;
-    expect(cifra("Futbolines")).toHaveTextContent("3");
-    expect(cifra("Ciudades")).toHaveTextContent("2");
-    expect(cifra("Desde")).toHaveTextContent("2025");
+    expect(screen.getByText("Salamanca")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: /^Futbolines añadidos\s*2$/ })).toBeInTheDocument();
   });
 
   it("sin futbolines invita a añadir el primero", () => {
     render(<MiPerfilPage user={perfil()} />);
     expect(screen.getByText("Aún no has agregado ningún futbolín")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Añadir un futbolín" })).toHaveAttribute("href", "/app/agregar");
-    expect(screen.getByText("Futbolines").parentElement).toHaveTextContent("0");
   });
 
   it("lleva a editar el perfil y cerrar sesión pregunta antes", async () => {

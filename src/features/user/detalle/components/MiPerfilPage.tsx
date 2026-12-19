@@ -22,10 +22,14 @@ export const MiPerfilPage = ({ user }: { user: FullUser }) => {
     <PerfilLayout
       user={user}
       antes={
-        <div className="flex flex-col gap-3 empty:hidden">
-          <ResumenEquipos />
+        <>
+          {/* Zona de juego y equipos, lado a lado cuando hay sitio */}
+          <div className="grid gap-3 empty:hidden @2xl:grid-cols-2">
+            <ResumenZona />
+            <ResumenEquipos />
+          </div>
           <TrayectoriaTorneos conTitulo />
-        </div>
+        </>
       }
       vacio={
         <>
@@ -36,12 +40,12 @@ export const MiPerfilPage = ({ user }: { user: FullUser }) => {
         </>
       }
       acciones={
-        <div className="flex flex-col gap-3">
-          <Button asChild variant="outline" className="h-11 rounded-full px-8 @xl:self-start @4xl:self-stretch border-neutral-700 bg-transparent text-[15px] font-semibold text-white hover:border-neutral-500 hover:bg-neutral-900 hover:text-white dark:border-neutral-700 dark:bg-transparent dark:hover:bg-neutral-900">
+        <div className="flex flex-col gap-3 @xl:flex-row @xl:items-center @xl:gap-4">
+          <Button asChild variant="outline" className="h-11 rounded-full border-neutral-700 bg-transparent px-8 text-[15px] font-semibold text-white hover:border-neutral-500 hover:bg-neutral-900 hover:text-white @xl:flex-none dark:border-neutral-700 dark:bg-transparent dark:hover:bg-neutral-900">
             <Link href="/app/perfil/editar">{t("perfil.editarPerfil")}</Link>
           </Button>
-          <ResumenZona />
-          <div className="flex items-center justify-between">
+          {/* Estrecho: idioma y salir en su propia fila, uno a cada lado. Con sitio, todo en una línea. */}
+          <div className="flex flex-1 items-center justify-between">
             <SelectorIdioma />
             {/* En pantallas anchas cerrar sesión está en el menú lateral */}
             <button

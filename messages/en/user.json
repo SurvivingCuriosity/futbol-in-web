@@ -18,13 +18,7 @@
     "cerrarSesion": "Log out",
     "agregarPrimero": "Add a table",
     "sinFutbolinesOtro": "No tables added yet.",
-    "futbolines": "Tables added",
-    "medallas": "Medals",
-    "datos": {
-      "futbolines": "{n, plural, one {Table} other {Tables}}",
-      "ciudades": "{n, plural, one {City} other {Cities}}",
-      "desde": "Since"
-    }
+    "futbolines": "Tables added"
   },
   "editar": {
     "miPerfil": "My profile",
