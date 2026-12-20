@@ -60,7 +60,8 @@ export function SelectorSitio({ sitio, onChange, error }: Props) {
   );
 
   return (
-    <fieldset>
+    // min-w-0: un fieldset no encoge por debajo de su contenido, y la dirección larga (en una línea) ensanchaba la página
+    <fieldset className="min-w-0">
       <legend className="mb-1 text-lg font-bold">{t("sitio")}</legend>
       <p className="mb-3 text-sm text-neutral-400">{t("sitioAyuda")}</p>
       <div className="flex flex-col gap-3 sm:flex-row">
