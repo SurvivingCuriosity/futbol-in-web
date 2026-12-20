@@ -150,7 +150,8 @@
     "sinZonaBoton": "Elegir zona de juego",
     "cargando": "Buscando torneos…",
     "error": "No hemos podido cargar los torneos.",
-    "crear": "Crear torneo"
+    "crear": "Crear torneo",
+    "escanear": "Escanear el QR de un torneo"
   },
   "crear": {
     "titulo": "Nuevo torneo",
@@ -688,5 +689,16 @@
     "titulo": "Jugador ya inscrito",
     "ayuda": "Nadie puede jugar el mismo torneo en dos parejas.",
     "entendido": "Entendido"
+  },
+  "escanear": {
+    "titulo": "Escanear QR",
+    "texto": "Apunta al QR del torneo para apuntarte.",
+    "buscando": "Buscando un QR…",
+    "abriendo": "Abriendo…",
+    "camara": "Cámara",
+    "sinCamara": "No podemos usar la cámara. Dale permiso en los ajustes del navegador o escanea el QR con la cámara del móvil.",
+    "ajeno": "Ese QR no es de Futbol-in.",
+    "otraVez": "Probar con otro",
+    "cerrar": "Cerrar"
   }
 }

@@ -4,7 +4,8 @@ import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { EstadoError } from "@/src/shared/components/EstadoError";
 import { Link } from "@/src/i18n/navigation";
 import { cn } from "@/src/shared/utils/cn";
-import { MapPin, Plus } from "lucide-react";
+import { Camera, MapPin, Plus } from "lucide-react";
+import { EscanearQr } from "./EscanearQr";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useMe, Zona } from "@/src/features/zona/hooks";
@@ -23,6 +24,7 @@ export function MisTorneos({ mios, zona }: Props) {
   const t = useTranslations("torneos.app");
   // Se recuerda mientras dure la sesión: al volver de un torneo se sigue en la pestaña desde la que se abrió
   const [pestana, setPestana] = useState<Pestana>(() => (typeof window !== "undefined" && sessionStorage.getItem(CLAVE) === "mios" ? "mios" : "abiertos"));
+  const [escaneando, setEscaneando] = useState(false);
   const elegir = (p: Pestana) => {
     setPestana(p);
     sessionStorage.setItem(CLAVE, p);
@@ -31,13 +33,19 @@ export function MisTorneos({ mios, zona }: Props) {
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-8 p-3 md:p-6">
       <header className="flex items-center justify-between gap-4">
         <h1 className="text-2xl font-black text-accent md:text-3xl">{t("titulo")}</h1>
-        <Link
-          href="/app/torneos/crear"
-          className="flex h-11 items-center gap-2 rounded-xl bg-accent px-4 font-semibold text-accent-foreground hover:bg-accent/90"
-        >
-          <Plus aria-hidden="true" className="size-5" />
-          {t("crear")}
-        </Link>
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={() => setEscaneando(true)} aria-label={t("escanear")} className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-neutral-700 hover:bg-neutral-900">
+            <Camera aria-hidden="true" className="size-5" />
+          </button>
+          <Link
+            href="/app/torneos/crear"
+            className="flex h-11 items-center gap-2 rounded-xl bg-accent px-4 font-semibold text-accent-foreground hover:bg-accent/90"
+          >
+            <Plus aria-hidden="true" className="size-5" />
+            {t("crear")}
+          </Link>
+        </div>
+        {escaneando && <EscanearQr onCerrar={() => setEscaneando(false)} />}
       </header>
 
       {/* Dos pantallas en una: lo que hay para apuntarse y lo mío. Las dos siguen montadas para no perder la búsqueda al cambiar */}

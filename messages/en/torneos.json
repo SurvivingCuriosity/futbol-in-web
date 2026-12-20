@@ -150,7 +150,8 @@
     "sinZonaBoton": "Set play zone",
     "cargando": "Looking for tournaments…",
     "error": "We couldn't load the tournaments.",
-    "crear": "Create tournament"
+    "crear": "Create tournament",
+    "escanear": "Scan a tournament's QR"
   },
   "crear": {
     "titulo": "New tournament",
@@ -688,5 +689,16 @@
     "titulo": "Player already signed up",
     "ayuda": "Nobody can play the same tournament in two pairs.",
     "entendido": "Got it"
+  },
+  "escanear": {
+    "titulo": "Scan QR",
+    "texto": "Point at the tournament's QR to sign up.",
+    "buscando": "Looking for a QR…",
+    "abriendo": "Opening…",
+    "camara": "Camera",
+    "sinCamara": "We can't use the camera. Allow it in your browser settings or scan the QR with your phone's camera.",
+    "ajeno": "That QR isn't from Futbol-in.",
+    "otraVez": "Try another",
+    "cerrar": "Close"
   }
 }
