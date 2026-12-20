@@ -137,9 +137,9 @@
   },
   "app": {
     "titulo": "Torneos",
-    "tuyos": "Tus torneos",
     "abiertos": "Torneos abiertos",
-    "abiertosCerca": "Torneos abiertos cerca de ti",
+    "mios": "Mis torneos",
+    "sinMios": "No estás inscrito en ningún torneo.",
     "sinZonaTitulo": "No tienes configurada tu zona de juego",
     "sinZonaTexto": "Elígela para ver los torneos que se juegan cerca de ti. Mientras tanto te enseñamos los de toda España.",
     "sinZonaBoton": "Elegir zona de juego",

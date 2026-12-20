@@ -137,9 +137,9 @@
   },
   "app": {
     "titulo": "Tournaments",
-    "tuyos": "Your tournaments",
     "abiertos": "Open tournaments",
-    "abiertosCerca": "Open tournaments near you",
+    "mios": "My tournaments",
+    "sinMios": "You're not signed up for any tournament.",
     "sinZonaTitulo": "You haven't set your play zone",
     "sinZonaTexto": "Set it to see the tournaments played near you. Until then we show those from all of Spain.",
     "sinZonaBoton": "Set play zone",

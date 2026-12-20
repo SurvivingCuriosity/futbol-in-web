@@ -14,16 +14,12 @@ type Props = {
   base?: "/torneo" | "/app/torneos";
   /** Zona de juego de quien mira; sin ella (o sin cuenta) se enseñan todos */
   zona?: Zona | null;
-  /** Torneos que ya salen en otra lista de la misma pantalla */
-  ocultar?: string[];
-  /** Avisa de si la lista es solo la de la zona, para que quien la titula no diga «cerca» de toda España */
-  onCerca?: (cerca: boolean) => void;
 };
 
 const ESPERA_MS = 300;
 
 /** Torneos públicos sin terminar: los de la zona de juego, con paso a toda España y un buscador */
-export function TorneosAbiertos({ base = "/torneo", zona, ocultar = [], onCerca }: Props) {
+export function TorneosAbiertos({ base = "/torneo", zona }: Props) {
   const t = useTranslations("torneos.abiertos");
   const [todos, setTodos] = useState(false);
   const [texto, setTexto] = useState("");
@@ -36,9 +32,8 @@ export function TorneosAbiertos({ base = "/torneo", zona, ocultar = [], onCerca 
 
   // Buscar es siempre en toda España: quien escribe un nombre no quiere que se lo esconda su zona
   const cerca = !!zona && !todos && !q;
-  useEffect(() => onCerca?.(cerca), [cerca, onCerca]);
   const { data, isLoading, error } = useTorneosPublicos({ ...(cerca && { zona }), ...(q && { q }) });
-  const torneos = data?.filter((x) => !ocultar.includes(x.id));
+  const torneos = data;
   const pestana = (activa: boolean) =>
     cn("h-11 flex-1 cursor-pointer rounded-lg px-4 text-sm font-semibold", activa ? "bg-accent text-accent-foreground" : "text-neutral-300 hover:bg-neutral-800");
 
