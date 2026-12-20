@@ -89,7 +89,7 @@
   "invitarA": "Invite {nombre}",
   "oQr": "Or show them this QR code",
   "torneosDe": "{nombre}'s tournaments",
-  "conSinCuenta": "With {nombre}, who has no account yet",
+  "conSinCuenta": "With {nombre} (no account)",
   "plazaTitulo": "Link for {nombre}",
   "plazaTexto": "Once {nombre} has an account, they open this link or scan the QR. They take their place in the team and in the tournaments you have played. It works only once."
 }

@@ -56,7 +56,7 @@ describe("MisEquipos", () => {
       const escribir = vi.fn(async () => {});
       vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText: escribir } });
       pintar(<MisEquipos equipos={[equipo({ tokenUnion: "codigo-de-union", jugadores: [jugador("ana"), { userId: null, nombre: "Pablo el del bar", imagen: null }] })]} />);
-      expect(tarjeta("Los Zurdos").getByText("Con Pablo el del bar, que aún no tiene cuenta")).toBeInTheDocument();
+      expect(tarjeta("Los Zurdos").getByText("Con Pablo el del bar (sin cuenta)")).toBeInTheDocument();
 
       await userEvent.click(tarjeta("Los Zurdos").getByRole("button", { name: "Enlace para Pablo el del bar" }));
       const d = within(screen.getByRole("dialog", { name: "Enlace para Pablo el del bar" }));

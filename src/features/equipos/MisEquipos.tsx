@@ -69,12 +69,13 @@ export function MisEquipos({ equipos }: { equipos: EquipoDTO[] }) {
           {mios.map((e) => (
             <li key={e.id} aria-label={e.nombre} className="flex flex-wrap items-center gap-3 rounded-2xl border border-neutral-800 bg-neutral-900/50 p-3">
               <AvatarEquipo nombre={e.nombre} color={e.color} fotoUrl={e.fotoUrl} />
-              <span className="min-w-0 flex-1">
+              {/* basis-28: con cuatro botones en un móvil, estos bajan a otra línea en vez de dejar el texto sin sitio */}
+              <span className="min-w-0 flex-1 basis-28">
                 <span className="block truncate font-semibold">{e.nombre}</span>
                 <span className="block truncate text-sm text-neutral-400">{estado(e)}</span>
               </span>
               {e.estado === "activo" ? (
-                <span className="flex">
+                <span className="ml-auto flex">
                   {/* El compañero aún no tiene cuenta: el enlace para que ocupe su plaza cuando la tenga */}
                   {e.tokenUnion && (
                     <button type="button" className={icono} aria-label={t("plazaTitulo", { nombre: companero(e).nombre })} onClick={() => setAbierto({ tipo: "invitar", equipo: e })}>

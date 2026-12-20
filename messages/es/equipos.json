@@ -89,7 +89,7 @@
   "invitarA": "Invitar a {nombre}",
   "oQr": "O enséñale este QR",
   "torneosDe": "Torneos de {nombre}",
-  "conSinCuenta": "Con {nombre}, que aún no tiene cuenta",
+  "conSinCuenta": "Con {nombre} (sin cuenta)",
   "plazaTitulo": "Enlace para {nombre}",
   "plazaTexto": "Cuando {nombre} tenga cuenta, que abra este enlace o escanee el QR. Ocupará su plaza en el equipo y en los torneos que hayáis jugado. Vale una sola vez."
 }
