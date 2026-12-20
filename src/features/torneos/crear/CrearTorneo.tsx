@@ -214,15 +214,16 @@ export function CrearTorneo({ puedeGrandes }: { puedeGrandes?: boolean }) {
       <div className="mt-6 flex-1 pb-8">
         <section hidden={pantalla !== "torneo"}>
           <div className="grid gap-4 sm:grid-cols-[1fr_12rem]">
-            <div>
+            <div className="min-w-0">
               <label htmlFor="torneo-nombre" className={etiqueta}>{t("nombre")}</label>
               <input id="torneo-nombre" className={campo} value={b.nombre} maxLength={60} placeholder={t("nombreEjemplo")} onChange={(e) => cambiar({ nombre: e.target.value })} />
               {error("nombre", t("errorNombre"))}
             </div>
-            <div>
+            {/* min-w-0 y appearance-none: en iOS el campo de fecha trae un ancho mínimo propio y se salía de la pantalla */}
+            <div className="min-w-0">
               <label htmlFor="torneo-dia" className={etiqueta}>{t("dia")}</label>
               {/* scheme-dark: el navegador pinta su icono de calendario y su desplegable en claro sobre oscuro */}
-              <input id="torneo-dia" type="date" className={cn(campo, "scheme-dark")} value={b.fecha} onChange={(e) => cambiar({ fecha: e.target.value })} />
+              <input id="torneo-dia" type="date" className={cn(campo, "block min-w-0 max-w-full appearance-none scheme-dark")} value={b.fecha} onChange={(e) => cambiar({ fecha: e.target.value })} />
               {error("fecha", t("errorFecha"))}
             </div>
           </div>

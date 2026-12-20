@@ -28,7 +28,8 @@ describe("TarjetaTorneos", () => {
 
   it("si el torneo tiene cartel, la tarjeta lo enseña en vez del trofeo", () => {
     const { container } = render(<TarjetaTorneos torneos={[{ ...torneo("t2", "Con cartel", "en_curso"), cartelUrl: "https://fotos/cartel.jpg" }, torneo("t3", "Sin cartel", "en_curso")]} />);
-    expect(container.querySelectorAll("img")).toHaveLength(1);
+    expect(container.querySelectorAll("img")).toHaveLength(2);
+    expect(screen.getByRole("link", { name: /Sin cartel/ }).querySelector("img")).toBeNull();
     expect(screen.getByRole("link", { name: /Con cartel/ }).querySelector("img")).toHaveAttribute("src", "https://fotos/cartel.jpg");
   });
 

@@ -19,8 +19,9 @@ describe("ListaTorneos", () => {
   it("enseña el cartel del torneo que lo tiene", () => {
     const { container } = render(<ListaTorneos torneos={[torneo("t1", "Con cartel", { cartelUrl: "https://cdn.test/c.png" }), torneo("t2", "Sin cartel")]} />);
     const imagenes = container.querySelectorAll("img");
-    expect(imagenes).toHaveLength(1);
-    expect(imagenes[0]).toHaveAttribute("src", "https://cdn.test/c.png");
+    // Dos copias del mismo cartel: una tenue de fondo y otra pegada al borde; el torneo sin cartel no lleva ninguna
+    expect(imagenes).toHaveLength(2);
+    imagenes.forEach((i) => expect(i).toHaveAttribute("src", "https://cdn.test/c.png"));
     expect(screen.getByRole("link", { name: /Con cartel/ })).toContainElement(imagenes[0] as HTMLElement);
   });
 

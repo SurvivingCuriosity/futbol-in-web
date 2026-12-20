@@ -52,12 +52,20 @@ export function ListaTorneos({ torneos, base = "/torneo", terminados = false }: 
         <li key={x.id} className="min-w-0">
           <Link
             href={`${base}/${x.id}`}
-            className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 hover:border-accent/60"
+            className={`relative flex items-center gap-4 overflow-hidden rounded-2xl border border-border bg-card hover:border-accent/60 ${x.cartelUrl ? "pr-5" : "p-5"}`}
           >
-            {/* Decorativo: el nombre ya dice qué torneo es */}
-            {/* eslint-disable-next-line @next/next/no-img-element -- dirección firmada y temporal del almacenamiento */}
-            {x.cartelUrl && <img src={x.cartelUrl} alt="" className="h-16 w-12 shrink-0 rounded-lg object-cover" />}
-            <div className="min-w-0 flex-1">
+            {x.cartelUrl && (
+              <>
+                {/* Decorativos: el nombre ya dice qué torneo es. Uno tenue de fondo y otro pegado al borde, que se recorta por abajo */}
+                {/* eslint-disable-next-line @next/next/no-img-element -- dirección firmada y temporal del almacenamiento */}
+                <img src={x.cartelUrl} alt="" className="pointer-events-none absolute inset-0 size-full object-cover opacity-10" />
+                <span className="relative w-20 shrink-0 self-stretch">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- dirección firmada y temporal del almacenamiento */}
+                  <img src={x.cartelUrl} alt="" className="absolute inset-0 size-full object-cover object-top" />
+                </span>
+              </>
+            )}
+            <div className={`relative min-w-0 flex-1 ${x.cartelUrl ? "py-5" : ""}`}>
               <p className="truncate text-lg font-semibold">{x.nombre}</p>
               <p className="truncate text-sm text-muted-foreground">
                 {[fecha.format(new Date(x.fecha)), [x.spot?.nombre ?? x.lugar?.nombre, x.spot?.ciudad ?? x.lugar?.direccion].filter(Boolean).join(" · ")]
@@ -68,13 +76,13 @@ export function ListaTorneos({ torneos, base = "/torneo", terminados = false }: 
             <span
               className={
                 estadoDe(x) === "en_curso"
-                  ? "shrink-0 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground"
-                  : "shrink-0 rounded-full bg-neutral-800 px-3 py-1 text-xs font-semibold text-neutral-200"
+                  ? "relative shrink-0 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground"
+                  : "relative shrink-0 rounded-full bg-neutral-800 px-3 py-1 text-xs font-semibold text-neutral-200"
               }
             >
               {t(`estado.${estadoDe(x)}`)}
             </span>
-            <ChevronRight aria-hidden="true" className="h-5 w-5 shrink-0 text-muted-foreground" />
+            <ChevronRight aria-hidden="true" className="relative h-5 w-5 shrink-0 text-muted-foreground" />
           </Link>
         </li>
       ))}

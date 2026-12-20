@@ -194,7 +194,7 @@ export function AjustesTorneo({ torneo }: { torneo: TorneoDTO }) {
           </div>
           <div>
             <label htmlFor="ajustes-dia" className={etiqueta}>{t("dia")}</label>
-            <input id="ajustes-dia" type="date" className={cn(campo, "scheme-dark")} value={form.fecha} onChange={(e) => cambiar({ fecha: e.target.value })} />
+            <input id="ajustes-dia" type="date" className={cn(campo, "block min-w-0 max-w-full appearance-none scheme-dark")} value={form.fecha} onChange={(e) => cambiar({ fecha: e.target.value })} />
           </div>
           <div>
             <label htmlFor="ajustes-mesas" className={etiqueta}>{t("futbolines")}</label>
