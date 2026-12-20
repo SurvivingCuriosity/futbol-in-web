@@ -168,12 +168,12 @@
     --color-primary-800: #0f4900;
     --color-primary-900: #031f00; */
 /*
- * Los dos colores de la marca. El verde (lima) es el acento de la aplicación y el
- * morado (orquídea) el de todo lo de torneos. En prueba para la v2: antes eran
- * #6ed559 y #cd77f8.
+ * Los dos colores de la marca. El verde es el acento de la aplicación y el
+ * morado (orquídea) el de todo lo de torneos. El verde lima #a3e635 se probó
+ * para la v2 y se descartó: se vuelve al de siempre.
  */
 :root {
-  --verde: #a3e635;
+  --verde: #6ed559;
   --morado: #e879f9;
   --acento: var(--verde);
 }

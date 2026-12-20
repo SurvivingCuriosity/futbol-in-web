@@ -58,7 +58,7 @@ export async function tarjetaOg({
       >
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
           <div style={{ display: "flex", flexDirection: "column", maxWidth: derecha ? 800 : 1070 }}>
-            <div style={{ display: "flex", fontSize: 30, letterSpacing: 4, color: "#a3e635" }}>{etiqueta.toUpperCase()}</div>
+            <div style={{ display: "flex", fontSize: 30, letterSpacing: 4, color: "#6ed559" }}>{etiqueta.toUpperCase()}</div>
             <div style={{ display: "flex", fontSize: titulo.length > 28 ? 68 : 92, lineHeight: 1.05, marginTop: 16 }}>{titulo}</div>
             <div style={{ display: "flex", fontSize: 34, marginTop: 28, color: "#d4d4d4" }}>{subtitulo}</div>
           </div>
@@ -72,7 +72,7 @@ export async function tarjetaOg({
                 height: 230,
                 borderRadius: 115,
                 backgroundColor: "#171717",
-                border: "3px solid #a3e635",
+                border: "3px solid #6ed559",
               }}
             >
               {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text */}

@@ -154,7 +154,7 @@ export const AgregarPage = () => {
       {showConfetti && (
         <Confetti
           numberOfPieces={350}
-          colors={["#a3e635", "#3f6212", "#d9f99d"]}
+          colors={["#6ed559", "#0f4900", "#94fa80"]}
         />
       )}
       <div className="overflow-y-auto p-3 flex flex-col h-full gap-2 max-w-2xl mx-auto bg-neutral-950/50 backdrop-blur-xs rounded-xl md:mt-12 md:border border-neutral-600 md:p-8">
