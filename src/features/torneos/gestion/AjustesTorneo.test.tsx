@@ -100,9 +100,19 @@ describe("AjustesTorneo", () => {
       expect(formas().getByRole("switch", { name: /Con QR/ })).toBeChecked();
     });
 
-    it("con QR enseña el de apuntarse", () => {
+    it("con QR, el de apuntarse va en un botón y se abre en un diálogo: a la vista solo queda el del enlace", async () => {
       render(<AjustesTorneo torneo={torneo({ modosInscripcion: ["qr"], codigoInscripcion: "abc123" })} />);
-      expect(screen.getByRole("img", { name: "QR para apuntarse a Torneo del Bar Pepe" })).toBeInTheDocument();
+      expect(screen.getAllByRole("img")).toHaveLength(1);
+      await userEvent.click(seccion("Inscripción").getByRole("button", { name: "QR para apuntarse" }));
+      expect(within(screen.getByRole("dialog")).getByRole("img", { name: "QR para apuntarse a Torneo del Bar Pepe" })).toBeInTheDocument();
+    });
+
+    it("solo con QR, el enlace del torneo avisa de que no sirve para apuntarse; con otras formas no", () => {
+      const { unmount } = render(<AjustesTorneo torneo={torneo({ modosInscripcion: ["qr"], codigoInscripcion: "abc123" })} />);
+      expect(seccion("Enlace del torneo").getByText(/No sirve para apuntarse/)).toBeInTheDocument();
+      unmount();
+      render(<AjustesTorneo torneo={torneo({ modosInscripcion: ["qr", "contrasena"], codigoInscripcion: "abc123" })} />);
+      expect(seccion("Enlace del torneo").queryByText(/No sirve para apuntarse/)).not.toBeInTheDocument();
     });
   });
 
@@ -198,7 +208,7 @@ describe("AjustesTorneo", () => {
       const writeText = vi.fn();
       Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
       render(<AjustesTorneo torneo={torneo()} />);
-      const compartir = seccion("Compartir");
+      const compartir = seccion("Enlace del torneo");
       expect(compartir.getByRole("img", { name: "QR de Torneo del Bar Pepe" })).toBeInTheDocument();
       const enlace = `${window.location.origin}/torneo/t1`;
       expect(compartir.getByText(enlace)).toBeInTheDocument();
@@ -215,7 +225,7 @@ describe("AjustesTorneo", () => {
 
     it("en un torneo privado el enlace lleva su código, porque sin él no se puede abrir", () => {
       render(<AjustesTorneo torneo={torneo({ visibilidad: "privado" })} />);
-      expect(seccion("Compartir").getByText(`${window.location.origin}/torneo/t1?t=tok123`)).toBeInTheDocument();
+      expect(seccion("Enlace del torneo").getByText(`${window.location.origin}/torneo/t1?t=tok123`)).toBeInTheDocument();
     });
   });
 

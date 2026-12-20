@@ -121,7 +121,8 @@ export function AjustesTorneo({ torneo }: { torneo: TorneoDTO }) {
       <section aria-labelledby="ajustes-compartir" className={bloque}>
         <h2 id="ajustes-compartir" className="font-bold">{t("compartir")}</h2>
         <p className="mt-1 text-sm text-neutral-400">
-          {t("compartirAyuda")}
+          {/* Solo con QR (o a mano), este enlace no apunta a nadie: decirlo evita confundirlo con el QR para apuntarse */}
+          {t(torneo.modosInscripcion.some((m) => m !== "qr" && m !== "manual") ? "compartirAyuda" : "compartirAyudaSeguir")}
           {enInscripcion && torneo.modosInscripcion.includes("contrasena") && ` ${t("compartirPassword")}`}
         </p>
         <div className="mt-3 flex flex-wrap items-center gap-4">
@@ -169,7 +170,7 @@ export function AjustesTorneo({ torneo }: { torneo: TorneoDTO }) {
             </fieldset>
             {modosCambiados && <button type="submit" disabled={inscripcion.ocupado} className={cn(secundario, "mt-3")}>{t("guardarModos")}</button>}
           </form>
-          <QrInscripcion torneo={torneo} className="mt-4 border-t border-neutral-800 pt-4" />
+          <QrInscripcion torneo={torneo} enBoton className="mt-4 border-t border-neutral-800 pt-4" />
           {torneo.modosInscripcion.includes("contrasena") && (
             <form onSubmit={cambiarPassword} noValidate className="mt-4 border-t border-neutral-800 pt-4">
               <label htmlFor="ajustes-password" className={etiqueta}>{t("nuevaPassword")}</label>
