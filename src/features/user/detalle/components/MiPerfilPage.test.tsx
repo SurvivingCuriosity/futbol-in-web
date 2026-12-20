@@ -34,9 +34,10 @@ describe("MiPerfilPage", () => {
     expect(screen.getByRole("link", { name: "Añadir un futbolín" })).toHaveAttribute("href", "/app/agregar");
   });
 
-  it("lleva a editar el perfil y cerrar sesión pregunta antes", async () => {
+  it("lleva a editar el perfil y a los ajustes, y cerrar sesión pregunta antes", async () => {
     render(<MiPerfilPage user={perfil()} />);
     expect(screen.getByRole("link", { name: "Editar perfil" })).toHaveAttribute("href", "/app/perfil/editar");
+    expect(screen.getByRole("link", { name: "Ajustes" })).toHaveAttribute("href", "/app/perfil/ajustes");
 
     await userEvent.click(screen.getByRole("button", { name: "Cerrar sesión" }));
     expect(logoutMock).not.toHaveBeenCalled();

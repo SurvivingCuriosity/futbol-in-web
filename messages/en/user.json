@@ -86,5 +86,9 @@
     "fundadorTooltip": "Member since {fecha, date, ::yMd}",
     "perfilCompleto": "Profile 100%",
     "perfilCompletoTooltip": "Profile 100% complete"
+  },
+  "ajustes": {
+    "titulo": "Settings",
+    "cuenta": "Account"
   }
 }

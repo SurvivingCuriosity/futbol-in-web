@@ -5,15 +5,12 @@ import { GoBackWrapper } from "@/src/shared/components/GoBackWrapper";
 import { SelectorMunicipio } from "@/src/shared/components/SelectorMunicipio/SelectorMunicipio";
 import { useEditarUsuario } from "@/src/features/user/editar/hooks/useEditarUsuario";
 import { FullUser } from "@/src/features/user/detalle/hooks/useGetFullUser";
-import { faFloppyDisk, faTrash } from "@fortawesome/free-solid-svg-icons";
-import { AuthProvider, Posicion } from "futbol-in-core/enum";
+import { faFloppyDisk } from "@fortawesome/free-solid-svg-icons";
+import { Posicion } from "futbol-in-core/enum";
 import { EditarUserBody } from "futbol-in-core/schemas";
 import { UserDTO } from "futbol-in-core/types";
 import { Button, TextInput } from "futbol-in-ui";
-import { useRouter } from "@/src/i18n/navigation";
 import { etiquetaEnum } from "@/src/i18n/enums";
-import { AjusteNotificaciones } from "@/src/features/notificaciones/AjusteNotificaciones";
-import { SelectorIdioma } from "@/src/shared/components/SelectorIdioma";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { CambiarImagenPerfil } from "./CambiarImagenPerfil";
@@ -28,9 +25,7 @@ export const EditarPerfilPage = ({ fullUser }: { fullUser: FullUser }) => {
   const user = fullUser.user;
   const [updatedUser, setUpdatedUser] = useState<UserDTO>(user);
   const [hayCambios, setHayCambios] = useState(false);
-  const router = useRouter();
   const t = useTranslations("user.editar");
-  const tIdioma = useTranslations("common.idioma");
   const locale = useLocale();
 
   const { mutate: actualizarUsuario, isPending } = useEditarUsuario();
@@ -141,38 +136,6 @@ export const EditarPerfilPage = ({ fullUser }: { fullUser: FullUser }) => {
             ))}
           </div>
         </FormField>
-        <FormField>
-          <FormLabel>{tIdioma("etiqueta")}</FormLabel>
-          <SelectorIdioma />
-        </FormField>
-
-        <AjusteNotificaciones />
-
-        <div className="w-full flex justify-between text-sm gap-2 flex-wrap md:flex-nowrap">
-          {user.provider !== AuthProvider.GOOGLE && (
-            <>
-              <Button
-                label={t("cambiarEmail")}
-                onClick={() => router.push("/app/perfil/editar/email")}
-                size="sm"
-                variant="neutral-outline"
-              />
-              <Button
-                label={t("cambiarContrasena")}
-                onClick={() => router.push("/app/perfil/editar/pass")}
-                size="sm"
-                variant="neutral-outline"
-              />
-            </>
-          )}
-          <Button
-            label={t("eliminarCuenta")}
-            onClick={() => router.push("/app/perfil/eliminar")}
-            size="sm"
-            variant="danger-outline"
-            icon={faTrash}
-          />
-        </div>
       </div>
     </GoBackWrapper>
   );
