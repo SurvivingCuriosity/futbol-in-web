@@ -111,6 +111,43 @@ describe("CrearTorneo", () => {
     await siguiente();
   };
 
+  it("el cartel es opcional: si se elige, se sube al torneo recién creado antes de abrirlo; se puede quitar", async () => {
+    vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: () => "blob:cartel", revokeObjectURL: () => undefined }));
+    fetchMock.mockImplementation(async () => new Response(JSON.stringify({ data: { id: "t9" } })));
+    await empezar();
+    await aInscripcion();
+    await siguiente();
+    await rellenarDatos();
+    const foto = new File(["x"], "cartel.png", { type: "image/png" });
+    await userEvent.upload(screen.getByLabelText("Subir cartel"), foto);
+    await clic("button", "Quitar");
+    expect(screen.queryByLabelText("Cambiar cartel")).not.toBeInTheDocument();
+    await userEvent.upload(screen.getByLabelText("Subir cartel"), foto);
+    await siguiente();
+    await clic("button", "Crear torneo");
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    const [ruta, opciones] = fetchMock.mock.calls[1];
+    expect(ruta).toMatch(/\/torneos\/t9\/cartel$/);
+    expect(opciones.method).toBe("PUT");
+    expect(opciones.body.get("file")).toBe(foto);
+    expect(pushMock).toHaveBeenCalledWith("/app/torneos/t9");
+  });
+
+  it("sin cartel solo se crea el torneo, y si el cartel falla el torneo se abre igual", async () => {
+    vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: () => "blob:cartel", revokeObjectURL: () => undefined }));
+    fetchMock.mockImplementation(async (ruta: string) =>
+      ruta.endsWith("/cartel") ? new Response("{}", { status: 503 }) : new Response(JSON.stringify({ data: { id: "t9" } }))
+    );
+    await empezar();
+    await aInscripcion();
+    await siguiente();
+    await rellenarDatos();
+    await userEvent.upload(screen.getByLabelText("Subir cartel"), new File(["x"], "cartel.png", { type: "image/png" }));
+    await siguiente();
+    await clic("button", "Crear torneo");
+    expect(pushMock).toHaveBeenCalledWith("/app/torneos/t9");
+  });
+
   it("sin nombre no se pasa de paso: dice qué falta y lleva el foco al campo", async () => {
     await hastaDatos();
     await siguiente();

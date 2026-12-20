@@ -26,6 +26,14 @@ export const pedir = async <T>(ruta: string, { token, method = "GET", body }: Op
   return json.data as T;
 };
 
+/** Sube el cartel del torneo. Es un fichero, así que no va por `pedir`, que manda JSON */
+export const subirCartel = async (id: string, fichero: File, token?: string | null) => {
+  const cuerpo = new FormData();
+  cuerpo.append("file", fichero);
+  const res = await fetch(`${API_URL}/torneos/${id}/cartel`, { method: "PUT", body: cuerpo, headers: { Authorization: `Bearer ${token}` } });
+  if (!res.ok) throw new Error((await res.json().catch(() => null))?.message);
+};
+
 /** Cada cuántos milisegundos se pregunta si el torneo ha cambiado */
 const INTERVALO_MS = 5000;
 

@@ -32,7 +32,12 @@ export function TarjetaTorneos({ torneos }: { torneos: TorneoResumen[] }) {
                   href={`/app/torneos/${x.id}`}
                   className="flex h-full items-center gap-3 rounded-2xl border border-accent bg-black p-4 outline-none transition-colors duration-200 hover:bg-accent/10 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
                 >
-                  <Trophy aria-hidden="true" className="size-7 shrink-0 text-accent" />
+                  {x.cartelUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element -- dirección firmada y temporal del almacenamiento
+                    <img src={x.cartelUrl} alt="" className="h-14 w-10.5 shrink-0 rounded-lg object-cover" />
+                  ) : (
+                    <Trophy aria-hidden="true" className="size-7 shrink-0 text-accent" />
+                  )}
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-lg font-bold text-white">{x.nombre}</span>
                     {sitio && <span className="block truncate text-sm text-neutral-400">{sitio}</span>}

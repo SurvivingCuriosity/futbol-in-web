@@ -26,6 +26,12 @@ describe("TarjetaTorneos", () => {
     expect(enlace).not.toHaveTextContent(/en juego|en curso/i);
   });
 
+  it("si el torneo tiene cartel, la tarjeta lo enseña en vez del trofeo", () => {
+    const { container } = render(<TarjetaTorneos torneos={[{ ...torneo("t2", "Con cartel", "en_curso"), cartelUrl: "https://fotos/cartel.jpg" }, torneo("t3", "Sin cartel", "en_curso")]} />);
+    expect(container.querySelectorAll("img")).toHaveLength(1);
+    expect(screen.getByRole("link", { name: /Con cartel/ }).querySelector("img")).toHaveAttribute("src", "https://fotos/cartel.jpg");
+  });
+
   it("con varios en juego, una tarjeta por cada uno", () => {
     render(<TarjetaTorneos torneos={[torneo("t1", "Liguilla", "en_curso"), torneo("t2", "Abierto", "en_curso")]} />);
     expect(screen.getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/app/torneos/t1", "/app/torneos/t2"]);

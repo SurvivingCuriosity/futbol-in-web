@@ -1,7 +1,6 @@
 "use client";
 
 import { useAuth } from "@/src/features/auth/context/AuthContext";
-import { API_URL } from "@/src/config";
 import { queryClient } from "@/src/shared/client/queryClient";
 import { cn } from "@/src/shared/utils/cn";
 import { useRouter } from "@/src/i18n/navigation";
@@ -15,6 +14,7 @@ import { CLASE_DIALOGO, DialogoConfirmar } from "../components/DialogoConfirmar"
 import { CamposFormato, CamposParejas } from "../crear/CamposFormato";
 import { CamposInscripcion } from "../crear/CamposInscripcion";
 import { ajustar, Borrador, BORRADOR_INICIAL, borradorDeCategoria, categoriaDe, LIMITES } from "../crear/formulario";
+import { subirCartel } from "../hooks/useTorneo";
 import { TorneoDTO } from "../types";
 import { DeshacerSorteo } from "./DeshacerSorteo";
 import { enlaceTorneo } from "./enlaces";
@@ -98,12 +98,8 @@ export function AjustesTorneo({ torneo }: { torneo: TorneoDTO }) {
     if (!fichero) return;
     setSubiendo(true);
     setFalloCartel(null);
-    const cuerpo = new FormData();
-    cuerpo.append("file", fichero);
     try {
-      const res = await fetch(`${API_URL}/torneos/${torneo.id}/cartel`, { method: "PUT", body: cuerpo, headers: { Authorization: `Bearer ${token}` } });
-      const json = await res.json().catch(() => null);
-      if (!res.ok) throw new Error(json?.message);
+      await subirCartel(torneo.id, fichero, token);
       await queryClient.invalidateQueries({ queryKey: ["torneo"] });
     } catch (err) {
       setFalloCartel((err instanceof Error && err.message) || generico);

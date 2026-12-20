@@ -4,13 +4,13 @@ import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { useRouter } from "@/src/i18n/navigation";
 import { queryClient } from "@/src/shared/client/queryClient";
 import { cn } from "@/src/shared/utils/cn";
-import { Beer, Globe, Link2, Trophy, Users } from "lucide-react";
+import { Beer, Globe, Link2, Trophy, Users, ImagePlus } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { Stepper } from "@/src/shared/components/Stepper/Stepper";
 import { Aviso } from "../components/Aviso";
 import { Contador } from "../components/Contador";
-import { pedir } from "../hooks/useTorneo";
+import { pedir, subirCartel } from "../hooks/useTorneo";
 import { CamposFormato, CamposParejas, Opcion, ParteFormato } from "./CamposFormato";
 import { SelectorSitio } from "./SelectorSitio";
 import { CamposInscripcion, claveResumen } from "./CamposInscripcion";
@@ -53,6 +53,15 @@ export function CrearTorneo({ puedeGrandes }: { puedeGrandes?: boolean }) {
   /** Los errores de un campo no se enseñan hasta que la persona intenta seguir */
   const [avisar, setAvisar] = useState(false);
   const [enviando, setEnviando] = useState(false);
+  // El cartel es opcional y es un fichero: se sube cuando el torneo ya existe
+  const [cartel, setCartel] = useState<File | null>(null);
+  const [vistaCartel, setVistaCartel] = useState<string | null>(null);
+  useEffect(() => {
+    if (!cartel) return setVistaCartel(null);
+    const url = URL.createObjectURL(cartel);
+    setVistaCartel(url);
+    return () => URL.revokeObjectURL(url);
+  }, [cartel]);
   const [fallo, setFallo] = useState<string | null>(null);
   /** Campo al que llevar el foco cuando algo falta: puede estar en otro paso */
   // Un objeto nuevo en cada aviso: así repetir el mismo campo vuelve a enfocarlo
@@ -105,6 +114,8 @@ export function CrearTorneo({ puedeGrandes }: { puedeGrandes?: boolean }) {
     setFallo(null);
     try {
       const { id } = await pedir<{ id: string }>("/torneos", { token, method: "POST", body: aCuerpo(b) });
+      // shortcut: si el cartel falla, el torneo queda creado sin él y sin aviso; se sube desde sus ajustes. Avisar si pasa a menudo.
+      if (cartel) await subirCartel(id, cartel, token).catch(() => undefined);
       queryClient.invalidateQueries({ queryKey: ["torneos-mios"] });
       router.push(`/app/torneos/${id}`);
     } catch (err) {
@@ -214,6 +225,30 @@ export function CrearTorneo({ puedeGrandes }: { puedeGrandes?: boolean }) {
               <input id="torneo-dia" type="date" className={cn(campo, "scheme-dark")} value={b.fecha} onChange={(e) => cambiar({ fecha: e.target.value })} />
               {error("fecha", t("errorFecha"))}
             </div>
+          </div>
+          <div className="mt-4">
+            <p className={etiqueta}>{t("cartel")}</p>
+            <div className="flex items-center gap-3">
+              {/* eslint-disable-next-line @next/next/no-img-element -- vista previa local del fichero elegido */}
+              {vistaCartel && <img src={vistaCartel} alt="" className="h-20 w-15 rounded-lg object-cover" />}
+              {/* relative: ancla el input oculto a la etiqueta */}
+              <label className="relative flex h-11 cursor-pointer items-center gap-2 rounded-xl border border-accent px-4 text-sm font-semibold text-accent hover:bg-accent/10">
+                <ImagePlus aria-hidden="true" className="size-5" />
+                {t(cartel ? "cambiarCartel" : "subirCartel")}
+                <input type="file" accept="image/*" className="sr-only" aria-label={t(cartel ? "cambiarCartel" : "subirCartel")} onChange={(e) => {
+                    setCartel(e.target.files?.[0] ?? cartel);
+                    // Sin vaciarlo, tras quitar el cartel no se puede volver a elegir la misma foto
+                    e.target.value = "";
+                  }}
+                />
+              </label>
+              {cartel && (
+                <button type="button" className="h-11 px-2 text-sm font-semibold text-neutral-400 hover:text-neutral-200" onClick={() => setCartel(null)}>
+                  {t("quitarCartel")}
+                </button>
+              )}
+            </div>
+            <p className="mt-1.5 text-sm text-neutral-400">{t("cartelAyuda")}</p>
           </div>
         </section>
 
