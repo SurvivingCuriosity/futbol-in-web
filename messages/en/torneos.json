@@ -133,13 +133,11 @@
     "cargando": "Looking for tournaments…",
     "error": "We couldn't load the tournaments.",
     "sinResultados": "No open tournament matches “{q}”.",
-    "vacioCerca": "There are no open tournaments in your zone right now.",
-    "verTodaEspana": "See all of Spain"
+    "vacioCerca": "There are no open tournaments in your zone right now."
   },
   "app": {
     "titulo": "Tournaments",
     "tuyos": "Your tournaments",
-    "sinTuyos": "You're not signed up for any tournament.",
     "abiertos": "Open tournaments",
     "abiertosCerca": "Open tournaments near you",
     "sinZonaTitulo": "You haven't set your play zone",

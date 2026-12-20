@@ -133,13 +133,11 @@
     "cargando": "Buscando torneos…",
     "error": "No hemos podido cargar los torneos.",
     "sinResultados": "Ningún torneo abierto coincide con «{q}».",
-    "vacioCerca": "Ahora mismo no hay torneos abiertos en tu zona.",
-    "verTodaEspana": "Ver los de toda España"
+    "vacioCerca": "Ahora mismo no hay torneos abiertos en tu zona."
   },
   "app": {
     "titulo": "Torneos",
     "tuyos": "Tus torneos",
-    "sinTuyos": "No estás inscrito en ningún torneo.",
     "abiertos": "Torneos abiertos",
     "abiertosCerca": "Torneos abiertos cerca de ti",
     "sinZonaTitulo": "No tienes configurada tu zona de juego",

@@ -83,14 +83,7 @@ export function TorneosAbiertos({ base = "/torneo", zona, ocultar = [], onCerca 
       ) : error || !torneos ? (
         <p role="alert" className="p-8 text-center text-muted-foreground">{t("error")}</p>
       ) : !torneos.length && (q || cerca) ? (
-        <div className="rounded-2xl border border-border bg-card p-8 text-center">
-          <p className="text-lg font-semibold">{q ? t("sinResultados", { q }) : t("vacioCerca")}</p>
-          {cerca && (
-            <button type="button" onClick={() => setTodos(true)} className="mt-4 h-11 cursor-pointer rounded-xl border border-accent px-5 font-semibold text-accent hover:bg-accent/10">
-              {t("verTodaEspana")}
-            </button>
-          )}
-        </div>
+        <p className="rounded-2xl border border-border bg-card p-6 text-muted-foreground">{q ? t("sinResultados", { q }) : t("vacioCerca")}</p>
       ) : (
         <ListaTorneos torneos={torneos} base={base} />
       )}

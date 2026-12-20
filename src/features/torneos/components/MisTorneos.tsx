@@ -33,14 +33,12 @@ export function MisTorneos({ mios, zona }: Props) {
         </Link>
       </header>
 
-      <section aria-labelledby="torneos-tuyos">
-        <h2 id="torneos-tuyos" className={titulo}>{t("tuyos")}</h2>
-        {mios.length ? (
+      {mios.length > 0 && (
+        <section aria-labelledby="torneos-tuyos">
+          <h2 id="torneos-tuyos" className={titulo}>{t("tuyos")}</h2>
           <ListaTorneos torneos={mios} base="/app/torneos" terminados />
-        ) : (
-          <p className="rounded-2xl border border-border bg-card p-6 text-muted-foreground">{t("sinTuyos")}</p>
-        )}
-      </section>
+        </section>
+      )}
 
       <section aria-labelledby="torneos-abiertos">
         <h2 id="torneos-abiertos" className={titulo}>{t(cerca ? "abiertosCerca" : "abiertos")}</h2>

@@ -37,9 +37,10 @@ describe("MisTorneos", () => {
     expect(seccion("Torneos abiertos").getAllByRole("link").map((a) => a.getAttribute("href"))).toEqual(["/app/torneos/t3"]);
   });
 
-  it("dice que aún no tengo ninguno", () => {
+  it("sin torneos míos, «Tus torneos» no sale: solo los abiertos", () => {
     render(<MisTorneos mios={[]} />);
-    expect(seccion("Tus torneos").getByText(/No estás inscrito en ningún torneo./)).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Tus torneos" })).not.toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Torneos abiertos" })).toBeInTheDocument();
   });
 
   it("es una pestaña: no lleva flecha de volver", () => {
@@ -90,11 +91,12 @@ describe("MisTorneos", () => {
       expect(screen.getByRole("button", { name: "Toda España" })).toHaveAttribute("aria-pressed", "true");
     });
 
-    it("si no hay ninguno cerca lo dice y ofrece ver los de toda España", async () => {
+    it("si no hay ninguno cerca lo dice sin más botones; toda España sigue en el conmutador", async () => {
       api.todos = [torneo("t2", "Lucense")];
       render(<MisTorneos mios={[]} zona={ZONA} />);
       expect(screen.getByText("Ahora mismo no hay torneos abiertos en tu zona.")).toBeInTheDocument();
-      await userEvent.click(screen.getByRole("button", { name: "Ver los de toda España" }));
+      expect(screen.queryByRole("button", { name: "Ver los de toda España" })).not.toBeInTheDocument();
+      await userEvent.click(screen.getByRole("button", { name: "Toda España" }));
       expect(seccion("Torneos abiertos").getByRole("link", { name: /Lucense/ })).toBeInTheDocument();
     });
 
