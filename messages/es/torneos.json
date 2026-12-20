@@ -101,7 +101,7 @@
     "cargando": "Buscando torneos…",
     "error": "No hemos podido cargar los torneos.",
     "vacio": "Ahora mismo no hay torneos abiertos.",
-    "organizar": "¿Quieres organizar uno? <crear>Crea tu torneo</crear>, es gratis.",
+    "organizar": "¿Quieres organizar uno? <linea><crear>Crea tu torneo</crear>, es gratis.</linea>",
     "comoTitulo": "Cómo <accent>organizar un torneo</accent>",
     "comoSubtitulo": "Es gratis y se hace todo desde el móvil.",
     "cuentaTitulo": "Crea tu cuenta",

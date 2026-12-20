@@ -101,7 +101,7 @@
     "cargando": "Looking for tournaments…",
     "error": "We couldn't load the tournaments.",
     "vacio": "There are no open tournaments right now.",
-    "organizar": "Want to run one? <crear>Create your tournament</crear>, it's free.",
+    "organizar": "Want to run one? <linea><crear>Create your tournament</crear>, it's free.</linea>",
     "comoTitulo": "How to <accent>run a tournament</accent>",
     "comoSubtitulo": "It's free and you do it all from your phone.",
     "cuentaTitulo": "Create your account",

@@ -31,6 +31,8 @@ export function ListaTorneos({ torneos, base = "/torneo", terminados = false }: 
         <p className="text-lg font-semibold">{t("explorar.vacio")}</p>
         <p className="mt-2 text-muted-foreground">
           {t.rich("explorar.organizar", {
+            // La segunda frase no se parte: en pantallas estrechas baja entera a otra línea
+            linea: (c) => <span className="whitespace-nowrap">{c}</span>,
             crear: (c) => (
               <Link href="/app/torneos/crear" className="font-semibold text-accent underline">
                 {c}
