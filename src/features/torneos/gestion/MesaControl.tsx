@@ -45,6 +45,11 @@ export function MesaControl({ torneo, onPartido, ahora: fija }: Props) {
   const cola = torneo.partidos.filter((p) => p.estado === "pendiente" && p.parejaA && p.parejaB);
   const tarde = torneo.partidos.filter((p) => p.estado === "llamado" && minutos(p) >= CORTESIA_MIN);
   const disputas = torneo.partidos.filter((p) => p.estado === "disputa");
+  // Resultados que espera confirmar una pareja sin ninguna cuenta: nadie más puede revisarlos
+  const rivalDe = (p: PartidoDTO) => torneo.parejas.find((x) => x.id === (p.enviadoPor === p.parejaA ? p.parejaB : p.parejaA));
+  const porConfirmar = torneo.partidos.filter((p) => p.estado === "enviado" && p.enviadoPor && rivalDe(p)?.jugadores.every((j) => !j.userId));
+  /** El marcador como lo dijo quien lo envió: sus goles primero */
+  const marcador = (p: PartidoDTO) => p.juegos.map((j) => (p.enviadoPor === p.parejaA ? `${j.a}-${j.b}` : `${j.b}-${j.a}`)).join(", ");
   const boton = "h-11 shrink-0 cursor-pointer rounded-xl border border-neutral-700 px-4 text-sm font-semibold hover:bg-neutral-900";
 
   return (
@@ -60,13 +65,23 @@ export function MesaControl({ torneo, onPartido, ahora: fija }: Props) {
       )}
       {fallo && <p role="alert" className="text-sm text-red-400">{fallo}</p>}
 
-      {tarde.length + disputas.length > 0 && (
+      {tarde.length + disputas.length + porConfirmar.length > 0 && (
         <section aria-labelledby="control-atencion" className="rounded-2xl border border-accent/50 bg-accent/10 p-4">
           <h2 id="control-atencion" className="mb-2 flex items-center gap-2 font-bold">
             <TriangleAlert aria-hidden="true" className="size-5 text-accent" />
             {t("atencion")}
           </h2>
           <ul className="flex flex-col gap-2">
+            {porConfirmar.map((p) => (
+              <li key={p.id} className="flex flex-wrap items-center justify-between gap-2">
+                <span className="min-w-0 flex-1 basis-48 text-sm">{t("sinCuenta", { envia: nombre(p.enviadoPor), marcador: marcador(p), rival: rivalDe(p)?.nombre ?? "" })}</span>
+                {/* Quien lleva el torneo lo da por bueno con el mismo marcador; para cambiarlo, se abre el partido */}
+                <button type="button" disabled={ocupado} onClick={() => hacer(`/partidos/${p.id}/resultado`, { method: "POST", body: { juegos: p.juegos } })} className={cn(boton, "border-accent text-accent disabled:opacity-60")}>
+                  {t("confirmar")}
+                </button>
+                <button type="button" onClick={() => onPartido(p)} className={boton}>{t("ver")}</button>
+              </li>
+            ))}
             {[...disputas, ...tarde].map((p) => (
               <li key={p.id} className="flex flex-wrap items-center justify-between gap-2">
                 <span className="min-w-0 flex-1 basis-48 text-sm">

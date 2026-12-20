@@ -579,7 +579,9 @@
     "retirar": "Withdraw {nombre}",
     "retirarTitulo": "Withdraw {nombre}?",
     "retirarTexto": "They lose every match they have left. This can't be undone.",
-    "siRetirar": "Yes, withdraw"
+    "siRetirar": "Yes, withdraw",
+    "sinCuenta": "{envia} says {marcador} against {rival}, who has no account. Confirm it yourself.",
+    "confirmar": "Confirm"
   },
   "final": {
     "clasificacion": "Final standings",

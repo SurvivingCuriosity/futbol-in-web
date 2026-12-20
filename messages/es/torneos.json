@@ -579,7 +579,9 @@
     "retirar": "Retirar a {nombre}",
     "retirarTitulo": "¿Retirar a {nombre}?",
     "retirarTexto": "Pierde todos los partidos que le queden. No se puede deshacer.",
-    "siRetirar": "Sí, retirar"
+    "siRetirar": "Sí, retirar",
+    "sinCuenta": "{envia} dice {marcador} contra {rival}, que no tiene cuenta. Confírmalo tú.",
+    "confirmar": "Confirmar"
   },
   "final": {
     "clasificacion": "Clasificación final",

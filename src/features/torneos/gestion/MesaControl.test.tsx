@@ -84,6 +84,26 @@ describe("MesaControl", () => {
       expect(mesa(1).getByText("Jugando")).toBeInTheDocument();
     });
 
+    it("un resultado que espera a una pareja sin cuenta lo confirma quien lleva el torneo, con el mismo marcador", async () => {
+      const conCuenta = { ...pareja("p2", "Doble Pared"), jugadores: [{ userId: "u1", nombre: "ana" }, { userId: null, nombre: "Pablo" }] };
+      const sinCuenta = { ...pareja("p1", "Los Zurdos"), jugadores: [{ userId: null, nombre: "Juan" }, { userId: null, nombre: "Pepe" }] };
+      const enviado = partido("m1", "p1", "p2", { estado: "enviado", juegos: [{ a: 3, b: 7 }], enviadoPor: "p2", mesa: 1 });
+      pintar(torneo([enviado], { parejas: [sinCuenta, conCuenta] }));
+      const avisos = within(screen.getByRole("region", { name: "Necesita tu atención" }));
+      expect(avisos.getByText("Doble Pared dice 7-3 contra Los Zurdos, que no tiene cuenta. Confírmalo tú.")).toBeInTheDocument();
+
+      await userEvent.click(avisos.getByRole("button", { name: "Confirmar" }));
+      const [url, opciones] = fetchMock.mock.calls[0];
+      expect(String(url)).toMatch(/\/torneos\/t1\/partidos\/m1\/resultado$/);
+      expect(JSON.parse(opciones.body)).toEqual({ juegos: [{ a: 3, b: 7 }] });
+    });
+
+    it("si a la pareja que tiene que confirmar le queda alguna cuenta, quien lleva el torneo no interviene", () => {
+      const conCuenta = { ...pareja("p1", "Los Zurdos"), jugadores: [{ userId: "u1", nombre: "ana" }, { userId: null, nombre: "Pablo" }] };
+      pintar(torneo([partido("m1", "p1", "p2", { estado: "enviado", juegos: [{ a: 3, b: 7 }], enviadoPor: "p2", mesa: 1 })], { parejas: [conCuenta, pareja("p2", "Doble Pared")] }));
+      expect(screen.queryByRole("region", { name: "Necesita tu atención" })).not.toBeInTheDocument();
+    });
+
     it("avisa de los resultados en disputa y lleva a resolverlos", async () => {
       const disputa = partido("m1", "p1", "p2", { estado: "disputa", juegos: [{ a: 7, b: 3 }] });
       pintar(torneo([disputa]));
