@@ -489,7 +489,9 @@
         "titulo": "Has jugado todos tus partidos de grupo",
         "texto": "Espera a que terminen los demás para saber si pasas al cuadro."
       }
-    }
+    },
+    "final": "La final",
+    "contra": "Contra {rival}"
   },
   "ajustes": {
     "peligro": "Zona de peligro",
@@ -704,5 +706,6 @@
     "ajeno": "Ese QR no es de Futbol-in.",
     "otraVez": "Probar con otro",
     "cerrar": "Cerrar"
-  }
+  },
+  "eliminado": "Estás eliminado"
 }

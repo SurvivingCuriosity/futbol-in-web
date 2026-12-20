@@ -489,7 +489,9 @@
         "titulo": "You've played all your group matches",
         "texto": "Wait for the others to finish to know if you go through to the bracket."
       }
-    }
+    },
+    "final": "The final",
+    "contra": "Against {rival}"
   },
   "ajustes": {
     "peligro": "Danger zone",
@@ -704,5 +706,6 @@
     "ajeno": "That QR isn't from Futbol-in.",
     "otraVez": "Try another",
     "cerrar": "Close"
-  }
+  },
+  "eliminado": "You're out"
 }

@@ -2,7 +2,7 @@
 
 import { Link } from "@/src/i18n/navigation";
 import { cn } from "@/src/shared/utils/cn";
-import { Hourglass } from "lucide-react";
+import { Hourglass, Trophy } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { DialogoConfirmar } from "../components/DialogoConfirmar";
@@ -17,6 +17,7 @@ type Props = {
   conTorneo?: boolean;
 };
 
+const ORO = "bg-yellow-400 text-neutral-950 hover:bg-yellow-300";
 const principal = "flex h-12 cursor-pointer items-center justify-center rounded-xl bg-accent px-5 font-semibold text-accent-foreground hover:bg-accent/90 disabled:opacity-60";
 
 /**
@@ -38,7 +39,7 @@ export function TarjetasPaso({ avisos, onResultado, conTorneo }: Props) {
   const hora = (fecha: string) => new Date(fecha).toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
 
   const textos = (a: AvisoDTO): { titulo: string; texto: string | null } => {
-    if (a.tipo === "te_toca") return { titulo: t("teToca", { rival: a.rival }), texto: tr("formato", { mejorDe: a.formato.mejorDe, goles: a.formato.golesPorJuego }) };
+    if (a.tipo === "te_toca") return { titulo: a.final ? t("contra", { rival: a.rival }) : t("teToca", { rival: a.rival }), texto: tr("formato", { mejorDe: a.formato.mejorDe, goles: a.formato.golesPorJuego }) };
     if (a.tipo === "confirmar") {
       return {
         titulo: t("dice", { rival: a.rival, marcador: a.juegos.map((j) => `${j.a}-${j.b}`).join(", ") }),
@@ -61,28 +62,39 @@ export function TarjetasPaso({ avisos, onResultado, conTorneo }: Props) {
         {avisos.map((a, i) => {
           const { titulo, texto } = textos(a);
           const espera = a.tipo === "espera";
+          const final = a.tipo === "te_toca" && !!a.final;
           return (
             <li
               key={"partidoId" in a ? a.partidoId : i}
               className={cn(
                 "flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border p-4",
-                espera ? "border-neutral-800 bg-neutral-900/50" : "border-accent/50 bg-accent/10"
+                // La final va de oro: es el partido que decide el torneo
+                espera ? "border-neutral-800 bg-neutral-900/50" : final ? "border-2 border-yellow-400 bg-yellow-950/30" : "border-accent/50 bg-accent/10"
               )}
             >
               {espera && <Hourglass aria-hidden="true" className="size-6 shrink-0 text-neutral-400" />}
-              {a.tipo === "te_toca" && a.mesa !== null && (
-                <span className="flex h-14 shrink-0 items-center rounded-xl bg-accent px-4 text-lg font-black text-accent-foreground">{t("mesa", { mesa: a.mesa })}</span>
-              )}
               <span className="min-w-0 flex-1 basis-56">
                 {conTorneo && <span className="block text-xs font-semibold uppercase tracking-wide text-neutral-400">{a.torneo}</span>}
-                <span className={cn("block font-bold", !espera && "text-lg")}>{titulo}</span>
-                {texto && <span className="block text-sm text-neutral-300">{texto}</span>}
+                {final && (
+                  <span className="mb-1 flex items-center gap-2 text-xl font-bold text-yellow-400">
+                    <Trophy aria-hidden="true" className="size-5.5" />
+                    {t("final")}
+                  </span>
+                )}
+                <span className={cn("block font-bold", !espera && !final && "text-lg")}>{titulo}</span>
+                {texto && (
+                  <span className="block text-sm text-neutral-300">
+                    {/* La mesa, pequeña y junto a cómo se juega: solo llega cuando hay más de una */}
+                    {a.tipo === "te_toca" && a.mesa !== null && <><b className={final ? "text-yellow-400" : "text-accent"}>{t("mesa", { mesa: a.mesa })}</b>{" · "}</>}
+                    {texto}
+                  </span>
+                )}
               </span>
               {a.tipo === "te_toca" &&
                 (onResultado ? (
-                  <button type="button" onClick={() => onResultado(a.partidoId)} className={cn(principal, "w-full sm:w-auto")}>{t("meter")}</button>
+                  <button type="button" onClick={() => onResultado(a.partidoId)} className={cn(principal, "w-full sm:w-auto", final && ORO)}>{t("meter")}</button>
                 ) : (
-                  <Link href={`/app/torneos/${a.torneoId}?partido=${a.partidoId}`} className={cn(principal, "w-full sm:w-auto")}>{t("meter")}</Link>
+                  <Link href={`/app/torneos/${a.torneoId}?partido=${a.partidoId}`} className={cn(principal, "w-full sm:w-auto", final && ORO)}>{t("meter")}</Link>
                 ))}
               {a.tipo === "confirmar" && (
                 <span className="flex flex-col items-center">

@@ -28,8 +28,15 @@ describe("TarjetasPaso: qué le toca hacer a quien juega", () => {
     it("dice contra quién, en qué mesa y a cuánto se juega", () => {
       const tarjeta = pintar([TE_TOCA]);
       expect(tarjeta.getByText("Te toca jugar contra Doble Pared")).toBeInTheDocument();
+      // La mesa va dentro de la misma línea, delante de a cuánto se juega
+      expect(tarjeta.getByText("Mesa 2").parentElement).toHaveTextContent("Mesa 2 · Al mejor de 3 juegos, a 7 goles");
+    });
+
+    it("la final se anuncia como tal, con su rival y la mesa", () => {
+      const tarjeta = pintar([{ ...TE_TOCA, final: true }]);
+      expect(tarjeta.getByText("La final")).toBeInTheDocument();
+      expect(tarjeta.getByText("Contra Doble Pared")).toBeInTheDocument();
       expect(tarjeta.getByText("Mesa 2")).toBeInTheDocument();
-      expect(tarjeta.getByText("Al mejor de 3 juegos, a 7 goles")).toBeInTheDocument();
     });
 
     it("sin mesa asignada no inventa una", () => {

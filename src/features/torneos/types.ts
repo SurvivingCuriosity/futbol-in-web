@@ -97,6 +97,8 @@ export type TorneoResumen = {
   abandonado?: boolean;
   /** Solo en "mis torneos": juega en él con una pareja en pie (organizar o arbitrar no cuenta) */
   apuntado?: boolean;
+  /** Solo en "mis torneos": el torneo sigue en juego pero a su pareja ya no le queda nada por jugar */
+  eliminado?: boolean;
   /** privado = solo con el enlace; participantes = solo quien juega u organiza */
   visibilidad: "publico" | "privado" | "participantes";
   /** Foto de portada, si quien organiza ha subido una */
@@ -139,7 +141,7 @@ type AvisoBase = { torneoId: string; torneo: string };
 type AvisoPartido = AvisoBase & { partidoId: string; rival: string };
 /** Lo siguiente que le toca a un jugador en un torneo en curso (GET /torneos/avisos) */
 export type AvisoDTO =
-  | (AvisoPartido & { tipo: "te_toca"; mesa: number | null; formato: Formato })
+  | (AvisoPartido & { tipo: "te_toca"; mesa: number | null; formato: Formato; /** Es el partido que decide el torneo */ final?: boolean })
   /** `juegos` llega con mis goles en `a` */
   | (AvisoPartido & { tipo: "confirmar"; juegos: Juego[]; confirmarAntesDe: string | null })
   | (AvisoPartido & { tipo: "espera"; motivo: "confirmacion" | "disputa" | "mesa" })

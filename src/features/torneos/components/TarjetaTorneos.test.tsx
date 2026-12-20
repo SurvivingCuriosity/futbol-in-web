@@ -26,6 +26,13 @@ describe("TarjetaTorneos", () => {
     expect(enlace).not.toHaveTextContent(/en juego|en curso/i);
   });
 
+  it("si ya le han eliminado, la tarjeta lo dice; si sigue en pie, no", () => {
+    const { rerender } = render(<TarjetaTorneos torneos={[{ ...torneo("t2", "Torneo del Bar Pepe", "en_curso"), eliminado: true }]} />);
+    expect(screen.getByText("Estás eliminado")).toBeInTheDocument();
+    rerender(<TarjetaTorneos torneos={[torneo("t2", "Torneo del Bar Pepe", "en_curso")]} />);
+    expect(screen.queryByText("Estás eliminado")).not.toBeInTheDocument();
+  });
+
   it("si el torneo tiene cartel, la tarjeta lo enseña en vez del trofeo", () => {
     const { container } = render(<TarjetaTorneos torneos={[{ ...torneo("t2", "Con cartel", "en_curso"), cartelUrl: "https://fotos/cartel.jpg" }, torneo("t3", "Sin cartel", "en_curso")]} />);
     expect(container.querySelectorAll("img")).toHaveLength(2);

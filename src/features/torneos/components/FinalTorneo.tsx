@@ -47,9 +47,9 @@ export function MiResultado({ torneo }: { torneo: TorneoDTO }) {
   const texto = mia.estado === "retirada" || puesto ? null : t(torneo.estado === "finalizado" ? "eliminadosFin" : "eliminadosTexto");
 
   return (
-    <div className={cn("shrink-0 rounded-2xl border p-4", puesto === 1 ? "border-accent bg-accent/15" : "border-neutral-800 bg-neutral-900/50")}>
-      <p className="flex items-center gap-2 text-lg font-bold">
-        {puesto === 1 && <Trophy aria-hidden="true" className="size-6 text-accent" />}
+    <div className={cn("shrink-0 rounded-2xl border p-4", puesto === 1 ? "border-2 border-yellow-400 bg-yellow-950/30" : "border-neutral-800 bg-neutral-900/50")}>
+      <p className={cn("flex items-center gap-2 text-lg font-bold", puesto === 1 && "text-xl text-yellow-400")}>
+        {puesto === 1 && <Trophy aria-hidden="true" className="size-6" />}
         {titulo}
       </p>
       {texto && <p className="mt-1 text-sm text-neutral-300">{texto}</p>}

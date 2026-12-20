@@ -47,6 +47,7 @@ export function TarjetaTorneos({ torneos }: { torneos: TorneoResumen[] }) {
                   <span className={`relative min-w-0 flex-1 ${x.cartelUrl ? "py-4" : ""}`}>
                     <span className="block truncate text-lg font-bold text-white">{x.nombre}</span>
                     {sitio && <span className="block truncate text-sm text-neutral-400">{sitio}</span>}
+                    {x.eliminado && <span className="mt-1.5 inline-block rounded-full bg-red-500/15 px-2.5 py-0.5 text-xs font-semibold text-red-300">{t("eliminado")}</span>}
                   </span>
                   <ChevronRight aria-hidden="true" className="relative size-5 shrink-0 text-accent" />
                 </Link>
