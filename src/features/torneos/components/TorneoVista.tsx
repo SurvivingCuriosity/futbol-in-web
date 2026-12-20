@@ -9,6 +9,7 @@ import { AjustesTorneo } from "../gestion/AjustesTorneo";
 import { MesaControl } from "../gestion/MesaControl";
 import { useAccion } from "../gestion/useAccion";
 import { DialogoConfirmar } from "./DialogoConfirmar";
+import { colorDeEstado, EstadoLed } from "./EstadoLed";
 import { MiResultado, Podio } from "./FinalTorneo";
 import { QrCode, UserMinus } from "lucide-react";
 import { PanelOrganizacion } from "../gestion/PanelOrganizacion";
@@ -23,7 +24,7 @@ import { Cuadro } from "./Cuadro";
 import { CuadroRondas } from "./CuadroRondas";
 import { TarjetaPartido } from "./TarjetaPartido";
 
-type Pestana = "control" | "cuadro" | "grupos" | "partidos" | "parejas" | "ajustes" | "historial";
+type Pestana = "inicio" | "control" | "cuadro" | "grupos" | "partidos" | "parejas" | "ajustes" | "historial";
 /** auto = por rondas en el móvil y cuadro completo en pantallas anchas */
 type VistaCuadro = "auto" | "rondas" | "completo";
 const CUADROS = ["ganadores", "perdedores", "final"] as const;
@@ -77,13 +78,14 @@ export function TorneoVista({ torneo, onPartido, partidoInicial, plazaInicial, a
   // Con los grupos en juego, lo que interesa al entrar es la clasificación
   // Quien lleva el torneo entra directo a las mesas mientras se juega
   const controla = torneo.estado === "en_curso" && ["creador", "organizador", "arbitro"].includes(torneo.miRol ?? "");
-  const actual = pestana ?? (controla ? "control" : categoria?.fase === "grupos" ? "grupos" : "cuadro");
+  // Los demás entran por Inicio: ahí está qué torneo es y lo que les toca hacer
+  const actual = pestana ?? (controla ? "control" : "inicio");
   const { hacer, ocupado, fallo } = useAccion(torneo.id, t("gestion.errorGenerico"));
   const [porRetirar, setPorRetirar] = useState<ParejaDTO | null>(null);
   // El id y no la pareja: al vincular una cuenta el torneo se vuelve a pedir y el diálogo debe ver lo nuevo
   const [cuentasDe, setCuentasDe] = useState<string | null>(null);
   const parejaCuentas = cuentasDe ? parejas.get(cuentasDe) : undefined;
-  const pestanas: Pestana[] = [...(controla ? (["control"] as const) : []), "cuadro", ...(hayGrupos ? (["grupos"] as const) : []), "partidos", "parejas", ...(organiza ? (["ajustes", "historial"] as const) : [])];
+  const pestanas: Pestana[] = ["inicio", ...(controla ? (["control"] as const) : []), "cuadro", ...(hayGrupos ? (["grupos"] as const) : []), "partidos", "parejas", ...(organiza ? (["ajustes", "historial"] as const) : [])];
 
   const estado =
     torneo.estado === "inscripcion"
@@ -112,6 +114,7 @@ export function TorneoVista({ torneo, onPartido, partidoInicial, plazaInicial, a
   );
   const props = { partidos: esDoble ? delCuadro.filter((p) => p.cuadro === cuadroVisto) : delCuadro, parejas, miParejaId: torneo.miParejaId, onPartido: abrir };
 
+  const led = <EstadoLed color={colorDeEstado(estado)}>{t(`estado.${estado}`)}</EstadoLed>;
   const cabecera = (
       <header className="flow-root shrink-0">
         {torneo.cartelUrl && (
@@ -120,17 +123,15 @@ export function TorneoVista({ torneo, onPartido, partidoInicial, plazaInicial, a
             <img src={torneo.cartelUrl} alt={t("cartelDe", { nombre: torneo.nombre })} className="h-24 w-[4.5rem] rounded-lg object-cover md:h-32 md:w-24" />
           </a>
         )}
-        <div className="flex flex-wrap items-center gap-3">
-          <h1 className="text-2xl font-black text-primary md:text-3xl">{torneo.nombre}</h1>
-          <span
-            className={cn(
-              "rounded-full px-3 py-1 text-xs font-semibold",
-              estado === "en_curso" ? "bg-primary text-neutral-950" : "bg-neutral-800 text-neutral-200"
-            )}
-          >
-            {t(`estado.${estado}`)}
-          </span>
-        </div>
+        {/* Con pestañas el título de la página es la barra de arriba; sin ellas (torneo restringido), este */}
+        {torneo.restringido ? (
+          <div className="flex flex-wrap items-center gap-3">
+            <h1 className="text-2xl font-black text-primary md:text-3xl">{torneo.nombre}</h1>
+            {led}
+          </div>
+        ) : (
+          <p className="text-2xl font-black text-primary md:text-3xl">{torneo.nombre}</p>
+        )}
         {torneo.estado === "cancelado" && <p role="status" className="mt-1 text-sm text-red-400">{t("canceladoAviso")}</p>}
         <p className="mt-1 text-sm text-neutral-400">
           {fecha}
@@ -155,18 +156,13 @@ export function TorneoVista({ torneo, onPartido, partidoInicial, plazaInicial, a
 
   return (
     <div className="mx-auto flex min-h-full w-full max-w-6xl flex-col gap-4 p-3 md:p-6">
-      {cabecera}
-
-      <Inscripcion torneo={torneo} acceso={acceso} />
-      <ReclamarPlaza torneo={torneo} codigoInicial={plazaInicial} />
-      {organiza && categoria?.fase === "inscripcion" && <PanelOrganizacion torneo={torneo} />}
-      {organiza && gruposJugados && <AbrirCuadro torneoId={torneo.id} />}
+      {/* Lo justo para saber dónde se está: el resto de la presentación vive en la pestaña Inicio */}
+      <div className="flex shrink-0 items-center justify-between gap-3">
+        <h1 className="min-w-0 truncate text-lg font-extrabold text-primary">{torneo.nombre}</h1>
+        {led}
+      </div>
       {/* key: cada partido abre con su propio marcador */}
       {abierto && <DialogoPartido key={abierto.id} torneo={torneo} partido={abierto} onCerrar={() => setAbiertoId(null)} />}
-
-      <TarjetasPaso avisos={torneo.misAvisos ?? []} onResultado={(id) => abrir(torneo.partidos.find((p) => p.id === id)!)} />
-      <MiResultado torneo={torneo} />
-      <Podio torneo={torneo} />
 
       <div role="tablist" className="flex shrink-0 gap-1 overflow-x-auto border-b border-neutral-800">
         {pestanas.map((p) => (
@@ -187,6 +183,19 @@ export function TorneoVista({ torneo, onPartido, partidoInicial, plazaInicial, a
           </button>
         ))}
       </div>
+
+      {actual === "inicio" && (
+        <div className="flex flex-col gap-4">
+          {cabecera}
+          <TarjetasPaso avisos={torneo.misAvisos ?? []} onResultado={(id) => abrir(torneo.partidos.find((p) => p.id === id)!)} />
+          <MiResultado torneo={torneo} />
+          <Podio torneo={torneo} />
+          <Inscripcion torneo={torneo} acceso={acceso} />
+          <ReclamarPlaza torneo={torneo} codigoInicial={plazaInicial} />
+          {organiza && categoria?.fase === "inscripcion" && <PanelOrganizacion torneo={torneo} />}
+          {organiza && gruposJugados && <AbrirCuadro torneoId={torneo.id} />}
+        </div>
+      )}
 
       {actual === "cuadro" &&
         (delCuadro.length === 0 ? (

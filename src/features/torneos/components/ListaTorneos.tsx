@@ -1,5 +1,6 @@
 "use client";
 
+import { colorDeEstado, EstadoLed } from "./EstadoLed";
 import { Link } from "@/src/i18n/navigation";
 import { ChevronRight } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
@@ -73,15 +74,7 @@ export function ListaTorneos({ torneos, base = "/torneo", terminados = false }: 
                   .join(" · ")}
               </p>
               {/* Debajo del nombre: al lado le quitaba sitio y el nombre se cortaba */}
-              <span
-                className={
-                  estadoDe(x) === "en_curso"
-                    ? "mt-1.5 inline-block rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground"
-                    : "mt-1.5 inline-block rounded-full bg-neutral-800 px-3 py-1 text-xs font-semibold text-neutral-200"
-                }
-              >
-                {t(`estado.${estadoDe(x)}`)}
-              </span>
+              <EstadoLed color={colorDeEstado(estadoDe(x))} className="mt-1.5">{t(`estado.${estadoDe(x)}`)}</EstadoLed>
             </div>
             <ChevronRight aria-hidden="true" className="relative h-5 w-5 shrink-0 text-muted-foreground" />
           </Link>

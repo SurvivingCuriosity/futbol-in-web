@@ -45,6 +45,23 @@ const torneo = (extra: Partial<TorneoDTO> = {}): TorneoDTO => ({
 
 /** La vista por rondas y el cuadro completo se pintan a la vez (el CSS enseña una): se mira la primera */
 const rondas = () => within(screen.getAllByRole("tablist")[1]);
+/** Se entra por Inicio (o por Mesas quien lleva el torneo): a lo demás se va por su pestaña */
+const irA = (nombre: string) => userEvent.click(screen.getByRole("tab", { name: nombre }));
+
+describe("TorneoVista: pestaña Inicio", () => {
+  it("quien no lleva el torneo entra por Inicio, con la presentación y el estado como piloto en la barra", () => {
+    render(<TorneoVista torneo={torneo()} />);
+    expect(screen.getByRole("tab", { name: "Inicio" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("heading", { level: 1, name: "Torneo del Bar Pepe" })).toBeInTheDocument();
+    expect(screen.getByText("En juego")).toBeInTheDocument();
+  });
+
+  it("en las demás pestañas solo queda la barra con el nombre: el contenido sube arriba", async () => {
+    render(<TorneoVista torneo={torneo()} />);
+    await irA("Cuadro");
+    expect(screen.getAllByText("Torneo del Bar Pepe")).toHaveLength(1);
+  });
+});
 
 describe("TorneoVista: organización", () => {
   const enInscripcion = (extra: Partial<TorneoDTO> = {}) => {
@@ -203,6 +220,7 @@ describe("TorneoVista: organización", () => {
 
     it("con cartel, cualquiera lo ve en la cabecera y quien organiza puede cambiarlo", async () => {
       render(<TorneoVista torneo={torneo({ miRol: "creador", cartelUrl: "https://cdn.test/cartel.png" })} />);
+      await irA("Inicio");
       expect(screen.getByRole("img", { name: "Cartel de Torneo del Bar Pepe" })).toHaveAttribute("src", "https://cdn.test/cartel.png");
       await userEvent.click(screen.getByRole("tab", { name: "Ajustes" }));
       expect(screen.getByLabelText("Cambiar cartel")).toBeInTheDocument();
@@ -232,7 +250,8 @@ describe("TorneoVista: partidos", () => {
     // "Mesa 2" sale también en la lista de partidos: se mira dentro de la tarjeta
     const tarjeta = within(screen.getByText("Te toca jugar contra Tiki Taka").closest("li")!);
     expect(tarjeta.getByText("Mesa 2")).toBeInTheDocument();
-    expect(screen.getAllByText("Torneo del Bar Pepe")).toHaveLength(1);
+    // El nombre sale en la barra de arriba y en la presentación de Inicio, no otra vez en la tarjeta
+    expect(tarjeta.queryByText("Torneo del Bar Pepe")).not.toBeInTheDocument();
   });
 
   it("si se llega con un partido señalado, lo abre directamente", () => {
@@ -266,6 +285,7 @@ describe("TorneoVista: partidos", () => {
     const fetchMock = vi.fn(async () => new Response(JSON.stringify({ data: {} })));
     vi.stubGlobal("fetch", fetchMock);
     render(<TorneoVista torneo={gruposJugados({ miRol: "creador" })} />);
+    await irA("Inicio");
     await userEvent.click(screen.getByRole("button", { name: "Abrir el cuadro" }));
     const [url, opciones] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toMatch(/\/torneos\/t1\/cuadro$/);
@@ -297,6 +317,7 @@ describe("TorneoVista", () => {
 
   it("por rondas abre la ronda que se está jugando y deja cambiar a la final", async () => {
     render(<TorneoVista torneo={torneo()} />);
+    await irA("Cuadro");
     expect(rondas().getByRole("tab", { name: "Semifinales" })).toHaveAttribute("aria-selected", "true");
 
     await userEvent.click(rondas().getByRole("tab", { name: "Final" }));
@@ -304,10 +325,11 @@ describe("TorneoVista", () => {
     expect(rondas().getByRole("tab", { name: "Final" })).toHaveAttribute("aria-selected", "true");
   });
 
-  it("antes del sorteo explica que aún no hay cuadro", () => {
+  it("antes del sorteo explica que aún no hay cuadro", async () => {
     const sinSorteo = torneo({ estado: "inscripcion", inscripcionAbierta: true, partidos: [] });
     render(<TorneoVista torneo={sinSorteo} />);
     expect(screen.getByText("Inscripción abierta")).toBeInTheDocument();
+    await irA("Cuadro");
     expect(screen.getByText(/aparecerá aquí cuando se haga el sorteo/)).toBeInTheDocument();
   });
 
@@ -320,6 +342,7 @@ describe("TorneoVista", () => {
   it("al tocar un partido avisa de cuál es", async () => {
     const onPartido = vi.fn();
     render(<TorneoVista torneo={torneo()} onPartido={onPartido} />);
+    await irA("Cuadro");
     await userEvent.click(screen.getAllByRole("button", { name: /Tiki Taka/ })[0]);
     expect(onPartido).toHaveBeenCalledWith(expect.objectContaining({ clave: "c-r1-1" }));
   });
@@ -394,8 +417,9 @@ describe("TorneoVista: doble eliminación", () => {
     expect(screen.queryByRole("group", { name: "Qué cuadro ver" })).not.toBeInTheDocument();
   });
 
-  it("se entra por el cuadro de ganadores, con sus rondas numeradas", () => {
+  it("el cuadro abre por el de ganadores, con sus rondas numeradas", async () => {
     render(<TorneoVista torneo={doble()} />);
+    await irA("Cuadro");
     expect(cuadros().getByRole("button", { name: "Ganadores" })).toHaveAttribute("aria-pressed", "true");
     expect(rondas().getAllByRole("tab").map((x) => x.textContent)).toEqual(["Ronda 1", "Ronda 2"]);
     expect(screen.getAllByText("Tiki Taka").length).toBeGreaterThan(0);
@@ -403,6 +427,7 @@ describe("TorneoVista: doble eliminación", () => {
 
   it("el cuadro de perdedores enseña solo sus partidos", async () => {
     render(<TorneoVista torneo={doble()} />);
+    await irA("Cuadro");
     await userEvent.click(cuadros().getByRole("button", { name: "Perdedores" }));
     expect(screen.getAllByText("Doble Pared").length).toBeGreaterThan(0);
     expect(screen.queryByText("Tiki Taka")).not.toBeInTheDocument();
@@ -410,6 +435,7 @@ describe("TorneoVista: doble eliminación", () => {
 
   it("la final tiene su propia vista", async () => {
     render(<TorneoVista torneo={doble()} />);
+    await irA("Cuadro");
     await userEvent.click(cuadros().getByRole("button", { name: "Final" }));
     expect(rondas().getAllByRole("tab").map((x) => x.textContent)).toEqual(["Final"]);
   });

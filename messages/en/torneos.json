@@ -31,7 +31,8 @@
     "parejas": "Teams",
     "ajustes": "Settings",
     "control": "Tables",
-    "historial": "History"
+    "historial": "History",
+    "inicio": "Overview"
   },
   "cuadro": {
     "porRondas": "By round",
