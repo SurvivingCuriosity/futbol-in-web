@@ -29,7 +29,11 @@
     "cambiarFoto": "Change photo",
     "ponerFoto": "Add photo",
     "fotoFallida": "The team is created, but the photo was not uploaded. Pick it again, or close and add it later when editing.",
-    "subiendo": "Uploading…"
+    "subiendo": "Uploading…",
+    "sinCuenta": "My partner has no account",
+    "nombreCompanero": "Your partner's name",
+    "sinCuentaAyuda": "You can sign up for tournaments right away. You can only have one team like this at a time.",
+    "crearAyudaSinCuenta": "Once your partner has an account, send them the link from My teams and they take their place."
   },
   "colores": {
     "#E5484D": "Red",
@@ -62,7 +66,8 @@
     "noVale": "This invitation is no longer valid.",
     "noValeTexto": "It may have been used already, or the team may have been deleted.",
     "irAEquipos": "Go to my teams",
-    "cargando": "Loading invitation…"
+    "cargando": "Loading invitation…",
+    "textoPlaza": "You will take the place of \"{nombre}\". The tournaments the team has played will count for you too."
   },
   "resumen": {
     "titulo": "My teams",
@@ -83,5 +88,8 @@
   "invitarBuscar": "Find them by username",
   "invitarA": "Invite {nombre}",
   "oQr": "Or show them this QR code",
-  "torneosDe": "{nombre}'s tournaments"
+  "torneosDe": "{nombre}'s tournaments",
+  "conSinCuenta": "With {nombre}, who has no account yet",
+  "plazaTitulo": "Link for {nombre}",
+  "plazaTexto": "Once {nombre} has an account, they open this link or scan the QR. They take their place in the team and in the tournaments you have played. It works only once."
 }

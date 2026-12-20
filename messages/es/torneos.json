@@ -1,7 +1,12 @@
 {
   "errorCargar": "No hemos podido cargar el torneo.",
   "noEncontrado": "Este torneo no existe o es privado.",
-  "invitacion": { "titulo": "¿Te apuntas a un torneo?", "texto": "Busca uno cerca de ti o monta el tuyo en tu bar.", "buscar": "Buscar torneos en tu zona", "crear": "Crear torneo" },
+  "invitacion": {
+    "titulo": "¿Te apuntas a un torneo?",
+    "texto": "Busca uno cerca de ti o monta el tuyo en tu bar.",
+    "buscar": "Buscar torneos en tu zona",
+    "crear": "Crear torneo"
+  },
   "enCursoTitulo": "Torneos en curso",
   "canceladoAviso": "Este torneo se ha cancelado: quien lo organizaba ya no tiene cuenta.",
   "estado": {
@@ -678,5 +683,10 @@
     "codigo_regenerado": "{actor} generó otro QR para apuntarse",
     "inscripcion_formas": "{actor} cambió cómo se apunta la gente"
   },
-  "privadoAviso": "Este torneo es privado: solo lo ven sus participantes."
+  "privadoAviso": "Este torneo es privado: solo lo ven sus participantes.",
+  "yaInscrito": {
+    "titulo": "Jugador ya inscrito",
+    "ayuda": "Nadie puede jugar el mismo torneo en dos parejas.",
+    "entendido": "Entendido"
+  }
 }

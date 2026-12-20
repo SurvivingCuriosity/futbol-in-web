@@ -4,7 +4,7 @@ import { CLASE_DIALOGO, DialogoConfirmar } from "@/src/features/torneos/componen
 import { TrayectoriaTorneos } from "@/src/features/torneos/components/TrayectoriaTorneos";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/src/shared/components/ui/dialog";
 import { useCambios } from "@/src/features/torneos/gestion/useAccion";
-import { Pencil, Plus, Trash2, Trophy } from "lucide-react";
+import { Pencil, Plus, QrCode, Trash2, Trophy } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { AvatarEquipo } from "./AvatarEquipo";
@@ -40,7 +40,8 @@ export function MisEquipos({ equipos }: { equipos: EquipoDTO[] }) {
   const estado = (e: EquipoDTO) => {
     const otro = companero(e);
     if (!otro) return t("sinCompanero");
-    return e.estado === "activo" ? t("con", { nombre: otro.nombre }) : t("esperando", { nombre: otro.nombre });
+    if (e.estado !== "activo") return t("esperando", { nombre: otro.nombre });
+    return t(otro.userId ? "con" : "conSinCuenta", { nombre: otro.nombre });
   };
 
   return (
@@ -74,6 +75,12 @@ export function MisEquipos({ equipos }: { equipos: EquipoDTO[] }) {
               </span>
               {e.estado === "activo" ? (
                 <span className="flex">
+                  {/* El compañero aún no tiene cuenta: el enlace para que ocupe su plaza cuando la tenga */}
+                  {e.tokenUnion && (
+                    <button type="button" className={icono} aria-label={t("plazaTitulo", { nombre: companero(e).nombre })} onClick={() => setAbierto({ tipo: "invitar", equipo: e })}>
+                      <QrCode aria-hidden="true" className="size-5" />
+                    </button>
+                  )}
                   <button type="button" className={icono} aria-label={t("torneosDe", { nombre: e.nombre })} onClick={() => setAbierto({ tipo: "torneos", equipo: e })}>
                     <Trophy aria-hidden="true" className="size-5" />
                   </button>

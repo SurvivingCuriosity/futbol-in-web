@@ -29,7 +29,11 @@
     "cambiarFoto": "Cambiar foto",
     "ponerFoto": "Añadir foto",
     "fotoFallida": "El equipo está creado, pero la foto no se ha subido. Elígela otra vez o ciérralo y súbela después al editarlo.",
-    "subiendo": "Subiendo…"
+    "subiendo": "Subiendo…",
+    "sinCuenta": "Mi compañero no tiene cuenta",
+    "nombreCompanero": "Nombre de tu compañero",
+    "sinCuentaAyuda": "Podréis apuntaros a torneos desde ya. Solo puedes tener un equipo así a la vez.",
+    "crearAyudaSinCuenta": "Cuando tu compañero tenga cuenta, pásale el enlace desde Mis equipos y ocupará su plaza."
   },
   "colores": {
     "#E5484D": "Rojo",
@@ -62,7 +66,8 @@
     "noVale": "Esta invitación ya no vale.",
     "noValeTexto": "Puede que ya se haya usado o que el equipo se haya borrado.",
     "irAEquipos": "Ir a mis equipos",
-    "cargando": "Cargando invitación…"
+    "cargando": "Cargando invitación…",
+    "textoPlaza": "Vas a ocupar la plaza de «{nombre}». Los torneos que haya jugado el equipo pasan a contar también para ti."
   },
   "resumen": {
     "titulo": "Mis equipos",
@@ -83,5 +88,8 @@
   "invitarBuscar": "Búscale por su nombre de usuario",
   "invitarA": "Invitar a {nombre}",
   "oQr": "O enséñale este QR",
-  "torneosDe": "Torneos de {nombre}"
+  "torneosDe": "Torneos de {nombre}",
+  "conSinCuenta": "Con {nombre}, que aún no tiene cuenta",
+  "plazaTitulo": "Enlace para {nombre}",
+  "plazaTexto": "Cuando {nombre} tenga cuenta, que abra este enlace o escanee el QR. Ocupará su plaza en el equipo y en los torneos que hayáis jugado. Vale una sola vez."
 }

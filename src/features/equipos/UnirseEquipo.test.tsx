@@ -4,7 +4,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { UnirseEquipo } from "./UnirseEquipo";
 
-const INVITACION = { nombre: "Los Zurdos", color: "#E5484D", fotoUrl: null, creador: { nombre: "ana", imagen: null } };
+const INVITACION = { nombre: "Los Zurdos", color: "#E5484D", fotoUrl: null, creador: { nombre: "ana", imagen: null }, plaza: null as string | null };
 const fetchMock = vi.fn();
 const responder = (cuerpo: unknown, status = 200) => new Response(JSON.stringify(cuerpo), { status });
 
@@ -22,6 +22,12 @@ describe("UnirseEquipo", () => {
     expect(await screen.findByRole("heading", { name: "ana te invita a Los Zurdos" })).toBeInTheDocument();
     expect(String(fetchMock.mock.calls[0][0])).toMatch(/\/equipos\/invitacion\/codigo-de-union$/);
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+
+  it("si es la plaza de un compañero sin cuenta, dice de quién es y que sus torneos pasan a contar", async () => {
+    fetchMock.mockImplementation(async () => responder({ data: { ...INVITACION, plaza: "Pablo el del bar" } }));
+    pintar();
+    expect(await screen.findByText(/Vas a ocupar la plaza de «Pablo el del bar»/)).toBeInTheDocument();
   });
 
   it("al unirse manda el código y lleva a mis equipos", async () => {

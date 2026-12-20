@@ -34,7 +34,7 @@ export function UnirseEquipo({ codigo }: { codigo: string }) {
     <div className="mx-auto flex max-w-md flex-col items-center gap-3 p-8 text-center">
       <AvatarEquipo nombre={invitacion.nombre} color={invitacion.color} fotoUrl={invitacion.fotoUrl} className="size-24 text-4xl" />
       <h1 className="text-xl font-bold">{t("titulo", { creador: invitacion.creador.nombre, equipo: invitacion.nombre })}</h1>
-      <p className="text-sm text-neutral-400">{t("texto")}</p>
+      <p className="text-sm text-neutral-400">{invitacion.plaza ? t("textoPlaza", { nombre: invitacion.plaza }) : t("texto")}</p>
       {fallo && <p role="alert" className="text-sm text-red-400">{fallo}</p>}
       <button
         type="button"

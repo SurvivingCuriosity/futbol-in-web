@@ -1,5 +1,6 @@
 "use client";
 
+import { DialogoYaInscrito, YA_INSCRITO } from "../components/DialogoYaInscrito";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/src/shared/components/ui/dialog";
 import { cn } from "@/src/shared/utils/cn";
 import { ArrowDown, ArrowUp, Plus, Star, Trash2, X } from "lucide-react";
@@ -33,7 +34,10 @@ type EquipoHallado = { id: string; nombre: string; color: string; fotoUrl: strin
  */
 export function PanelOrganizacion({ torneo }: { torneo: TorneoDTO }) {
   const t = useTranslations("torneos.gestion");
-  const { hacer, ocupado, fallo } = useAccion(torneo.id, t("errorGenerico"));
+  const { hacer, ocupado, fallo: motivo, codigo: rechazo, limpiarFallo } = useAccion(torneo.id, t("errorGenerico"));
+  // Que alguien ya esté inscrito se avisa en un diálogo propio, no como un error del formulario
+  const repetido = rechazo === YA_INSCRITO;
+  const fallo = repetido ? null : motivo;
   const [categoria] = torneo.categorias;
   const [empezando, setEmpezando] = useState(false);
   const [anadiendo, setAnadiendo] = useState(false);
@@ -256,6 +260,8 @@ export function PanelOrganizacion({ torneo }: { torneo: TorneoDTO }) {
               </button>
             </div>
           </form>
+          {/* Dentro del diálogo de añadir: así cerrarlo no cierra también el de debajo */}
+          {repetido && motivo && <DialogoYaInscrito texto={motivo} onCerrar={limpiarFallo} />}
         </DialogContent>
       </Dialog>
 

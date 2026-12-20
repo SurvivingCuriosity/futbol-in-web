@@ -109,6 +109,25 @@ describe("Inscripcion", () => {
       expect(d.getByLabelText("Contraseña del torneo")).toHaveValue("mal");
     });
 
+    it("si un jugador del equipo ya juega el torneo, lo avisa en un diálogo con su nombre", async () => {
+      equipos = [equipo("e1", "Los Zurdos")];
+      respuestaCambio = () => new Response(JSON.stringify({ message: "pablo ya está inscrito en este torneo", error: { code: "JUGADOR_YA_INSCRITO" } }), { status: 409 });
+      pintar(torneo());
+      const d = await abrir();
+      await d.findByRole("radio", { name: /Los Zurdos/ });
+      await userEvent.type(d.getByLabelText("Contraseña del torneo"), "futbolin");
+      await userEvent.click(d.getByRole("button", { name: "Apuntarme" }));
+
+      const aviso = within(await screen.findByRole("dialog", { name: "Jugador ya inscrito" }));
+      expect(aviso.getByText("pablo ya está inscrito en este torneo")).toBeInTheDocument();
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+
+      // Al cerrarlo se vuelve al diálogo de apuntarse, para elegir otro equipo
+      await userEvent.click(aviso.getByRole("button", { name: "Entendido" }));
+      expect(screen.queryByRole("dialog", { name: "Jugador ya inscrito" })).not.toBeInTheDocument();
+      expect(screen.getByRole("dialog", { name: "Apuntarte al torneo" })).toBeInTheDocument();
+    });
+
     it("sin ningún equipo activo explica que hace falta uno y lleva a crearlo", async () => {
       equipos = [equipo("e3", "Sin confirmar", "pendiente")];
       pintar(torneo());

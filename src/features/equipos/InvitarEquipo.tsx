@@ -21,6 +21,8 @@ export function InvitarEquipo({ equipo, onCerrar }: { equipo: EquipoDTO; onCerra
   const [elegido, setElegido] = useState<Jugador | null>(null);
   const { hacer, ocupado, fallo } = useCambios("/equipos", [["equipos"]], t("errorGenerico"));
   const enlace = enlaceUnion(equipo.tokenUnion ?? "");
+  // El equipo ya juega con un compañero sin cuenta: el enlace es para que él ocupe su plaza cuando la tenga
+  const plaza = equipo.estado === "activo" ? equipo.jugadores[1]?.nombre : undefined;
 
   const copiar = async () => {
     await navigator.clipboard?.writeText(enlace);
@@ -31,10 +33,10 @@ export function InvitarEquipo({ equipo, onCerrar }: { equipo: EquipoDTO; onCerra
     <Dialog open onOpenChange={(abierto) => !abierto && onCerrar()}>
       <DialogContent showCloseButton={false} className={cn(CLASE_DIALOGO, "sm:max-w-md")}>
         <DialogHeader>
-          <DialogTitle>{t("invitarTitulo")}</DialogTitle>
-          <DialogDescription>{t("invitarTexto")}</DialogDescription>
+          <DialogTitle>{plaza ? t("plazaTitulo", { nombre: plaza }) : t("invitarTitulo")}</DialogTitle>
+          <DialogDescription>{plaza ? t("plazaTexto", { nombre: plaza }) : t("invitarTexto")}</DialogDescription>
         </DialogHeader>
-        <BuscadorJugador etiqueta={t("invitarBuscar")} elegido={elegido} onElegir={setElegido} />
+        {!plaza && <BuscadorJugador etiqueta={t("invitarBuscar")} elegido={elegido} onElegir={setElegido} />}
         {fallo && <p role="alert" className="text-sm text-red-400">{fallo}</p>}
         {elegido && (
           <button
@@ -47,7 +49,7 @@ export function InvitarEquipo({ equipo, onCerrar }: { equipo: EquipoDTO; onCerra
           </button>
         )}
 
-        <p className="flex items-center gap-3 text-sm text-neutral-400 before:h-px before:flex-1 before:bg-neutral-800 after:h-px after:flex-1 after:bg-neutral-800">{t("oQr")}</p>
+        {!plaza && <p className="flex items-center gap-3 text-sm text-neutral-400 before:h-px before:flex-1 before:bg-neutral-800 after:h-px after:flex-1 after:bg-neutral-800">{t("oQr")}</p>}
         {/* Fondo blanco con margen: sin él los lectores de QR fallan sobre el tema oscuro */}
         <div className="mx-auto rounded-2xl bg-white p-4">
           <QRCodeSVG value={enlace} size={176} role="img" aria-label={t("qrAlt", { nombre: equipo.nombre })} />

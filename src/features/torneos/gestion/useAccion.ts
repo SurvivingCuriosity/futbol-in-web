@@ -2,7 +2,7 @@ import { useAuth } from "@/src/features/auth/context/AuthContext";
 import { queryClient } from "@/src/shared/client/queryClient";
 import { QueryKey } from "@tanstack/react-query";
 import { useState } from "react";
-import { pedir } from "../hooks/useTorneo";
+import { ErrorApi, pedir } from "../hooks/useTorneo";
 
 type Peticion = { method: string; body?: unknown };
 
@@ -17,24 +17,37 @@ export function useCambios(base: string, claves: QueryKey[], errorGenerico: stri
   const { token } = useAuth();
   const [ocupado, setOcupado] = useState(false);
   const [fallo, setFallo] = useState<string | null>(null);
+  /** Código del rechazo de la API, para quien lo trata de forma distinta a enseñar el texto */
+  const [codigo, setCodigo] = useState<string | undefined>();
 
   /** @returns si salió bien, para que quien llama limpie su formulario o cierre su paso */
   const hacer = async (ruta: string, peticion: Peticion) => {
     setOcupado(true);
     setFallo(null);
+    setCodigo(undefined);
     try {
       await pedir(`${base}${ruta}`, { token, ...peticion });
       await Promise.all(claves.map((queryKey) => queryClient.invalidateQueries({ queryKey })));
       return true;
     } catch (err) {
       setFallo(err instanceof Error && err.message !== "Error" ? err.message : errorGenerico);
+      setCodigo(err instanceof ErrorApi ? err.code : undefined);
       return false;
     } finally {
       setOcupado(false);
     }
   };
 
-  return { hacer, ocupado, fallo, limpiarFallo: () => setFallo(null) };
+  return {
+    hacer,
+    ocupado,
+    fallo,
+    codigo,
+    limpiarFallo: () => {
+      setFallo(null);
+      setCodigo(undefined);
+    },
+  };
 }
 
 /** Cambios de quien organiza sobre un torneo */

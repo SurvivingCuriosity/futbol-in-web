@@ -8,6 +8,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { CLASE_DIALOGO } from "../components/DialogoConfirmar";
+import { DialogoYaInscrito, YA_INSCRITO } from "../components/DialogoYaInscrito";
 import { useAccion } from "../gestion/useAccion";
 
 const secundario = "flex h-12 flex-1 cursor-pointer items-center justify-center rounded-xl border border-neutral-700 font-semibold hover:bg-neutral-900";
@@ -30,7 +31,10 @@ export function DialogoApuntarse({ torneoId, password: pidePassword, pide, codig
   const t = useTranslations("torneos.inscripcion");
   const { token, user } = useAuth();
   const { data, isLoading } = useMisEquipos(token);
-  const { hacer, ocupado, fallo } = useAccion(torneoId, t("errorGenerico"));
+  const { hacer, ocupado, fallo: motivo, codigo: rechazo, limpiarFallo } = useAccion(torneoId, t("errorGenerico"));
+  // Que alguien ya esté inscrito se avisa en un diálogo propio, no como un error del formulario
+  const repetido = rechazo === YA_INSCRITO;
+  const fallo = repetido ? null : motivo;
   // Solo juegan los equipos en los que el compañero ya ha aceptado
   const equipos = (data ?? []).filter((e) => e.estado === "activo");
   const [elegido, setElegido] = useState<string | null>(null);
@@ -120,6 +124,7 @@ export function DialogoApuntarse({ torneoId, password: pidePassword, pide, codig
             </div>
           </form>
         )}
+        {repetido && motivo && <DialogoYaInscrito texto={motivo} onCerrar={limpiarFallo} />}
       </DialogContent>
     </Dialog>
   );

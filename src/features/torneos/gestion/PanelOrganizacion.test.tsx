@@ -136,6 +136,26 @@ describe("PanelOrganizacion", () => {
       expect(screen.getByRole("heading", { name: "3 de 12 parejas apuntadas" })).toBeInTheDocument();
     });
 
+    it("si un jugador ya está inscrito, lo avisa en un diálogo con su nombre y no borra lo escrito", async () => {
+      fetchMock.mockImplementation(async (_url: string, o?: RequestInit) =>
+        o?.method === "POST"
+          ? new Response(JSON.stringify({ message: "ana ya está inscrito en este torneo", error: { code: "JUGADOR_YA_INSCRITO" } }), { status: 409 })
+          : new Response(JSON.stringify({ data: {} }))
+      );
+      pintar(<PanelOrganizacion torneo={torneo([])} />);
+      await clic("Añadir pareja");
+      await userEvent.type(screen.getByLabelText("Jugador 1"), "Ana");
+      await userEvent.type(screen.getByLabelText("Jugador 2"), "Luis");
+      await clic("Añadir");
+
+      const aviso = within(await screen.findByRole("dialog", { name: "Jugador ya inscrito" }));
+      expect(aviso.getByText("ana ya está inscrito en este torneo")).toBeInTheDocument();
+      expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+      await userEvent.click(aviso.getByRole("button", { name: "Entendido" }));
+      expect(screen.queryByRole("dialog", { name: "Jugador ya inscrito" })).not.toBeInTheDocument();
+      expect(screen.getByLabelText("Jugador 1")).toHaveValue("Ana");
+    });
+
     it("añade una pareja a mano y deja el formulario listo para la siguiente", async () => {
       pintar(<PanelOrganizacion torneo={torneo([])} />);
       await clic("Añadir pareja");

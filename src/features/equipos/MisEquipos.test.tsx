@@ -52,6 +52,25 @@ describe("MisEquipos", () => {
       expect(tarjeta("Tiki Taka").getByText("Con marta")).toBeInTheDocument();
     });
 
+    it("con un compañero sin cuenta lo dice y da el enlace para que ocupe su plaza, sin buscador de usuarios", async () => {
+      const escribir = vi.fn(async () => {});
+      vi.stubGlobal("navigator", { ...navigator, clipboard: { writeText: escribir } });
+      pintar(<MisEquipos equipos={[equipo({ tokenUnion: "codigo-de-union", jugadores: [jugador("ana"), { userId: null, nombre: "Pablo el del bar", imagen: null }] })]} />);
+      expect(tarjeta("Los Zurdos").getByText("Con Pablo el del bar, que aún no tiene cuenta")).toBeInTheDocument();
+
+      await userEvent.click(tarjeta("Los Zurdos").getByRole("button", { name: "Enlace para Pablo el del bar" }));
+      const d = within(screen.getByRole("dialog", { name: "Enlace para Pablo el del bar" }));
+      expect(d.getByRole("img", { name: "Código QR para unirse a Los Zurdos" })).toBeInTheDocument();
+      expect(d.queryByRole("combobox")).not.toBeInTheDocument();
+      await userEvent.click(d.getByRole("button", { name: "Copiar enlace" }));
+      expect(escribir).toHaveBeenCalledWith(expect.stringMatching(/\/app\/equipos\/unirse\?c=codigo-de-union$/));
+    });
+
+    it("un equipo activo con los dos con cuenta no ofrece ningún enlace", () => {
+      pintar(<MisEquipos equipos={[equipo()]} />);
+      expect(tarjeta("Los Zurdos").queryByRole("button", { name: /Enlace para/ })).not.toBeInTheDocument();
+    });
+
     it("un equipo con la invitación sin responder dice a quién espera", () => {
       pintar(<MisEquipos equipos={[equipo({ estado: "pendiente", tokenUnion: "codigo-de-union" })]} />);
       expect(tarjeta("Los Zurdos").getByText("Esperando a que pablo acepte")).toBeInTheDocument();
@@ -112,6 +131,22 @@ describe("MisEquipos", () => {
         cuerpo: { nombre: "Los Zurdos", color: "#3E63DD", companero: "pablo" },
       });
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    });
+
+    it("con un compañero sin cuenta manda solo su nombre", async () => {
+      pintar(<MisEquipos equipos={[]} />);
+      const d = await abrir();
+      await userEvent.type(d.getByLabelText("Nombre del equipo"), "Los Zurdos");
+      await userEvent.click(d.getByRole("switch", { name: "Mi compañero no tiene cuenta" }));
+      expect(d.queryByLabelText("Tu compañero")).not.toBeInTheDocument();
+
+      // Sin su nombre no se crea
+      await userEvent.click(d.getByRole("button", { name: "Crear equipo" }));
+      expect(cambios()).toHaveLength(0);
+
+      await userEvent.type(d.getByLabelText("Nombre de tu compañero"), "Pablo el del bar");
+      await userEvent.click(d.getByRole("button", { name: "Crear equipo" }));
+      expect(llamada().cuerpo).toEqual({ nombre: "Los Zurdos", color: "#E5484D", companeroSinCuenta: "Pablo el del bar" });
     });
 
     it("sin compañero no lo manda: se le invita después", async () => {

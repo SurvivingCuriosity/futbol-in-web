@@ -8,6 +8,7 @@ import { pedir } from "@/src/features/torneos/hooks/useTorneo";
 import { queryClient } from "@/src/shared/client/queryClient";
 import { RecortarFoto } from "@/src/shared/components/RecortarFoto/RecortarFoto";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/src/shared/components/ui/dialog";
+import { Switch } from "@/src/shared/components/ui/switch";
 import { Camera, Check } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { useState } from "react";
@@ -33,6 +34,8 @@ export function FormularioEquipo({ equipo, onCerrar }: Props) {
   const [nombre, setNombre] = useState(equipo?.nombre ?? "");
   const [color, setColor] = useState<string>(equipo?.color ?? COLORES_EQUIPO[0]);
   const [companero, setCompanero] = useState<Jugador | null>(null);
+  /** Compañero que aún no tiene cuenta: se apunta solo su nombre y el equipo juega desde ya */
+  const [sinCuenta, setSinCuenta] = useState({ activo: false, nombre: "", corto: false });
   const [corto, setCorto] = useState(false);
   const [foto, setFoto] = useState({ url: equipo?.fotoUrl ?? null, subiendo: false, fallo: null as string | null });
 
@@ -73,15 +76,18 @@ export function FormularioEquipo({ equipo, onCerrar }: Props) {
     // Creado ya, pero con la foto sin subir: el botón solo cierra
     if (alta.id) return onCerrar();
     const limpio = nombre.trim();
+    const otro = sinCuenta.nombre.trim();
+    const faltaOtro = !equipo && sinCuenta.activo && otro.length < 2;
     setCorto(limpio.length < 2);
-    if (limpio.length < 2) return;
+    setSinCuenta((s) => ({ ...s, corto: faltaOtro }));
+    if (limpio.length < 2 || faltaOtro) return;
     if (equipo) {
       if (await hacer(`/${equipo.id}`, { method: "PATCH", body: { nombre: limpio, color } })) onCerrar();
       return;
     }
     setAlta((a) => ({ ...a, ocupado: true, fallo: null }));
     try {
-      const nuevo = await pedir<EquipoDTO>("/equipos", { token, method: "POST", body: { nombre: limpio, color, ...(companero && { companero: companero.nombre }) } });
+      const nuevo = await pedir<EquipoDTO>("/equipos", { token, method: "POST", body: { nombre: limpio, color, ...(sinCuenta.activo ? { companeroSinCuenta: otro } : companero && { companero: companero.nombre }) } });
       await queryClient.invalidateQueries({ queryKey: ["equipos"] });
       if (alta.pendiente && !(await mandarFoto(nuevo.id, alta.pendiente))) {
         // El equipo existe: se queda abierto para reintentar la foto, sin volver a crearlo
@@ -99,7 +105,7 @@ export function FormularioEquipo({ equipo, onCerrar }: Props) {
       <DialogContent showCloseButton={false} className={CLASE_DIALOGO}>
         <DialogHeader>
           <DialogTitle>{equipo ? t("form.editarTitulo") : t("crear")}</DialogTitle>
-          <DialogDescription>{equipo ? t("form.editarAyuda") : t("form.crearAyuda")}</DialogDescription>
+          <DialogDescription>{equipo ? t("form.editarAyuda") : t(sinCuenta.activo ? "form.crearAyudaSinCuenta" : "form.crearAyuda")}</DialogDescription>
         </DialogHeader>
         <form onSubmit={guardar} noValidate className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
@@ -136,9 +142,25 @@ export function FormularioEquipo({ equipo, onCerrar }: Props) {
           </fieldset>
 
           {!equipo && (
-            <div>
-              <BuscadorJugador etiqueta={t("form.companero")} elegido={companero} onElegir={setCompanero} />
-              {!companero && <p className="mt-1.5 text-sm text-neutral-400">{t("form.companeroAyuda")}</p>}
+            <div className="flex flex-col gap-3">
+              {sinCuenta.activo ? (
+                <div>
+                  <label htmlFor="equipo-sin-cuenta" className={etiqueta}>{t("form.nombreCompanero")}</label>
+                  <input id="equipo-sin-cuenta" className={campo} maxLength={30} autoComplete="off" value={sinCuenta.nombre} onChange={(e) => setSinCuenta((s) => ({ ...s, nombre: e.target.value }))} aria-invalid={sinCuenta.corto} />
+                  {sinCuenta.corto ? <p className="mt-1.5 text-sm text-red-400">{t("form.nombreCorto")}</p> : <p className="mt-1.5 text-sm text-neutral-400">{t("form.sinCuentaAyuda")}</p>}
+                </div>
+              ) : (
+                <div>
+                  <BuscadorJugador etiqueta={t("form.companero")} elegido={companero} onElegir={setCompanero} />
+                  {!companero && <p className="mt-1.5 text-sm text-neutral-400">{t("form.companeroAyuda")}</p>}
+                </div>
+              )}
+              {!companero && (
+                <label className="flex cursor-pointer items-center justify-between gap-3 text-sm font-medium text-neutral-300">
+                  {t("form.sinCuenta")}
+                  <Switch checked={sinCuenta.activo} onCheckedChange={(activo) => setSinCuenta((s) => ({ ...s, activo, corto: false }))} />
+                </label>
+              )}
             </div>
           )}
 

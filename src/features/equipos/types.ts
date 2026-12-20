@@ -13,7 +13,7 @@ export type EquipoDTO = {
   soyCreador: boolean;
   /** Me han invitado y tengo que aceptar o rechazar */
   pendienteDeMi: boolean;
-  /** Código del enlace o QR de unión; solo lo recibe quien creó un equipo pendiente */
+  /** Código del enlace o QR de unión; solo lo recibe quien creó el equipo, mientras falta el compañero o no tiene cuenta */
   tokenUnion?: string;
 };
 
@@ -22,4 +22,6 @@ export type InvitacionDTO = {
   color: string;
   fotoUrl: string | null;
   creador: { nombre: string; imagen: string | null };
+  /** Nombre del compañero sin cuenta cuya plaza ocupa quien se une; sin él, es una invitación corriente */
+  plaza: string | null;
 };

@@ -1,7 +1,12 @@
 {
   "errorCargar": "We couldn't load the tournament.",
   "noEncontrado": "This tournament doesn't exist or is private.",
-  "invitacion": { "titulo": "Up for a tournament?", "texto": "Find one near you or set up your own at your bar.", "buscar": "Find tournaments near you", "crear": "Create tournament" },
+  "invitacion": {
+    "titulo": "Up for a tournament?",
+    "texto": "Find one near you or set up your own at your bar.",
+    "buscar": "Find tournaments near you",
+    "crear": "Create tournament"
+  },
   "enCursoTitulo": "Tournaments in play",
   "canceladoAviso": "This tournament was cancelled: its organiser no longer has an account.",
   "estado": {
@@ -678,5 +683,10 @@
     "codigo_regenerado": "{actor} generated a new sign-up QR code",
     "inscripcion_formas": "{actor} changed how people sign up"
   },
-  "privadoAviso": "This tournament is private: only its participants can see it."
+  "privadoAviso": "This tournament is private: only its participants can see it.",
+  "yaInscrito": {
+    "titulo": "Player already signed up",
+    "ayuda": "Nobody can play the same tournament in two pairs.",
+    "entendido": "Got it"
+  }
 }
