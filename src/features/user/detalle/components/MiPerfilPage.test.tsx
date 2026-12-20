@@ -1,7 +1,5 @@
-import { render, screen, within } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { render, screen } from "@testing-library/react";
 import { createSpotDTO } from "@/src/tests/factories/spotDTOFactory";
-import { logoutMock } from "@/src/tests/mocks/authContext.mock";
 import { FullUser } from "../hooks/useGetFullUser";
 import { MiPerfilPage } from "./MiPerfilPage";
 
@@ -34,14 +32,11 @@ describe("MiPerfilPage", () => {
     expect(screen.getByRole("link", { name: "Añadir un futbolín" })).toHaveAttribute("href", "/app/agregar");
   });
 
-  it("lleva a editar el perfil y a los ajustes, y cerrar sesión pregunta antes", async () => {
+  it("lleva a editar el perfil y a los ajustes; cerrar sesión ya no está aquí, sino en Ajustes", () => {
     render(<MiPerfilPage user={perfil()} />);
     expect(screen.getByRole("link", { name: "Editar perfil" })).toHaveAttribute("href", "/app/perfil/editar");
     expect(screen.getByRole("link", { name: "Ajustes" })).toHaveAttribute("href", "/app/perfil/ajustes");
+    expect(screen.queryByRole("button", { name: "Cerrar sesión" })).not.toBeInTheDocument();
 
-    await userEvent.click(screen.getByRole("button", { name: "Cerrar sesión" }));
-    expect(logoutMock).not.toHaveBeenCalled();
-    await userEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Cerrar sesión" }));
-    expect(logoutMock).toHaveBeenCalledTimes(1);
   });
 });

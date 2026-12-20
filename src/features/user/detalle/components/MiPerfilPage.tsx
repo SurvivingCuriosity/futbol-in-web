@@ -2,19 +2,16 @@
 
 import { FullUser } from "@/src/features/user/detalle/hooks/useGetFullUser";
 import { Link } from "@/src/i18n/navigation";
-import { ConfirmarSalir } from "@/src/shared/components/ConfirmarSalir/ConfirmarSalir";
 import { EstadoError } from "@/src/shared/components/EstadoError";
 import { Button } from "@/src/shared/components/ui/button";
 import { Settings } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
 import { ResumenEquipos } from "@/src/features/equipos/ResumenEquipos";
 import { TrayectoriaTorneos } from "@/src/features/torneos/components/TrayectoriaTorneos";
 import { ResumenZona } from "@/src/features/zona/ResumenZona";
 import { PerfilLayout } from "./PerfilLayout";
 
 export const MiPerfilPage = ({ user }: { user: FullUser }) => {
-  const [saliendo, setSaliendo] = useState(false);
   const t = useTranslations("user");
   if (!user) return <EstadoError mensaje={t("errores.cargarTuPerfil")} />;
 
@@ -50,15 +47,6 @@ export const MiPerfilPage = ({ user }: { user: FullUser }) => {
               {t("ajustes.titulo")}
             </Link>
           </Button>
-          {/* En pantallas anchas cerrar sesión está en el menú lateral */}
-          <button
-            type="button"
-            onClick={() => setSaliendo(true)}
-            className="ml-auto rounded-full px-3 py-2 text-sm font-semibold text-red-400 outline-none hover:bg-red-500/10 focus-visible:ring-2 focus-visible:ring-red-400 md:hidden"
-          >
-            {t("perfil.cerrarSesion")}
-          </button>
-          {saliendo && <ConfirmarSalir onCerrar={() => setSaliendo(false)} />}
         </div>
       }
     />
