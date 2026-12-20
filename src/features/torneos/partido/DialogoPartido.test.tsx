@@ -97,6 +97,8 @@ describe("DialogoPartido", () => {
     it("rechazarlo lo deja en manos de quien organiza", async () => {
       const d = pintar(partido({ estado: "enviado", juegos: [{ a: 3, b: 7 }], enviadoPor: "p2" }), JUGADOR);
       await userEvent.click(d.getByRole("button", { name: "No es correcto" }));
+      // Pregunta antes: un toque por error no abre una disputa
+      await userEvent.click(within(screen.getByRole("dialog", { name: "¿El resultado no es correcto?" })).getByRole("button", { name: "Sí, no es correcto" }));
       expect(llamada()).toMatchObject({ url: expect.stringMatching(/\/partidos\/m1\/rechazar$/), metodo: "POST" });
     });
 

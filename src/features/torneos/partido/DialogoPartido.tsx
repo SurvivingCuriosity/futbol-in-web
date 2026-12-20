@@ -39,6 +39,7 @@ export function DialogoPartido({ torneo, partido, onCerrar }: Props) {
   // Con el cuadro abierto los grupos ya no se tocan: el cuadro salió de su clasificación
   const gruposCerrados = partido.fase === "grupos" && categoria.fase !== "grupos";
   const [corrigiendo, setCorrigiendo] = useState(false);
+  const [rechazando, setRechazando] = useState(false);
   const [ausente, setAusente] = useState<ParejaDTO | null>(null);
   const [aviso, setAviso] = useState<"goles" | "faltan" | null>(null);
   // Se parte del resultado que haya: sirve para corregir y para resolver una disputa
@@ -156,8 +157,24 @@ export function DialogoPartido({ torneo, partido, onCerrar }: Props) {
             <div className="flex gap-3">
               {rival ? (
                 <>
-                  <button type="button" disabled={ocupado} onClick={() => responder("rechazar")} className={secundario}>{t("rechazar")}</button>
+                  {/* Pequeño y con pregunta: un toque por error no puede abrir una disputa */}
+                  <button type="button" disabled={ocupado} onClick={() => setRechazando(true)} className="flex min-h-11 cursor-pointer items-center px-2 text-sm text-neutral-400 underline underline-offset-4 hover:text-neutral-200 disabled:opacity-60">{t("rechazar")}</button>
                   <button type="button" disabled={ocupado} onClick={() => responder("confirmar")} className={principal}>{t("confirmar")}</button>
+                  {rechazando && (
+                    <DialogoConfirmar
+                      titulo={t("rechazarTitulo")}
+                      texto={t("rechazarTexto")}
+                      confirmar={t("siRechazar")}
+                      cancelar={t("volver")}
+                      ocupado={ocupado}
+                      fallo={fallo}
+                      onConfirmar={async () => {
+                        setRechazando(false);
+                        await responder("rechazar");
+                      }}
+                      onCerrar={() => setRechazando(false)}
+                    />
+                  )}
                 </>
               ) : (
                 <>

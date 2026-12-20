@@ -454,7 +454,11 @@
     "mesaCola": "No table (back to the queue)",
     "errorGenerico": "It couldn't be saved. Try again.",
     "abrirCuadro": "Open the bracket",
-    "abrirCuadroTexto": "The groups are over. Open the bracket to go on with the knockout rounds."
+    "abrirCuadroTexto": "The groups are over. Open the bracket to go on with the knockout rounds.",
+    "rechazarTitulo": "Is the result wrong?",
+    "rechazarTexto": "If you reject it, the organiser will decide the result of the match.",
+    "siRechazar": "Yes, it's wrong",
+    "volver": "Back"
   },
   "avisos": {
     "titulo": "Your matches",

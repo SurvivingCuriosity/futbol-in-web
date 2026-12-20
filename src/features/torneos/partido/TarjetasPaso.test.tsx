@@ -64,8 +64,10 @@ describe("TarjetasPaso: qué le toca hacer a quien juega", () => {
       expect(tarjeta.getByText("Doble Pared dice que habéis quedado 7-3, 2-7, 7-6")).toBeInTheDocument();
     });
 
-    it("si no es correcto, lo rechaza", async () => {
+    it("si no es correcto, pregunta antes de rechazarlo", async () => {
       await userEvent.click(pintar([CONFIRMAR]).getByRole("button", { name: "No es correcto" }));
+      expect(cambio()).toBeUndefined();
+      await userEvent.click(within(screen.getByRole("dialog", { name: "¿El resultado no es correcto?" })).getByRole("button", { name: "Sí, no es correcto" }));
       expect(String(cambio()[0])).toMatch(/\/torneos\/t1\/partidos\/m1\/rechazar$/);
     });
 

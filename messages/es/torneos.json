@@ -454,7 +454,11 @@
     "mesaCola": "Sin mesa (a la cola)",
     "errorGenerico": "No se ha podido guardar. Inténtalo de nuevo.",
     "abrirCuadro": "Abrir el cuadro",
-    "abrirCuadroTexto": "Los grupos han terminado. Abre el cuadro para seguir con las eliminatorias."
+    "abrirCuadroTexto": "Los grupos han terminado. Abre el cuadro para seguir con las eliminatorias.",
+    "rechazarTitulo": "¿El resultado no es correcto?",
+    "rechazarTexto": "Si lo rechazas, quien organiza decidirá el resultado del partido.",
+    "siRechazar": "Sí, no es correcto",
+    "volver": "Volver"
   },
   "avisos": {
     "titulo": "Tus partidos",

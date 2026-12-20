@@ -4,6 +4,8 @@ import { Link } from "@/src/i18n/navigation";
 import { cn } from "@/src/shared/utils/cn";
 import { Hourglass } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { useState } from "react";
+import { DialogoConfirmar } from "../components/DialogoConfirmar";
 import { useCambios } from "../gestion/useAccion";
 import { AvisoDTO } from "../types";
 
@@ -15,7 +17,6 @@ type Props = {
   conTorneo?: boolean;
 };
 
-const secundario = "flex h-12 cursor-pointer items-center rounded-xl border border-neutral-700 px-4 text-sm font-semibold hover:bg-neutral-900 disabled:opacity-60";
 const principal = "flex h-12 cursor-pointer items-center justify-center rounded-xl bg-accent px-5 font-semibold text-accent-foreground hover:bg-accent/90 disabled:opacity-60";
 
 /**
@@ -28,6 +29,8 @@ export function TarjetasPaso({ avisos, onResultado, conTorneo }: Props) {
   const tr = useTranslations("torneos.resultado");
   const locale = useLocale();
   const { hacer, ocupado, fallo } = useCambios("/torneos", [["torneos-avisos"], ["torneo"]], tr("errorGenerico"));
+  /** El resultado que se va a rechazar: se pregunta antes, porque deja el partido en manos de quien organiza */
+  const [rechazando, setRechazando] = useState<(AvisoDTO & { tipo: "confirmar" }) | null>(null);
   if (!avisos.length) return null;
 
   const responder = (a: AvisoDTO & { tipo: "confirmar" }, verbo: "confirmar" | "rechazar") =>
@@ -82,15 +85,28 @@ export function TarjetasPaso({ avisos, onResultado, conTorneo }: Props) {
                   <Link href={`/app/torneos/${a.torneoId}?partido=${a.partidoId}`} className={cn(principal, "w-full sm:w-auto")}>{t("meter")}</Link>
                 ))}
               {a.tipo === "confirmar" && (
-                <span className="flex gap-2">
-                  <button type="button" disabled={ocupado} onClick={() => responder(a, "rechazar")} className={secundario}>{tr("rechazar")}</button>
-                  <button type="button" disabled={ocupado} onClick={() => responder(a, "confirmar")} className={principal}>{tr("confirmar")}</button>
+                <span className="flex flex-col items-center">
+                  <button type="button" disabled={ocupado} onClick={() => responder(a, "confirmar")} className={cn(principal, "w-full")}>{tr("confirmar")}</button>
+                  {/* Pequeño y con pregunta: un toque por error no puede abrir una disputa */}
+                  <button type="button" disabled={ocupado} onClick={() => setRechazando(a)} className="flex min-h-11 cursor-pointer items-center px-2 text-sm text-neutral-400 underline underline-offset-4 hover:text-neutral-200 disabled:opacity-60">{tr("rechazar")}</button>
                 </span>
               )}
             </li>
           );
         })}
       </ul>
+      {rechazando && (
+        <DialogoConfirmar
+          titulo={tr("rechazarTitulo")}
+          texto={tr("rechazarTexto")}
+          confirmar={tr("siRechazar")}
+          cancelar={tr("volver")}
+          ocupado={ocupado}
+          fallo={fallo}
+          onConfirmar={async () => (await responder(rechazando, "rechazar")) && setRechazando(null)}
+          onCerrar={() => setRechazando(null)}
+        />
+      )}
     </div>
   );
 }
