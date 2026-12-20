@@ -52,7 +52,7 @@ export function ListaTorneos({ torneos, base = "/torneo", terminados = false }: 
         <li key={x.id} className="min-w-0">
           <Link
             href={`${base}/${x.id}`}
-            className={`relative flex items-center gap-4 overflow-hidden rounded-2xl border border-border bg-card hover:border-accent/60 ${x.cartelUrl ? "pr-5" : "p-5"}`}
+            className={`relative flex items-center gap-4 overflow-hidden rounded-2xl border border-border bg-card hover:border-accent/60 ${x.cartelUrl ? "pr-5" : "px-5 py-3"}`}
           >
             {x.cartelUrl && (
               <>
@@ -65,23 +65,24 @@ export function ListaTorneos({ torneos, base = "/torneo", terminados = false }: 
                 </span>
               </>
             )}
-            <div className={`relative min-w-0 flex-1 ${x.cartelUrl ? "py-5" : ""}`}>
+            <div className={`relative min-w-0 flex-1 ${x.cartelUrl ? "py-3" : ""}`}>
               <p className="truncate text-lg font-semibold">{x.nombre}</p>
               <p className="truncate text-sm text-muted-foreground">
                 {[fecha.format(new Date(x.fecha)), [x.spot?.nombre ?? x.lugar?.nombre, x.spot?.ciudad ?? x.lugar?.direccion].filter(Boolean).join(" · ")]
                   .filter(Boolean)
                   .join(" · ")}
               </p>
+              {/* Debajo del nombre: al lado le quitaba sitio y el nombre se cortaba */}
+              <span
+                className={
+                  estadoDe(x) === "en_curso"
+                    ? "mt-1.5 inline-block rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground"
+                    : "mt-1.5 inline-block rounded-full bg-neutral-800 px-3 py-1 text-xs font-semibold text-neutral-200"
+                }
+              >
+                {t(`estado.${estadoDe(x)}`)}
+              </span>
             </div>
-            <span
-              className={
-                estadoDe(x) === "en_curso"
-                  ? "relative shrink-0 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-accent-foreground"
-                  : "relative shrink-0 rounded-full bg-neutral-800 px-3 py-1 text-xs font-semibold text-neutral-200"
-              }
-            >
-              {t(`estado.${estadoDe(x)}`)}
-            </span>
             <ChevronRight aria-hidden="true" className="relative h-5 w-5 shrink-0 text-muted-foreground" />
           </Link>
         </li>
