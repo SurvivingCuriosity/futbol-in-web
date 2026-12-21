@@ -9,8 +9,8 @@
     "meta": {
       "noEncontradaTitulo": "Ciudad no encontrada",
       "noEncontradaDescripcion": "Esta ciudad no está disponible en Futbolin.app",
-      "titulo": "Futbolines en {name}: {count, plural, one {# bar con futbolín} other {# bares y locales donde jugar}}",
-      "descripcion": "Mapa de futbolines en {name}: {count, plural, one {# mesa} other {# mesas}} ({marcas}) con el bar, la marca y cómo llegar. Añade el tuyo y compite en el ranking."
+      "titulo": "Bares con futbolín en {name}: dónde jugar",
+      "descripcion": "Dónde jugar al futbolín en {name}: {count, plural, one {# futbolín} other {# futbolines}} ({marcas}) en el mapa, con el bar, la marca de la mesa y cómo llegar."
     },
     "notFound": {
       "titulo": "Ciudad no encontrada",

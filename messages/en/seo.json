@@ -9,8 +9,8 @@
     "meta": {
       "noEncontradaTitulo": "City not found",
       "noEncontradaDescripcion": "This city is not available on Futbolin.app",
-      "titulo": "Foosball in {name}: {count, plural, one {# bar with a foosball table} other {# bars and venues to play at}}",
-      "descripcion": "Foosball map of {name}: {count, plural, one {# table} other {# tables}} ({marcas}) with the bar, the brand and directions. Add yours and compete in the ranking."
+      "titulo": "Bars with foosball in {name}: where to play",
+      "descripcion": "Where to play foosball in {name}: {count, plural, one {# table} other {# tables}} ({marcas}) on the map, with the bar, the table brand and directions."
     },
     "notFound": {
       "titulo": "City not found",
